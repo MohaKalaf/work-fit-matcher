@@ -1,0 +1,417 @@
+# =============================================================================
+# Demo company profiles for matching engine
+# -----------------------------------------------------------------------------
+# Six fictional companies covering a deliberate spread across the attribute
+# space. None of these are real organisations — names and details are
+# constructed to demonstrate the matching engine, not to endorse or critique
+# any actual company.
+#
+# Each company supplies a value for every paired attribute and every
+# company-only attribute. Numeric scales use 1-5 (likert_5) or 1-N (ordinal
+# bands, by position). Categorical scales use the option string from
+# taxonomy.yaml.
+# =============================================================================
+
+schema_version: "1.0.0"
+parent_schema: "taxonomy.yaml v1.0.0"
+
+companies:
+
+  # ---------------------------------------------------------------------------
+  - id: northwind_capital
+    name: "Northwind Capital"
+    tagline: "Boutique systematic trading firm. London."
+    description: >
+      Quantitative trading firm hiring a senior analyst onto a small,
+      tight-knit desk. High stakes, high comp, long hours, demanding
+      culture.
+    attributes:
+      # Pace & Intensity
+      work_pace: 5
+      pressure_level: 5
+      deadline_density: 5
+      workload_volume: 5
+      context_switching: 4
+      # Autonomy & Structure
+      decision_authority: 3
+      process_formality: 4
+      oversight_level: 2
+      role_definition_clarity: 2
+      workflow_flexibility: 2
+      goal_setting_locus: 2
+      # Collaboration & Social
+      interaction_frequency: 4
+      team_size_preferred: 2          # 4-7
+      cross_functional_exposure: 3
+      meeting_load: 4
+      public_facing_work: 2
+      solo_vs_group_balance: 4
+      # Communication
+      sync_vs_async: 5
+      written_vs_verbal: 5
+      communication_directness: 5
+      feedback_directness: 5
+      conflict_engagement: 4
+      # Growth & Development
+      feedback_frequency: 5
+      learning_support: 3
+      mentorship_availability: 3
+      skill_stretch: 5
+      progression_clarity: 4
+      failure_tolerance: 2
+      # Mission & Meaning
+      mission_alignment_importance: 1
+      impact_visibility: 4
+      ethics_considerations_weight: 2
+      user_proximity: 2
+      industry_domain_specificity: 4
+      # Work-Life & Environment
+      hours_expectation: 5            # 55+
+      schedule_flexibility: 1
+      location_mode: mostly_office
+      travel_frequency: 2
+      after_hours_contact_norm: 5
+      physical_environment: 5
+      # Stability & Risk
+      org_stage_preference: 4         # large_established
+      role_change_frequency: 1
+      financial_stability_priority: 4
+      compensation_structure: base_plus_significant_bonus
+      job_security_priority: 4
+      resourcing_norm: 5
+      # Company-only
+      org_size_headcount: 3            # 51-200
+      industry_sector: [finance]
+      funding_or_org_type: private_equity
+      regulatory_environment: 5
+      hiring_role_seniority: senior
+
+  # ---------------------------------------------------------------------------
+  - id: field_studio
+    name: "Field Studio"
+    tagline: "Independent design consultancy. Bristol."
+    description: >
+      Twelve-person design and brand studio working with mission-aligned
+      clients. Low ceremony, high autonomy, mid pace, solid work-life balance.
+    attributes:
+      work_pace: 3
+      pressure_level: 2
+      deadline_density: 3
+      workload_volume: 3
+      context_switching: 4
+      decision_authority: 5
+      process_formality: 2
+      oversight_level: 4
+      role_definition_clarity: 4
+      workflow_flexibility: 5
+      goal_setting_locus: 5
+      interaction_frequency: 3
+      team_size_preferred: 2          # 4-7
+      cross_functional_exposure: 5
+      meeting_load: 3
+      public_facing_work: 3
+      solo_vs_group_balance: 3
+      sync_vs_async: 3
+      written_vs_verbal: 2
+      communication_directness: 3
+      feedback_directness: 3
+      conflict_engagement: 3
+      feedback_frequency: 3
+      learning_support: 3
+      mentorship_availability: 3
+      skill_stretch: 4
+      progression_clarity: 2
+      failure_tolerance: 5
+      mission_alignment_importance: 4
+      impact_visibility: 4
+      ethics_considerations_weight: 4
+      user_proximity: 4
+      industry_domain_specificity: 3
+      hours_expectation: 2            # 35-40
+      schedule_flexibility: 5
+      location_mode: hybrid_balanced
+      travel_frequency: 2
+      after_hours_contact_norm: 1
+      physical_environment: 3
+      org_stage_preference: 3         # growth_stage
+      role_change_frequency: 3
+      financial_stability_priority: 3
+      compensation_structure: base_only
+      job_security_priority: 2
+      resourcing_norm: 2
+      org_size_headcount: 2            # 11-50
+      industry_sector: [media, consulting, creative_arts]
+      funding_or_org_type: bootstrapped
+      regulatory_environment: 2
+      hiring_role_seniority: mid
+
+  # ---------------------------------------------------------------------------
+  - id: civic_code
+    name: "Civic Code"
+    tagline: "In-house tech team for a UK government department."
+    description: >
+      Building services used by millions. Slower pace, low pressure,
+      strong process and progression structure, mission-led, very stable.
+    attributes:
+      work_pace: 2
+      pressure_level: 2
+      deadline_density: 2
+      workload_volume: 2
+      context_switching: 2
+      decision_authority: 3
+      process_formality: 5
+      oversight_level: 3
+      role_definition_clarity: 2
+      workflow_flexibility: 2
+      goal_setting_locus: 2
+      interaction_frequency: 3
+      team_size_preferred: 3          # 8-15
+      cross_functional_exposure: 3
+      meeting_load: 4
+      public_facing_work: 3
+      solo_vs_group_balance: 3
+      sync_vs_async: 3
+      written_vs_verbal: 1
+      communication_directness: 1
+      feedback_directness: 1
+      conflict_engagement: 1
+      feedback_frequency: 1
+      learning_support: 5
+      mentorship_availability: 5
+      skill_stretch: 2
+      progression_clarity: 5
+      failure_tolerance: 3
+      mission_alignment_importance: 5
+      impact_visibility: 3
+      ethics_considerations_weight: 5
+      user_proximity: 3
+      industry_domain_specificity: 4
+      hours_expectation: 2            # 35-40
+      schedule_flexibility: 3
+      location_mode: hybrid_balanced
+      travel_frequency: 2
+      after_hours_contact_norm: 1
+      physical_environment: 2
+      org_stage_preference: 5         # public_enterprise
+      role_change_frequency: 1
+      financial_stability_priority: 5
+      compensation_structure: base_only
+      job_security_priority: 5
+      resourcing_norm: 3
+      org_size_headcount: 5            # 1000+
+      industry_sector: [government]
+      funding_or_org_type: government
+      regulatory_environment: 5
+      hiring_role_seniority: mid
+
+  # ---------------------------------------------------------------------------
+  - id: lumen_health
+    name: "Lumen Health"
+    tagline: "Healthcare nonprofit working on mental health access."
+    description: >
+      Thirty-person charity running peer-support programmes and a small
+      research arm. Mission-led, regulated, moderate pace, close to users.
+    attributes:
+      work_pace: 3
+      pressure_level: 4
+      deadline_density: 3
+      workload_volume: 4
+      context_switching: 3
+      decision_authority: 3
+      process_formality: 3
+      oversight_level: 3
+      role_definition_clarity: 3
+      workflow_flexibility: 3
+      goal_setting_locus: 3
+      interaction_frequency: 4
+      team_size_preferred: 3          # 8-15
+      cross_functional_exposure: 4
+      meeting_load: 4
+      public_facing_work: 5
+      solo_vs_group_balance: 4
+      sync_vs_async: 3
+      written_vs_verbal: 3
+      communication_directness: 3
+      feedback_directness: 3
+      conflict_engagement: 3
+      feedback_frequency: 3
+      learning_support: 3
+      mentorship_availability: 3
+      skill_stretch: 4
+      progression_clarity: 3
+      failure_tolerance: 3
+      mission_alignment_importance: 5
+      impact_visibility: 5
+      ethics_considerations_weight: 5
+      user_proximity: 5
+      industry_domain_specificity: 5
+      hours_expectation: 3            # 40-45
+      schedule_flexibility: 3
+      location_mode: hybrid_balanced
+      travel_frequency: 3
+      after_hours_contact_norm: 3
+      physical_environment: 3
+      org_stage_preference: 3         # growth_stage
+      role_change_frequency: 3
+      financial_stability_priority: 3
+      compensation_structure: base_only
+      job_security_priority: 3
+      resourcing_norm: 2
+      org_size_headcount: 2            # 11-50
+      industry_sector: [healthcare, nonprofit_social]
+      funding_or_org_type: nonprofit_charity
+      regulatory_environment: 4
+      hiring_role_seniority: mid
+
+  # ---------------------------------------------------------------------------
+  - id: iris_labs
+    name: "Iris Labs"
+    tagline: "Eight-person AI startup. Recently seed-funded."
+    description: >
+      Tiny, fully-remote AI team building developer tools. Very high pace
+      and pressure, very high autonomy, equity-heavy comp, near-total
+      ambiguity about the road ahead.
+    attributes:
+      work_pace: 5
+      pressure_level: 5
+      deadline_density: 5
+      workload_volume: 5
+      context_switching: 5
+      decision_authority: 5
+      process_formality: 1
+      oversight_level: 5
+      role_definition_clarity: 5
+      workflow_flexibility: 5
+      goal_setting_locus: 5
+      interaction_frequency: 4
+      team_size_preferred: 1          # 1-3
+      cross_functional_exposure: 5
+      meeting_load: 3
+      public_facing_work: 3
+      solo_vs_group_balance: 4
+      sync_vs_async: 3
+      written_vs_verbal: 3
+      communication_directness: 5
+      feedback_directness: 5
+      conflict_engagement: 5
+      feedback_frequency: 5
+      learning_support: 2
+      mentorship_availability: 3
+      skill_stretch: 5
+      progression_clarity: 1
+      failure_tolerance: 5
+      mission_alignment_importance: 4
+      impact_visibility: 4
+      ethics_considerations_weight: 3
+      user_proximity: 4
+      industry_domain_specificity: 3
+      hours_expectation: 5            # 55+
+      schedule_flexibility: 5
+      location_mode: fully_remote
+      travel_frequency: 2
+      after_hours_contact_norm: 4
+      physical_environment: 3         # N/A but neutral default
+      org_stage_preference: 1         # pre_seed_seed
+      role_change_frequency: 5
+      financial_stability_priority: 1
+      compensation_structure: equity_heavy
+      job_security_priority: 1
+      resourcing_norm: 1
+      org_size_headcount: 1            # 1-10
+      industry_sector: [technology]
+      funding_or_org_type: vc_backed
+      regulatory_environment: 1
+      hiring_role_seniority: mid
+
+  # ---------------------------------------------------------------------------
+  - id: atrium_software
+    name: "Atrium Software"
+    tagline: "300-person SaaS company. Series C."
+    description: >
+      Mid-size B2B SaaS firm with structured progression, decent learning
+      budgets, and balanced expectations on most fronts. The default
+      "good employer" profile.
+    attributes:
+      work_pace: 3
+      pressure_level: 3
+      deadline_density: 3
+      workload_volume: 3
+      context_switching: 3
+      decision_authority: 3
+      process_formality: 4
+      oversight_level: 3
+      role_definition_clarity: 3
+      workflow_flexibility: 3
+      goal_setting_locus: 3
+      interaction_frequency: 3
+      team_size_preferred: 3          # 8-15
+      cross_functional_exposure: 3
+      meeting_load: 3
+      public_facing_work: 3
+      solo_vs_group_balance: 3
+      sync_vs_async: 3
+      written_vs_verbal: 3
+      communication_directness: 3
+      feedback_directness: 3
+      conflict_engagement: 3
+      feedback_frequency: 3
+      learning_support: 4
+      mentorship_availability: 4
+      skill_stretch: 3
+      progression_clarity: 4
+      failure_tolerance: 4
+      mission_alignment_importance: 3
+      impact_visibility: 3
+      ethics_considerations_weight: 3
+      user_proximity: 3
+      industry_domain_specificity: 2
+      hours_expectation: 3            # 40-45
+      schedule_flexibility: 4
+      location_mode: hybrid_balanced
+      travel_frequency: 2
+      after_hours_contact_norm: 2
+      physical_environment: 3
+      org_stage_preference: 3         # growth_stage
+      role_change_frequency: 2
+      financial_stability_priority: 4
+      compensation_structure: base_plus_equity
+      job_security_priority: 3
+      resourcing_norm: 4
+      org_size_headcount: 4            # 201-1000
+      industry_sector: [technology]
+      funding_or_org_type: vc_backed
+      regulatory_environment: 2
+      hiring_role_seniority: mid
+
+
+# =============================================================================
+# CATEGORICAL DISTANCE METRICS
+# Used by the matching engine for non-numeric paired attributes.
+# Flagged as needing definition in TAXONOMY.md and QUESTION_DESIGN.md.
+# =============================================================================
+categorical_distances:
+
+  location_mode:
+    # Treated as ordered along a continuum from full-office to full-remote.
+    # Distance is normalised position difference.
+    ordering:
+      - fully_office
+      - mostly_office
+      - hybrid_balanced
+      - mostly_remote
+      - fully_remote
+    distance_function: ordered_position
+    # fit = 1 - (|pos_a - pos_b| / 4)
+
+  compensation_structure:
+    # Loosely ordered from pure-cash to equity-heavy. Less natural ordering
+    # than location_mode — adjacent values are more similar than far ones,
+    # but the underlying space isn't strictly 1-D.
+    ordering:
+      - base_only
+      - base_plus_small_bonus
+      - base_plus_significant_bonus
+      - base_plus_equity
+      - equity_heavy
+    distance_function: ordered_position
+    # fit = 1 - (|pos_a - pos_b| / 4)

@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Environment Profile</title>
+  <meta name="description" content="A small-scale work environment fit survey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --bg-paper: #fbf7ee;
+      --ink: #1f1812;
+      --ink-soft: #5a4c3e;
+      --ink-mute: #8a7a68;
+      --rule: #ddd0bb;
+      --rule-soft: #e8ddc7;
+      --accent: #b3501e;
+      --accent-soft: #e6cdb6;
+      --accent-tint: #f0d9c1;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --max-w: 38rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(179, 80, 30, 0.04), transparent 50%),
+                        radial-gradient(circle at 80% 90%, rgba(179, 80, 30, 0.03), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app { position: relative; z-index: 1; min-height: 100vh; padding: 0 1.25rem; }
+
+    /* Top bar with progress */
+    .topbar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.25rem 0 0.875rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .topbar .label { font-weight: 500; }
+    .progress-track {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 1px;
+      background: var(--rule-soft);
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .progress-fill {
+      position: absolute; left: 0; top: -1px;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Screens */
+    .screen {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      padding-bottom: 6rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Welcome */
+    .welcome { padding-top: 4rem; }
+    .welcome .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+    .welcome h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 8vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.5rem;
+      font-variation-settings: "opsz" 144;
+    }
+    .welcome h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+    .welcome p {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 0 0 1.25rem;
+    }
+    .welcome .meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      margin: 2rem 0 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .welcome .meta strong { color: var(--ink); font-weight: 500; }
+
+    /* Question */
+    .q-category {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .q-text {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 4.5vw, 1.875rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 2rem;
+      font-variation-settings: "opsz" 36;
+    }
+
+    /* Response options */
+    .options { display: flex; flex-direction: column; gap: 0.5rem; }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.125rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .option:hover {
+      border-color: var(--accent);
+      background: var(--bg-paper);
+      transform: translateX(2px);
+    }
+    .option.selected {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+    .option .marker {
+      flex-shrink: 0;
+      width: 1.25rem; height: 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      margin-top: 0.0625rem;
+      background: var(--bg);
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .option.selected .marker {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .option.selected .marker::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+    }
+    /* Multi-select uses square markers */
+    .option.multi .marker { border-radius: 3px; }
+    .option.multi.selected .marker::after { border-radius: 1px; }
+
+    .option-num {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      margin-right: 0.5rem;
+      font-size: 1rem;
+      font-variation-settings: "opsz" 14;
+    }
+
+    /* Textarea */
+    textarea {
+      width: 100%;
+      min-height: 9rem;
+      padding: 1rem 1.125rem;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      color: var(--ink);
+      resize: vertical;
+      transition: border-color 0.18s ease;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    .char-count {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+
+    /* Ranking */
+    .rank-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .rank-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .rank-num {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      color: var(--accent);
+      width: 1.5rem;
+      text-align: center;
+      font-variation-settings: "opsz" 14;
+    }
+    .rank-text { flex: 1; font-size: 0.9375rem; line-height: 1.4; }
+    .rank-controls { display: flex; gap: 0.25rem; flex-shrink: 0; }
+    .rank-btn {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      width: 2rem; height: 2rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .rank-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .rank-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Boundary picker for deal-breakers */
+    .boundary-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .boundary-card h4 {
+      margin: 0 0 0.5rem;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      font-variation-settings: "opsz" 24;
+    }
+    .boundary-card .help {
+      color: var(--ink-mute);
+      font-size: 0.8125rem;
+      margin-bottom: 0.875rem;
+    }
+
+    /* Footer / nav */
+    .nav {
+      max-width: var(--max-w);
+      margin: 3rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .btn {
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 0.625rem 0;
+      transition: color 0.15s ease;
+      font-weight: 500;
+    }
+    .btn:hover { color: var(--accent); }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 0.75rem 1.5rem;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--bg-paper);
+    }
+    .btn-primary:disabled {
+      background: var(--rule);
+      color: var(--ink-mute);
+    }
+    .btn .arrow { display: inline-block; transition: transform 0.18s ease; }
+    .btn:hover:not(:disabled) .arrow { transform: translateX(3px); }
+    .btn-back .arrow { transform: rotate(180deg); }
+    .btn-back:hover:not(:disabled) .arrow { transform: rotate(180deg) translateX(3px); }
+
+    /* Results page */
+    .results-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .results h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 8vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      font-variation-settings: "opsz" 144;
+    }
+    .results h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+    .results .lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 2.5rem;
+    }
+    .results h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.375rem;
+      letter-spacing: -0.005em;
+      margin: 3rem 0 1.25rem;
+      font-variation-settings: "opsz" 36;
+    }
+    .results h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.125rem;
+      margin: 0 0 0.875rem;
+      font-variation-settings: "opsz" 24;
+    }
+
+    /* Radar chart */
+    .radar-wrap {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.5rem 1rem 1rem;
+      margin-bottom: 2rem;
+    }
+    .radar-wrap .caption {
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      text-align: center;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+    .radar svg { display: block; margin: 0 auto; max-width: 100%; }
+
+    /* Category cards */
+    .cat-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .cat-card .cat-meta {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      margin-bottom: 0.875rem;
+      letter-spacing: 0.04em;
+    }
+    .attr-row {
+      display: grid;
+      grid-template-columns: 1fr 7rem;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.625rem 0;
+      border-top: 1px solid var(--rule-soft);
+      font-size: 0.875rem;
+    }
+    .attr-row:first-of-type { border-top: none; padding-top: 0.25rem; }
+    .attr-name { color: var(--ink-soft); }
+    .attr-scale {
+      position: relative;
+      height: 6px;
+      background: var(--rule-soft);
+      border-radius: 3px;
+    }
+    .attr-marker {
+      position: absolute;
+      top: -3px;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 2px var(--bg-paper);
+    }
+    .attr-categorical {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--accent);
+      text-align: right;
+      font-variation-settings: "opsz" 14;
+    }
+
+    .reflection {
+      background: var(--bg-paper);
+      border-left: 2px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      font-variation-settings: "opsz" 24;
+    }
+    .reflection-label {
+      display: block;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .reflection-empty { color: var(--ink-mute); font-style: normal; font-size: 0.9375rem; }
+
+    .ranking-list { padding: 0; margin: 0; list-style: none; }
+    .ranking-list li {
+      padding: 0.625rem 0;
+      border-top: 1px solid var(--rule-soft);
+      display: flex;
+      gap: 0.875rem;
+      align-items: baseline;
+      font-size: 0.9375rem;
+    }
+    .ranking-list li:first-child { border-top: none; }
+    .ranking-list .rank {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+      width: 1.5rem;
+      flex-shrink: 0;
+      font-variation-settings: "opsz" 14;
+    }
+
+    .dealbreakers-list { padding: 0; margin: 0; list-style: none; }
+    .dealbreakers-list li {
+      padding: 0.5rem 0;
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--rule-soft);
+    }
+    .dealbreakers-list li:first-child { border-top: none; }
+    .dealbreakers-list strong { color: var(--ink); font-weight: 500; }
+    .dealbreakers-empty { color: var(--ink-mute); font-size: 0.9375rem; padding: 0.5rem 0; }
+
+    .download-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .download-row .btn-primary { flex: 1; text-align: center; min-width: 12rem; }
+
+    /* Matches screen */
+    .match-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.18s ease;
+    }
+    .match-card.gated {
+      background: transparent;
+      border-style: dashed;
+      opacity: 0.7;
+    }
+    .match-rank {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--accent);
+      font-variation-settings: "opsz" 14;
+      margin-bottom: 0.25rem;
+    }
+    .match-name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.375rem;
+      letter-spacing: -0.005em;
+      margin: 0 0 0.25rem;
+      font-variation-settings: "opsz" 36;
+      line-height: 1.2;
+    }
+    .match-tagline {
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      margin: 0 0 1rem;
+    }
+    .match-score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 0.875rem;
+    }
+    .match-score {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144;
+    }
+    .match-score-suffix { font-size: 1rem; color: var(--ink-mute); }
+    .match-score-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--rule-soft);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .match-score-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .match-desc {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 0 1rem;
+    }
+    .match-toggle {
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .match-toggle:hover { color: var(--ink); }
+    .match-breakdown {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .breakdown-section { margin-bottom: 1.25rem; }
+    .breakdown-section:last-child { margin-bottom: 0; }
+    .breakdown-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 0.625rem;
+      font-weight: 500;
+    }
+    .breakdown-list { padding: 0; margin: 0; list-style: none; }
+    .breakdown-list li {
+      padding: 0.4375rem 0;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.625rem;
+      align-items: baseline;
+    }
+    .breakdown-attr { color: var(--ink); font-weight: 500; }
+    .breakdown-fit {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-variation-settings: "opsz" 14;
+    }
+    .breakdown-fit.weak { color: var(--ink-mute); }
+    .breakdown-detail { color: var(--ink-mute); font-size: 0.75rem; margin-top: 0.125rem; }
+    .gated-reason {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      padding: 0.625rem 0.875rem;
+      background: var(--bg);
+      border-radius: 3px;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+    .gated-reason strong { color: var(--accent); font-weight: 500; }
+    .matches-divider {
+      margin: 2.5rem 0 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .matches-divider .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .matches-divider .help {
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+    .matches-caveat {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.125rem;
+      margin-bottom: 2rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .matches-caveat strong { color: var(--ink); font-weight: 500; }
+
+    /* ---- M6: Explainability components ---- */
+
+    /* Category contribution bars: shows the breakdown of overall score by category */
+    .contrib-section { margin: 1rem 0 0.5rem; }
+    .contrib-list { padding: 0; margin: 0; list-style: none; }
+    .contrib-row {
+      display: grid;
+      grid-template-columns: 9rem 1fr 3rem;
+      gap: 0.625rem;
+      align-items: center;
+      padding: 0.4375rem 0;
+      font-size: 0.8125rem;
+    }
+    .contrib-name {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+    .contrib-name .weight {
+      color: var(--ink-mute);
+      font-weight: 400;
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-top: 0.0625rem;
+    }
+    .contrib-bar {
+      position: relative;
+      height: 6px;
+      background: var(--rule-soft);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .contrib-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+    .contrib-fill.weak { background: var(--ink-mute); opacity: 0.5; }
+    .contrib-fit {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-variation-settings: "opsz" 14;
+      font-size: 0.8125rem;
+      text-align: right;
+    }
+    .contrib-fit.weak { color: var(--ink-mute); }
+
+    /* Curve visualisation in breakdown rows */
+    .curve-viz {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 0.375rem;
+    }
+    .curve-viz svg { display: block; }
+
+    /* Headline reasons — narrative summary of why this match scored as it did */
+    .headline-reasons {
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .headline-reasons strong { color: var(--ink); font-weight: 500; }
+    .headline-reasons .pos { color: var(--accent); }
+    .headline-reasons .neg { color: var(--ink-mute); }
+
+    @media (max-width: 480px) {
+      .contrib-row {
+        grid-template-columns: 7.5rem 1fr 2.5rem;
+        gap: 0.5rem;
+      }
+    }
+    .restart {
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .restart a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .ac-warning {
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-soft);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+    .ac-warning strong { color: var(--accent); font-weight: 500; }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      .app { padding: 0 1rem; }
+      .welcome { padding-top: 2.5rem; }
+      .welcome .meta { flex-wrap: wrap; gap: 1rem 1.5rem; }
+      .nav { margin-top: 2rem; }
+      .attr-row { grid-template-columns: 1fr; gap: 0.375rem; }
+      .attr-categorical { text-align: left; }
+    }
+
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app"></div>
+
+  <script>
+    // ===========================================================================
+    // SURVEY DATA — generated from taxonomy.yaml + questions.yaml + companies.yaml
+    // ===========================================================================
+    const SURVEY_DATA = {"categories":[{"id":"pace_intensity","name":"Pace & Intensity","description":"How fast, pressured, and dense the day-to-day work feels."},{"id":"autonomy_structure","name":"Autonomy & Structure","description":"How much direction, process, and oversight shape the work."},{"id":"collaboration_social","name":"Collaboration & Social","description":"How much, with whom, and in what configurations people work together."},{"id":"communication_style","name":"Communication Style","description":"How information moves: sync/async, written/verbal, direct/diplomatic."},{"id":"growth_development","name":"Growth & Development","description":"How feedback, learning, mentorship, and stretch are handled."},{"id":"mission_meaning","name":"Mission & Meaning","description":"How much the work's purpose, ethics, and impact matter and are visible."},{"id":"work_life_environment","name":"Work-Life & Environment","description":"Hours, flexibility, location, travel, and physical setting."},{"id":"stability_risk","name":"Stability & Risk","description":"Org maturity, role change, financial security, compensation structure."}],"category_attributes":{"pace_intensity":[{"id":"work_pace","name":"Work pace"},{"id":"pressure_level","name":"Pressure level"},{"id":"deadline_density","name":"Deadline density"},{"id":"workload_volume","name":"Workload volume"},{"id":"context_switching","name":"Context switching"}],"autonomy_structure":[{"id":"decision_authority","name":"Decision authority"},{"id":"process_formality","name":"Process formality"},{"id":"oversight_level","name":"Oversight level"},{"id":"role_definition_clarity","name":"Role definition clarity"},{"id":"workflow_flexibility","name":"Workflow flexibility"},{"id":"goal_setting_locus","name":"Goal-setting locus"}],"collaboration_social":[{"id":"interaction_frequency","name":"Interaction frequency"},{"id":"team_size_preferred","name":"Immediate team size"},{"id":"cross_functional_exposure","name":"Cross-functional exposure"},{"id":"meeting_load","name":"Meeting load"},{"id":"public_facing_work","name":"Public-facing work"},{"id":"solo_vs_group_balance","name":"Solo vs. group work balance"}],"communication_style":[{"id":"sync_vs_async","name":"Sync vs. async balance"},{"id":"written_vs_verbal","name":"Written vs. verbal communication"},{"id":"communication_directness","name":"Communication directness"},{"id":"feedback_directness","name":"Feedback directness"},{"id":"conflict_engagement","name":"Conflict engagement"}],"growth_development":[{"id":"feedback_frequency","name":"Feedback frequency"},{"id":"learning_support","name":"Learning support"},{"id":"mentorship_availability","name":"Mentorship availability"},{"id":"skill_stretch","name":"Skill stretch"},{"id":"progression_clarity","name":"Progression clarity"},{"id":"failure_tolerance","name":"Failure tolerance"}],"mission_meaning":[{"id":"mission_alignment_importance","name":"Mission alignment importance"},{"id":"impact_visibility","name":"Impact visibility"},{"id":"ethics_considerations_weight","name":"Ethics considerations weight"},{"id":"user_proximity","name":"User proximity"},{"id":"industry_domain_specificity","name":"Industry/domain specificity of preference"}],"work_life_environment":[{"id":"hours_expectation","name":"Hours expectation"},{"id":"schedule_flexibility","name":"Schedule flexibility"},{"id":"location_mode","name":"Location mode"},{"id":"travel_frequency","name":"Travel frequency"},{"id":"after_hours_contact_norm","name":"After-hours contact norm"},{"id":"physical_environment","name":"Physical environment"}],"stability_risk":[{"id":"org_stage_preference","name":"Org stage preference"},{"id":"role_change_frequency","name":"Role change frequency"},{"id":"financial_stability_priority","name":"Financial stability priority"},{"id":"compensation_structure","name":"Compensation structure"},{"id":"job_security_priority","name":"Job security priority"},{"id":"resourcing_norm","name":"Resourcing norm"}]},"attribute_meta":{"work_pace":{"name":"Work pace","category":"pace_intensity","scale_kind":"likert_5","paired":true},"pressure_level":{"name":"Pressure level","category":"pace_intensity","scale_kind":"likert_5","paired":true},"deadline_density":{"name":"Deadline density","category":"pace_intensity","scale_kind":"likert_5","paired":true},"workload_volume":{"name":"Workload volume","category":"pace_intensity","scale_kind":"likert_5","paired":true},"context_switching":{"name":"Context switching","category":"pace_intensity","scale_kind":"likert_5","paired":true},"decision_authority":{"name":"Decision authority","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"process_formality":{"name":"Process formality","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"oversight_level":{"name":"Oversight level","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"role_definition_clarity":{"name":"Role definition clarity","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"workflow_flexibility":{"name":"Workflow flexibility","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"goal_setting_locus":{"name":"Goal-setting locus","category":"autonomy_structure","scale_kind":"likert_5","paired":true},"interaction_frequency":{"name":"Interaction frequency","category":"collaboration_social","scale_kind":"likert_5","paired":true},"team_size_preferred":{"name":"Immediate team size","category":"collaboration_social","scale_kind":"ordinal_bands","paired":true,"band_count":5},"cross_functional_exposure":{"name":"Cross-functional exposure","category":"collaboration_social","scale_kind":"likert_5","paired":true},"meeting_load":{"name":"Meeting load","category":"collaboration_social","scale_kind":"likert_5","paired":true},"public_facing_work":{"name":"Public-facing work","category":"collaboration_social","scale_kind":"likert_5","paired":true},"solo_vs_group_balance":{"name":"Solo vs. group work balance","category":"collaboration_social","scale_kind":"likert_5","paired":true},"sync_vs_async":{"name":"Sync vs. async balance","category":"communication_style","scale_kind":"likert_5","paired":true},"written_vs_verbal":{"name":"Written vs. verbal communication","category":"communication_style","scale_kind":"likert_5","paired":true},"communication_directness":{"name":"Communication directness","category":"communication_style","scale_kind":"likert_5","paired":true},"feedback_directness":{"name":"Feedback directness","category":"communication_style","scale_kind":"likert_5","paired":true},"conflict_engagement":{"name":"Conflict engagement","category":"communication_style","scale_kind":"likert_5","paired":true},"feedback_frequency":{"name":"Feedback frequency","category":"growth_development","scale_kind":"likert_5","paired":true},"learning_support":{"name":"Learning support","category":"growth_development","scale_kind":"likert_5","paired":true},"mentorship_availability":{"name":"Mentorship availability","category":"growth_development","scale_kind":"likert_5","paired":true},"skill_stretch":{"name":"Skill stretch","category":"growth_development","scale_kind":"likert_5","paired":true},"progression_clarity":{"name":"Progression clarity","category":"growth_development","scale_kind":"likert_5","paired":true},"failure_tolerance":{"name":"Failure tolerance","category":"growth_development","scale_kind":"likert_5","paired":true},"mission_alignment_importance":{"name":"Mission alignment importance","category":"mission_meaning","scale_kind":"likert_5","paired":true},"impact_visibility":{"name":"Impact visibility","category":"mission_meaning","scale_kind":"likert_5","paired":true},"ethics_considerations_weight":{"name":"Ethics considerations weight","category":"mission_meaning","scale_kind":"likert_5","paired":true},"user_proximity":{"name":"User proximity","category":"mission_meaning","scale_kind":"likert_5","paired":true},"industry_domain_specificity":{"name":"Industry/domain specificity of preference","category":"mission_meaning","scale_kind":"likert_5","paired":true},"hours_expectation":{"name":"Hours expectation","category":"work_life_environment","scale_kind":"ordinal_bands","paired":true,"band_count":5},"schedule_flexibility":{"name":"Schedule flexibility","category":"work_life_environment","scale_kind":"likert_5","paired":true},"location_mode":{"name":"Location mode","category":"work_life_environment","scale_kind":"categorical","paired":true,"options":["fully_office","mostly_office","hybrid_balanced","mostly_remote","fully_remote"]},"travel_frequency":{"name":"Travel frequency","category":"work_life_environment","scale_kind":"likert_5","paired":true},"after_hours_contact_norm":{"name":"After-hours contact norm","category":"work_life_environment","scale_kind":"likert_5","paired":true},"physical_environment":{"name":"Physical environment","category":"work_life_environment","scale_kind":"likert_5","paired":true},"org_stage_preference":{"name":"Org stage preference","category":"stability_risk","scale_kind":"ordinal_bands","paired":true,"band_count":5},"role_change_frequency":{"name":"Role change frequency","category":"stability_risk","scale_kind":"likert_5","paired":true},"financial_stability_priority":{"name":"Financial stability priority","category":"stability_risk","scale_kind":"likert_5","paired":true},"compensation_structure":{"name":"Compensation structure","category":"stability_risk","scale_kind":"categorical","paired":true,"options":["base_only","base_plus_small_bonus","base_plus_significant_bonus","base_plus_equity","equity_heavy"]},"job_security_priority":{"name":"Job security priority","category":"stability_risk","scale_kind":"likert_5","paired":true},"resourcing_norm":{"name":"Resourcing norm","category":"stability_risk","scale_kind":"likert_5","paired":true},"priority_categories_ranking":{"name":"Priority categories ranking","category":"meta","scale_kind":"ranking","paired":false},"deal_breakers":{"name":"Deal-breakers","category":"meta","scale_kind":"multi_select","paired":false},"career_stage_self":{"name":"Career stage (self-described)","category":"meta","scale_kind":"categorical","paired":false,"options":["early_career","mid_career","senior","leadership","in_transition","returning"]},"previous_thrived_in":{"name":"Previous environment thrived in","category":"meta","scale_kind":"free_text","paired":false},"previous_struggled_in":{"name":"Previous environment struggled in","category":"meta","scale_kind":"free_text","paired":false},"org_size_headcount":{"name":"Organisation size (headcount)","category":"meta","scale_kind":"ordinal_bands","paired":false,"band_count":5},"industry_sector":{"name":"Industry / sector","category":"meta","scale_kind":"multi_select","paired":false},"funding_or_org_type":{"name":"Funding / org type","category":"meta","scale_kind":"categorical","paired":false,"options":["bootstrapped","vc_backed","publicly_traded","private_equity","government","nonprofit_charity","cooperative","academic"]},"regulatory_environment":{"name":"Regulatory environment","category":"meta","scale_kind":"likert_5","paired":false},"hiring_role_seniority":{"name":"Hiring role seniority","category":"meta","scale_kind":"categorical","paired":false,"options":["intern_apprentice","junior","mid","senior","lead_principal","executive"]}},"attribute_curves":{"work_pace":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"pressure_level":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing","u_shaped"]},"deadline_density":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"workload_volume":{"expected_curves":["peaked","monotonic_decreasing"]},"context_switching":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"decision_authority":{"expected_curves":["monotonic_increasing","peaked"]},"process_formality":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"oversight_level":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"role_definition_clarity":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"workflow_flexibility":{"expected_curves":["monotonic_increasing","peaked"]},"goal_setting_locus":{"expected_curves":["monotonic_increasing","peaked"]},"interaction_frequency":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"team_size_preferred":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"cross_functional_exposure":{"expected_curves":["monotonic_increasing","peaked"]},"meeting_load":{"expected_curves":["peaked","monotonic_decreasing"]},"public_facing_work":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"solo_vs_group_balance":{"expected_curves":["peaked"]},"sync_vs_async":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"written_vs_verbal":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"communication_directness":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"feedback_directness":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"conflict_engagement":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"feedback_frequency":{"expected_curves":["monotonic_increasing","peaked"]},"learning_support":{"expected_curves":["monotonic_increasing","peaked"]},"mentorship_availability":{"expected_curves":["monotonic_increasing","peaked"]},"skill_stretch":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"progression_clarity":{"expected_curves":["monotonic_increasing","peaked"]},"failure_tolerance":{"expected_curves":["monotonic_increasing"]},"mission_alignment_importance":{"expected_curves":["monotonic_increasing"]},"impact_visibility":{"expected_curves":["monotonic_increasing","peaked"]},"ethics_considerations_weight":{"expected_curves":["monotonic_increasing"]},"user_proximity":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"industry_domain_specificity":{"expected_curves":["monotonic_increasing"]},"hours_expectation":{"expected_curves":["peaked","monotonic_decreasing"]},"schedule_flexibility":{"expected_curves":["monotonic_increasing"]},"location_mode":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"travel_frequency":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"after_hours_contact_norm":{"expected_curves":["monotonic_decreasing","peaked"]},"physical_environment":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"org_stage_preference":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]},"role_change_frequency":{"expected_curves":["peaked","monotonic_decreasing","monotonic_increasing"]},"financial_stability_priority":{"expected_curves":["monotonic_increasing"]},"compensation_structure":{"expected_curves":["peaked"]},"job_security_priority":{"expected_curves":["monotonic_increasing"]},"resourcing_norm":{"expected_curves":["peaked","monotonic_increasing","monotonic_decreasing"]}},"questions":[{"id":"career_stage_self_c1","attribute_id":"career_stage_self","style":"standard","text":"Where would you place yourself in your career right now?","anchors":null,"scale_kind":"categorical","options":["Early career","Mid career","Senior","Leadership","In transition","Returning after a break"],"category":"meta","notes":"Self-described, not pegged to years of experience \u2014 a returner with 15 years' experience may legitimately answer 'in transition' or 'returning'."},{"id":"context_switching_c1","attribute_id":"context_switching","style":"forced_choice","text":"On a productive day, you tend to...","anchors":{"1":"Sink deep into one thing for hours at a time","3":"A mix","5":"Move fluidly between many threads"},"scale_kind":"likert_5","category":"pace_intensity","notes":"Strong candidate variance \u2014 neurodivergent profiles often differ sharply here. Phrasing avoids implying one mode is better."},{"id":"deadline_density_c1","attribute_id":"deadline_density","style":"behavioral","text":"Tight deadlines (where there's barely enough time) tend to...","anchors":{"1":"Drain me \u2014 I do worse work under them","3":"Affect me about the same as anything else","5":"Sharpen me \u2014 I focus better with them"},"scale_kind":"likert_5","category":"pace_intensity"},{"id":"pressure_level_c1","attribute_id":"pressure_level","style":"forced_choice","text":"When stakes are high and people are watching, you tend to...","anchors":{"1":"Feel drained \u2014 you do your best work in calmer conditions","3":"Handle it but it's not where you shine","5":"Feel energised \u2014 high stakes pull your best work out"},"scale_kind":"likert_5","category":"pace_intensity","notes":"Flagship attribute. Forced-choice framing prevents everyone landing at 5 (the socially-attractive answer). Balanced anchors give equal dignity to low-pressure preference."},{"id":"pressure_level_c2","attribute_id":"pressure_level","style":"situational","text":"Imagine your most successful work project in the last few years. Looking back, the level of pressure was...","anchors":{"1":"Pleasantly low","3":"Moderate","5":"Quite high"},"scale_kind":"likert_5","category":"pace_intensity","notes":"Triangulates pressure_level_c1 by anchoring in a concrete past event. Used in attention check ac_02. Note this asks about past experience, not preference \u2014 analysis combines them to infer the curve shape (peaked, monotonic-up, monotonic-down)."},{"id":"work_pace_c1","attribute_id":"work_pace","style":"behavioral","text":"Think back to a time at work when you felt sharp, focused, and getting good things done. Which best describes the pace around you?","anchors":{"1":"Slow and steady \u2014 time to think things through","3":"A balanced mix","5":"Fast and shifting \u2014 energy from the speed"},"scale_kind":"likert_5","category":"pace_intensity","notes":"Anchors candidate's preference in a real memory rather than abstract self-rating, which reduces aspirational answers."},{"id":"workload_volume_c1","attribute_id":"workload_volume","style":"forced_choice","text":"Which is more your style?","anchors":{"1":"A focused workload where I do a few things very well","3":"Roughly balanced","5":"A heavy workload where I move a lot at once"},"scale_kind":"likert_5","category":"pace_intensity"},{"id":"decision_authority_c1","attribute_id":"decision_authority","style":"behavioral","text":"When it comes to decisions about how your own work gets done, you'd rather...","anchors":{"1":"Have a manager set the direction and call the shots","3":"Share decisions with a manager","5":"Be trusted to decide for yourself"},"scale_kind":"likert_5","category":"autonomy_structure","notes":"Phrasing 'be trusted' for the high-end and 'have a manager' for the low-end equalises social desirability \u2014 neither sounds weak."},{"id":"goal_setting_locus_c1","attribute_id":"goal_setting_locus","style":"standard","text":"How would you most like your goals to be set?","anchors":{"1":"Assigned to me by a manager","3":"Set together with a manager","5":"Set by me, reviewed with a manager"},"scale_kind":"likert_5","category":"autonomy_structure"},{"id":"oversight_level_c1","attribute_id":"oversight_level","style":"behavioral","text":"Frequent manager check-ins (e.g. daily standups, weekly 1:1s, regular reviews) are...","anchors":{"1":"Helpful \u2014 I do better with regular check-ins","3":"Neither here nor there","5":"Tiring \u2014 I do better with space"},"scale_kind":"likert_5","category":"autonomy_structure","notes":"Concrete examples of oversight anchor the abstract construct. Anchor wording avoids 'micromanagement' (loaded) and 'autonomy' (also loaded)."},{"id":"process_formality_c1","attribute_id":"process_formality","style":"forced_choice","text":"You do better in environments where...","anchors":{"1":"Things are done however works in the moment","3":"There's a mix","5":"Processes are documented and consistent"},"scale_kind":"likert_5","category":"autonomy_structure"},{"id":"role_definition_clarity_c1","attribute_id":"role_definition_clarity","style":"forced_choice","text":"Which is closer to what you want from a role?","anchors":{"1":"A clearly-defined role where I know exactly what's expected","3":"A mix","5":"An open role where I shape the scope as I go"},"scale_kind":"likert_5","category":"autonomy_structure"},{"id":"role_definition_clarity_c2","attribute_id":"role_definition_clarity","style":"situational","text":"When a job description is vague about your day-to-day, you usually feel...","anchors":{"1":"Uneasy \u2014 you want to know what you're walking into","3":"Neither","5":"Curious \u2014 there's room to make it your own"},"scale_kind":"likert_5","category":"autonomy_structure","notes":"Triangulates role_definition_clarity_c1 from a different angle (reaction to ambiguity at the job-description stage)."},{"id":"workflow_flexibility_c1","attribute_id":"workflow_flexibility","style":"standard","text":"How important is it to be able to choose your own working methods?","anchors":{"1":"Not important \u2014 happy to follow set methods","3":"Somewhat","5":"Very important"},"scale_kind":"likert_5","category":"autonomy_structure"},{"id":"cross_functional_exposure_c1","attribute_id":"cross_functional_exposure","style":"standard","text":"How much do you want your work to involve people from different disciplines or functions?","anchors":{"1":"I prefer staying within my own discipline","3":"Some mix is good","5":"I want broad cross-functional work"},"scale_kind":"likert_5","category":"collaboration_social"},{"id":"ac_01","attribute_id":"_attention_check","style":"attention_check","text":"To confirm you're reading carefully, please select 'Somewhat agree' for this item.","anchors":{"1":"Strongly disagree","3":"Neither","5":"Strongly agree"},"scale_kind":"likert_5","correct_response":4,"category":"meta"},{"id":"interaction_frequency_c1","attribute_id":"interaction_frequency","style":"behavioral","text":"After a workday filled with talking to and working closely with other people, you usually feel...","anchors":{"1":"Drained \u2014 you need real recovery time","3":"Mixed \u2014 depends on the people","5":"Energised \u2014 that's the good stuff"},"scale_kind":"likert_5","category":"collaboration_social","notes":"The classic introvert/extrovert axis. Behavioral framing (post-day reaction) sidesteps identity labels and reduces social-desirability bias toward 'I love working with people'."},{"id":"meeting_load_c1","attribute_id":"meeting_load","style":"behavioral","text":"Roughly how many hours per week of meetings still leaves you productive?","anchors":{"1":"Almost none (under 2 hours/week)","2":"A few (2-5 hours/week)","3":"Moderate (5-10 hours/week)","4":"Heavy (10-15 hours/week)","5":"Very heavy (15+ hours/week)"},"scale_kind":"likert_5","category":"collaboration_social","notes":"Concrete hour ranges anchor a construct people otherwise rate inconsistently. Critical for non-monotonic curves: many candidates have a ceiling above which productivity drops sharply."},{"id":"public_facing_work_c1","attribute_id":"public_facing_work","style":"situational","text":"Work that puts you in front of customers or external audiences (calls, presentations, public events) is...","anchors":{"1":"Something I'd rather avoid","3":"Fine in moderation","5":"Something I actively enjoy"},"scale_kind":"likert_5","category":"collaboration_social"},{"id":"solo_vs_group_balance_c1","attribute_id":"solo_vs_group_balance","style":"forced_choice","text":"Roughly what split of solo work to group work feels right to you?","anchors":{"1":"Mostly solo (~80% alone)","3":"Roughly even","5":"Mostly group (~80% with others)"},"scale_kind":"likert_5","category":"collaboration_social"},{"id":"team_size_preferred_c1","attribute_id":"team_size_preferred","style":"standard","text":"What size immediate team feels best to work in day-to-day?","anchors":null,"scale_kind":"ordinal_bands","bands":["1-3","4-7","8-15","16-30","30+"],"category":"collaboration_social"},{"id":"communication_directness_c1","attribute_id":"communication_directness","style":"situational","text":"When a colleague disagrees with you, you'd rather they...","anchors":{"1":"Frame it gently and diplomatically","3":"Mix of the two","5":"Say it directly, even bluntly"},"scale_kind":"likert_5","category":"communication_style","notes":"Most people overstate their directness preference when asked abstractly. Situational framing in receiver mode reduces this bias."},{"id":"communication_directness_c2","attribute_id":"communication_directness","style":"reverse_coded","text":"When you have something hard to say, you usually...","anchors":{"1":"Find the most diplomatic way to say it","3":"Both, depending","5":"Just say it directly"},"scale_kind":"likert_5","category":"communication_style","notes":"Pairs with c1 to check directness preference is consistent in both giving and receiving directions. Mismatch is informative, not necessarily an attention-check failure."},{"id":"conflict_engagement_c1","attribute_id":"conflict_engagement","style":"situational","text":"When you and a colleague clearly disagree, you'd rather...","anchors":{"1":"Smooth it over and find a quiet way through","3":"Depends on the situation","5":"Surface it openly and work it out"},"scale_kind":"likert_5","category":"communication_style","notes":"Strong social desirability bias toward 'surface it openly.' Anchor 'find a quiet way through' is phrased to give legitimacy to the lower end."},{"id":"feedback_directness_c1","attribute_id":"feedback_directness","style":"situational","text":"When you receive feedback on your work, you'd rather it be...","anchors":{"1":"Carefully softened so it lands well","3":"Balanced","5":"Direct, even if it stings"},"scale_kind":"likert_5","category":"communication_style"},{"id":"feedback_directness_c2","attribute_id":"feedback_directness","style":"situational","text":"When you give feedback to a colleague, you usually...","anchors":{"1":"Soften it so it doesn't sting","3":"Balance the two","5":"Give it straight, even if it stings"},"scale_kind":"likert_5","category":"communication_style","notes":"Receiving and giving feedback preferences can diverge. Both are useful inputs. M5 may treat them as a single construct or split \u2014 TBD with data."},{"id":"sync_vs_async_c1","attribute_id":"sync_vs_async","style":"forced_choice","text":"When you need to discuss something important with a colleague, you'd usually rather...","anchors":{"1":"Send a written message and wait for a reply","3":"Either, depending on what it is","5":"Have a quick call"},"scale_kind":"likert_5","category":"communication_style"},{"id":"written_vs_verbal_c1","attribute_id":"written_vs_verbal","style":"forced_choice","text":"You communicate most clearly when...","anchors":{"1":"Writing things down","3":"Either works","5":"Talking them through out loud"},"scale_kind":"likert_5","category":"communication_style"},{"id":"failure_tolerance_c1","attribute_id":"failure_tolerance","style":"situational","text":"When you make a real mistake at work, you most need...","anchors":{"1":"A clear correction so it doesn't happen again","3":"A mix","5":"Space to learn from it without it counting against you"},"scale_kind":"likert_5","category":"growth_development","notes":"One of the few attributes where monotonic-increasing dominates (almost everyone wants high psychological safety). Anchor 1 phrased respectably to avoid making 'less safe' sound bad \u2014 important for honest reporting."},{"id":"feedback_frequency_c1","attribute_id":"feedback_frequency","style":"standard","text":"How often do you want feedback on your work?","anchors":{"1":"Once a year is fine","2":"A few times a year","3":"About once a month","4":"Weekly","5":"Continuously, in the moment"},"scale_kind":"likert_5","category":"growth_development","notes":"Concrete time intervals replace 'rare/frequent' which different people interpret differently."},{"id":"learning_support_c1","attribute_id":"learning_support","style":"standard","text":"How important is formal learning support (training budget, paid courses, dedicated learning time)?","anchors":{"1":"Not important \u2014 I learn on my own","3":"Nice to have","5":"Very important \u2014 I want real investment in my development"},"scale_kind":"likert_5","category":"growth_development"},{"id":"mentorship_availability_c1","attribute_id":"mentorship_availability","style":"standard","text":"How important is having access to a mentor inside the company?","anchors":{"1":"Not important","3":"Nice to have","5":"Very important"},"scale_kind":"likert_5","category":"growth_development"},{"id":"progression_clarity_c1","attribute_id":"progression_clarity","style":"standard","text":"How important is having a clear, structured path for promotion and progression?","anchors":{"1":"Unclear, ad hoc","3":"Some structure","5":"Clear ladders, defined milestones"},"scale_kind":"likert_5","category":"growth_development"},{"id":"skill_stretch_c1","attribute_id":"skill_stretch","style":"behavioral","text":"Roughly what percentage of your work would you ideally be doing where you don't yet know the answer?","anchors":{"1":"Under 10% \u2014 I want to use what I already know","2":"10-25%","3":"25-50%","4":"50-75%","5":"75%+ \u2014 most of it should be unfamiliar"},"scale_kind":"likert_5","category":"growth_development","notes":"Almost universally peaked. Concrete percentages anchor the construct better than 'how much stretch?'"},{"id":"skill_stretch_c2","attribute_id":"skill_stretch","style":"situational","text":"When you're given a task you've never done before, you usually feel...","anchors":{"1":"Anxious \u2014 you'd rather have practiced first","3":"Mixed","5":"Excited \u2014 that's the fun part"},"scale_kind":"likert_5","category":"growth_development","notes":"Triangulates skill_stretch_c1 from emotional-reaction angle. Two together help fit the peak position more accurately."},{"id":"ethics_considerations_weight_c1","attribute_id":"ethics_considerations_weight","style":"situational","text":"When ethical concerns come up in work decisions, you'd want them to be...","anchors":{"1":"Considered when relevant, but the work comes first","3":"A regular part of the conversation","5":"Central to almost every decision"},"scale_kind":"likert_5","category":"mission_meaning","notes":"Ethics has heavy social desirability pull. Anchor 1 is phrased without judgement to allow honest reporting."},{"id":"impact_visibility_c1","attribute_id":"impact_visibility","style":"standard","text":"How important is it to see the real-world effect of your work?","anchors":{"1":"Not important \u2014 I'm fine working on abstract or upstream things","3":"Somewhat","5":"Very important \u2014 I need to see the impact"},"scale_kind":"likert_5","category":"mission_meaning"},{"id":"industry_domain_specificity_c1","attribute_id":"industry_domain_specificity","style":"standard","text":"How tied are you to working in a specific industry or domain?","anchors":{"1":"Not tied at all \u2014 I'm domain-agnostic","3":"Some preferences","5":"I'll only work in one specific domain"},"scale_kind":"likert_5","category":"mission_meaning"},{"id":"mission_alignment_importance_c1","attribute_id":"mission_alignment_importance","style":"forced_choice","text":"Which is closer to true for you?","anchors":{"1":"A job is a job \u2014 pay, conditions, and people matter more than mission","3":"Both, equally","5":"Mission alignment is essential \u2014 I won't do work I don't believe in"},"scale_kind":"likert_5","category":"mission_meaning","notes":"High social desirability toward the mission-driven end. Anchor 1 written respectably ('pay, conditions, and people') to legitimise honest 'not mission-led' answers."},{"id":"user_proximity_c1","attribute_id":"user_proximity","style":"standard","text":"How close to end users (or beneficiaries) of your work do you want to be?","anchors":{"1":"Far \u2014 I prefer not to be in direct contact","3":"Some indirect contact is fine","5":"Direct daily contact"},"scale_kind":"likert_5","category":"mission_meaning"},{"id":"after_hours_contact_norm_c1","attribute_id":"after_hours_contact_norm","style":"behavioral","text":"Being contacted by colleagues outside working hours (evenings, weekends) is...","anchors":{"1":"A line I'd rather not have crossed","3":"Fine sometimes, depending","5":"Normal and expected \u2014 it's how the work flows"},"scale_kind":"likert_5","category":"work_life_environment"},{"id":"hours_expectation_c1","attribute_id":"hours_expectation","style":"standard","text":"What weekly hours fit best with the rest of your life right now?","anchors":null,"scale_kind":"ordinal_bands","bands":["<35","35-40","40-45","45-55","55+"],"category":"work_life_environment"},{"id":"location_mode_c1","attribute_id":"location_mode","style":"standard","text":"Which location setup do you want?","anchors":null,"scale_kind":"categorical","options":["fully_office","mostly_office","hybrid_balanced","mostly_remote","fully_remote"],"category":"work_life_environment"},{"id":"physical_environment_c1","attribute_id":"physical_environment","style":"situational","text":"(For in-person work) The physical workspace where you focus best is...","anchors":{"1":"Quiet, library-like","3":"Moderate background activity","5":"Active, buzzy, lots going on"},"scale_kind":"likert_5","category":"work_life_environment","notes":"Skip-logic: not asked if location_mode_c1 is 'fully_remote'."},{"id":"schedule_flexibility_c1","attribute_id":"schedule_flexibility","style":"standard","text":"How much flexibility do you need in setting your own working hours?","anchors":{"1":"Fixed hours are fine","3":"Some flexibility","5":"I need to set my own hours"},"scale_kind":"likert_5","category":"work_life_environment"},{"id":"travel_frequency_c1","attribute_id":"travel_frequency","style":"standard","text":"How much business travel works for your life right now?","anchors":{"1":"None","3":"Occasional (monthly)","5":"Frequent (weekly)"},"scale_kind":"likert_5","category":"work_life_environment"},{"id":"compensation_structure_c1","attribute_id":"compensation_structure","style":"standard","text":"What compensation structure do you most prefer?","anchors":null,"scale_kind":"categorical","options":["base_only","base_plus_small_bonus","base_plus_significant_bonus","base_plus_equity","equity_heavy"],"category":"stability_risk"},{"id":"financial_stability_priority_c1","attribute_id":"financial_stability_priority","style":"forced_choice","text":"Which is closer to true for you right now?","anchors":{"1":"I can handle income variability for the right opportunity","3":"Both matter","5":"I need predictable, stable income"},"scale_kind":"likert_5","category":"stability_risk"},{"id":"job_security_priority_c1","attribute_id":"job_security_priority","style":"forced_choice","text":"Which is closer to true for you?","anchors":{"1":"I'd take more risk for more upside or interest","3":"Both matter","5":"Job security is paramount"},"scale_kind":"likert_5","category":"stability_risk"},{"id":"org_stage_preference_c1","attribute_id":"org_stage_preference","style":"standard","text":"What stage of organisation suits you best right now?","anchors":null,"scale_kind":"ordinal_bands","bands":["pre_seed_seed","series_a_b","growth_stage","large_established","public_enterprise"],"category":"stability_risk"},{"id":"resourcing_norm_c1","attribute_id":"resourcing_norm","style":"forced_choice","text":"Which environment do you do better work in?","anchors":{"1":"Scrappy and constrained \u2014 figuring it out with what's there","3":"Either works","5":"Well-resourced \u2014 proper tools, time, and budget"},"scale_kind":"likert_5","category":"stability_risk"},{"id":"role_change_frequency_c1","attribute_id":"role_change_frequency","style":"standard","text":"How stable do you want your role's responsibilities to be over time?","anchors":{"1":"Stable \u2014 I want my role to stay broadly the same","3":"Some shifts are fine","5":"I want my role to constantly evolve"},"scale_kind":"likert_5","category":"stability_risk"},{"id":"priority_categories_ranking_c1","attribute_id":"priority_categories_ranking","style":"ranking","text":"Drag these areas into the order they matter to you right now in choosing a role \u2014 most important at the top.","anchors":null,"scale_kind":"ranking","items_to_rank":["Pace & Intensity (speed, pressure, deadlines)","Autonomy & Structure (decision authority, oversight, process)","Collaboration & Social (interaction, team size, public-facing work)","Communication Style (sync/async, directness, conflict)","Growth & Development (feedback, learning, mentorship, stretch)","Mission & Meaning (alignment, impact, ethics)","Work-Life & Environment (hours, flexibility, location, travel)","Stability & Risk (org stage, role change, compensation, security)"],"category":"meta","notes":"Forced ranking prevents 'everything is important' clustering. Output drives top-level category weights in matching."},{"id":"deal_breakers_c1","attribute_id":"deal_breakers","style":"multi_select","text":"Pick up to 5 things where mismatch would actually rule a job out for you. (You'll specify the boundary on each one.)","anchors":null,"scale_kind":"multi_select","max_selections":5,"category":"meta","notes":"Hard cap of 5 forces real prioritisation. M5 treats deal-breaker mismatch as zero overall match score, not a soft signal."},{"id":"previous_thrived_in_c1","attribute_id":"previous_thrived_in","style":"free_text","text":"Describe a past work environment where you really thrived. What was happening around you, and what about it worked for you?","anchors":null,"scale_kind":"free_text","max_chars":500,"category":"meta","notes":"Free-text validation signal. Used in M2+ to check whether the structured profile matches what the candidate describes in their own words."},{"id":"previous_struggled_in_c1","attribute_id":"previous_struggled_in","style":"free_text","text":"Describe a past work environment where you really struggled. What was happening, and what made it hard for you?","anchors":null,"scale_kind":"free_text","max_chars":500,"category":"meta","notes":"Pairs with previous_thrived_in. Negative case validation often reveals different dimensions than positive case."}],"attention_check":{"id":"ac_01","attribute_id":"_attention_check","style":"attention_check","text":"To confirm you're reading carefully, please select 'Somewhat agree' for this item.","anchors":{"1":"Strongly disagree","3":"Neither","5":"Strongly agree"},"scale_kind":"likert_5","correct_response":4,"category":"meta"},"flaggable_attributes":[{"id":"work_pace","name":"Work pace","category":"pace_intensity"},{"id":"pressure_level","name":"Pressure level","category":"pace_intensity"},{"id":"deadline_density","name":"Deadline density","category":"pace_intensity"},{"id":"workload_volume","name":"Workload volume","category":"pace_intensity"},{"id":"context_switching","name":"Context switching","category":"pace_intensity"},{"id":"decision_authority","name":"Decision authority","category":"autonomy_structure"},{"id":"process_formality","name":"Process formality","category":"autonomy_structure"},{"id":"oversight_level","name":"Oversight level","category":"autonomy_structure"},{"id":"role_definition_clarity","name":"Role definition clarity","category":"autonomy_structure"},{"id":"workflow_flexibility","name":"Workflow flexibility","category":"autonomy_structure"},{"id":"goal_setting_locus","name":"Goal-setting locus","category":"autonomy_structure"},{"id":"interaction_frequency","name":"Interaction frequency","category":"collaboration_social"},{"id":"team_size_preferred","name":"Immediate team size","category":"collaboration_social"},{"id":"cross_functional_exposure","name":"Cross-functional exposure","category":"collaboration_social"},{"id":"meeting_load","name":"Meeting load","category":"collaboration_social"},{"id":"public_facing_work","name":"Public-facing work","category":"collaboration_social"},{"id":"solo_vs_group_balance","name":"Solo vs. group work balance","category":"collaboration_social"},{"id":"sync_vs_async","name":"Sync vs. async balance","category":"communication_style"},{"id":"communication_directness","name":"Communication directness","category":"communication_style"},{"id":"feedback_directness","name":"Feedback directness","category":"communication_style"},{"id":"conflict_engagement","name":"Conflict engagement","category":"communication_style"},{"id":"feedback_frequency","name":"Feedback frequency","category":"growth_development"},{"id":"learning_support","name":"Learning support","category":"growth_development"},{"id":"mentorship_availability","name":"Mentorship availability","category":"growth_development"},{"id":"skill_stretch","name":"Skill stretch","category":"growth_development"},{"id":"progression_clarity","name":"Progression clarity","category":"growth_development"},{"id":"failure_tolerance","name":"Failure tolerance","category":"growth_development"},{"id":"mission_alignment_importance","name":"Mission alignment importance","category":"mission_meaning"},{"id":"impact_visibility","name":"Impact visibility","category":"mission_meaning"},{"id":"ethics_considerations_weight","name":"Ethics considerations weight","category":"mission_meaning"},{"id":"user_proximity","name":"User proximity","category":"mission_meaning"},{"id":"industry_domain_specificity","name":"Industry/domain specificity of preference","category":"mission_meaning"},{"id":"hours_expectation","name":"Hours expectation","category":"work_life_environment"},{"id":"schedule_flexibility","name":"Schedule flexibility","category":"work_life_environment"},{"id":"location_mode","name":"Location mode","category":"work_life_environment"},{"id":"travel_frequency","name":"Travel frequency","category":"work_life_environment"},{"id":"after_hours_contact_norm","name":"After-hours contact norm","category":"work_life_environment"},{"id":"org_stage_preference","name":"Org stage preference","category":"stability_risk"},{"id":"role_change_frequency","name":"Role change frequency","category":"stability_risk"},{"id":"financial_stability_priority","name":"Financial stability priority","category":"stability_risk"},{"id":"compensation_structure","name":"Compensation structure","category":"stability_risk"},{"id":"job_security_priority","name":"Job security priority","category":"stability_risk"},{"id":"resourcing_norm","name":"Resourcing norm","category":"stability_risk"}],"companies":[{"id":"northwind_capital","name":"Northwind Capital","tagline":"Boutique systematic trading firm. London.","description":"Quantitative trading firm hiring a senior analyst onto a small, tight-knit desk. High stakes, high comp, long hours, demanding culture.","attributes":{"work_pace":5,"pressure_level":5,"deadline_density":5,"workload_volume":5,"context_switching":4,"decision_authority":3,"process_formality":4,"oversight_level":2,"role_definition_clarity":2,"workflow_flexibility":2,"goal_setting_locus":2,"interaction_frequency":4,"team_size_preferred":2,"cross_functional_exposure":3,"meeting_load":4,"public_facing_work":2,"solo_vs_group_balance":4,"sync_vs_async":5,"written_vs_verbal":5,"communication_directness":5,"feedback_directness":5,"conflict_engagement":4,"feedback_frequency":5,"learning_support":3,"mentorship_availability":3,"skill_stretch":5,"progression_clarity":4,"failure_tolerance":2,"mission_alignment_importance":1,"impact_visibility":4,"ethics_considerations_weight":2,"user_proximity":2,"industry_domain_specificity":4,"hours_expectation":5,"schedule_flexibility":1,"location_mode":"mostly_office","travel_frequency":2,"after_hours_contact_norm":5,"physical_environment":5,"org_stage_preference":4,"role_change_frequency":1,"financial_stability_priority":4,"compensation_structure":"base_plus_significant_bonus","job_security_priority":4,"resourcing_norm":5,"org_size_headcount":3,"industry_sector":["finance"],"funding_or_org_type":"private_equity","regulatory_environment":5,"hiring_role_seniority":"senior"}},{"id":"field_studio","name":"Field Studio","tagline":"Independent design consultancy. Bristol.","description":"Twelve-person design and brand studio working with mission-aligned clients. Low ceremony, high autonomy, mid pace, solid work-life balance.","attributes":{"work_pace":3,"pressure_level":2,"deadline_density":3,"workload_volume":3,"context_switching":4,"decision_authority":5,"process_formality":2,"oversight_level":4,"role_definition_clarity":4,"workflow_flexibility":5,"goal_setting_locus":5,"interaction_frequency":3,"team_size_preferred":2,"cross_functional_exposure":5,"meeting_load":3,"public_facing_work":3,"solo_vs_group_balance":3,"sync_vs_async":3,"written_vs_verbal":2,"communication_directness":3,"feedback_directness":3,"conflict_engagement":3,"feedback_frequency":3,"learning_support":3,"mentorship_availability":3,"skill_stretch":4,"progression_clarity":2,"failure_tolerance":5,"mission_alignment_importance":4,"impact_visibility":4,"ethics_considerations_weight":4,"user_proximity":4,"industry_domain_specificity":3,"hours_expectation":2,"schedule_flexibility":5,"location_mode":"hybrid_balanced","travel_frequency":2,"after_hours_contact_norm":1,"physical_environment":3,"org_stage_preference":3,"role_change_frequency":3,"financial_stability_priority":3,"compensation_structure":"base_only","job_security_priority":2,"resourcing_norm":2,"org_size_headcount":2,"industry_sector":["media","consulting","creative_arts"],"funding_or_org_type":"bootstrapped","regulatory_environment":2,"hiring_role_seniority":"mid"}},{"id":"civic_code","name":"Civic Code","tagline":"In-house tech team for a UK government department.","description":"Building services used by millions. Slower pace, low pressure, strong process and progression structure, mission-led, very stable.","attributes":{"work_pace":2,"pressure_level":2,"deadline_density":2,"workload_volume":2,"context_switching":2,"decision_authority":3,"process_formality":5,"oversight_level":3,"role_definition_clarity":2,"workflow_flexibility":2,"goal_setting_locus":2,"interaction_frequency":3,"team_size_preferred":3,"cross_functional_exposure":3,"meeting_load":4,"public_facing_work":3,"solo_vs_group_balance":3,"sync_vs_async":3,"written_vs_verbal":1,"communication_directness":1,"feedback_directness":1,"conflict_engagement":1,"feedback_frequency":1,"learning_support":5,"mentorship_availability":5,"skill_stretch":2,"progression_clarity":5,"failure_tolerance":3,"mission_alignment_importance":5,"impact_visibility":3,"ethics_considerations_weight":5,"user_proximity":3,"industry_domain_specificity":4,"hours_expectation":2,"schedule_flexibility":3,"location_mode":"hybrid_balanced","travel_frequency":2,"after_hours_contact_norm":1,"physical_environment":2,"org_stage_preference":5,"role_change_frequency":1,"financial_stability_priority":5,"compensation_structure":"base_only","job_security_priority":5,"resourcing_norm":3,"org_size_headcount":5,"industry_sector":["government"],"funding_or_org_type":"government","regulatory_environment":5,"hiring_role_seniority":"mid"}},{"id":"lumen_health","name":"Lumen Health","tagline":"Healthcare nonprofit working on mental health access.","description":"Thirty-person charity running peer-support programmes and a small research arm. Mission-led, regulated, moderate pace, close to users.","attributes":{"work_pace":3,"pressure_level":4,"deadline_density":3,"workload_volume":4,"context_switching":3,"decision_authority":3,"process_formality":3,"oversight_level":3,"role_definition_clarity":3,"workflow_flexibility":3,"goal_setting_locus":3,"interaction_frequency":4,"team_size_preferred":3,"cross_functional_exposure":4,"meeting_load":4,"public_facing_work":5,"solo_vs_group_balance":4,"sync_vs_async":3,"written_vs_verbal":3,"communication_directness":3,"feedback_directness":3,"conflict_engagement":3,"feedback_frequency":3,"learning_support":3,"mentorship_availability":3,"skill_stretch":4,"progression_clarity":3,"failure_tolerance":3,"mission_alignment_importance":5,"impact_visibility":5,"ethics_considerations_weight":5,"user_proximity":5,"industry_domain_specificity":5,"hours_expectation":3,"schedule_flexibility":3,"location_mode":"hybrid_balanced","travel_frequency":3,"after_hours_contact_norm":3,"physical_environment":3,"org_stage_preference":3,"role_change_frequency":3,"financial_stability_priority":3,"compensation_structure":"base_only","job_security_priority":3,"resourcing_norm":2,"org_size_headcount":2,"industry_sector":["healthcare","nonprofit_social"],"funding_or_org_type":"nonprofit_charity","regulatory_environment":4,"hiring_role_seniority":"mid"}},{"id":"iris_labs","name":"Iris Labs","tagline":"Eight-person AI startup. Recently seed-funded.","description":"Tiny, fully-remote AI team building developer tools. Very high pace and pressure, very high autonomy, equity-heavy comp, near-total ambiguity about the road ahead.","attributes":{"work_pace":5,"pressure_level":5,"deadline_density":5,"workload_volume":5,"context_switching":5,"decision_authority":5,"process_formality":1,"oversight_level":5,"role_definition_clarity":5,"workflow_flexibility":5,"goal_setting_locus":5,"interaction_frequency":4,"team_size_preferred":1,"cross_functional_exposure":5,"meeting_load":3,"public_facing_work":3,"solo_vs_group_balance":4,"sync_vs_async":3,"written_vs_verbal":3,"communication_directness":5,"feedback_directness":5,"conflict_engagement":5,"feedback_frequency":5,"learning_support":2,"mentorship_availability":3,"skill_stretch":5,"progression_clarity":1,"failure_tolerance":5,"mission_alignment_importance":4,"impact_visibility":4,"ethics_considerations_weight":3,"user_proximity":4,"industry_domain_specificity":3,"hours_expectation":5,"schedule_flexibility":5,"location_mode":"fully_remote","travel_frequency":2,"after_hours_contact_norm":4,"physical_environment":3,"org_stage_preference":1,"role_change_frequency":5,"financial_stability_priority":1,"compensation_structure":"equity_heavy","job_security_priority":1,"resourcing_norm":1,"org_size_headcount":1,"industry_sector":["technology"],"funding_or_org_type":"vc_backed","regulatory_environment":1,"hiring_role_seniority":"mid"}},{"id":"atrium_software","name":"Atrium Software","tagline":"300-person SaaS company. Series C.","description":"Mid-size B2B SaaS firm with structured progression, decent learning budgets, and balanced expectations on most fronts. The default \"good employer\" profile.","attributes":{"work_pace":3,"pressure_level":3,"deadline_density":3,"workload_volume":3,"context_switching":3,"decision_authority":3,"process_formality":4,"oversight_level":3,"role_definition_clarity":3,"workflow_flexibility":3,"goal_setting_locus":3,"interaction_frequency":3,"team_size_preferred":3,"cross_functional_exposure":3,"meeting_load":3,"public_facing_work":3,"solo_vs_group_balance":3,"sync_vs_async":3,"written_vs_verbal":3,"communication_directness":3,"feedback_directness":3,"conflict_engagement":3,"feedback_frequency":3,"learning_support":4,"mentorship_availability":4,"skill_stretch":3,"progression_clarity":4,"failure_tolerance":4,"mission_alignment_importance":3,"impact_visibility":3,"ethics_considerations_weight":3,"user_proximity":3,"industry_domain_specificity":2,"hours_expectation":3,"schedule_flexibility":4,"location_mode":"hybrid_balanced","travel_frequency":2,"after_hours_contact_norm":2,"physical_environment":3,"org_stage_preference":3,"role_change_frequency":2,"financial_stability_priority":4,"compensation_structure":"base_plus_equity","job_security_priority":3,"resourcing_norm":4,"org_size_headcount":4,"industry_sector":["technology"],"funding_or_org_type":"vc_backed","regulatory_environment":2,"hiring_role_seniority":"mid"}}],"categorical_distances":{"location_mode":{"ordering":["fully_office","mostly_office","hybrid_balanced","mostly_remote","fully_remote"],"distance_function":"ordered_position"},"compensation_structure":{"ordering":["base_only","base_plus_small_bonus","base_plus_significant_bonus","base_plus_equity","equity_heavy"],"distance_function":"ordered_position"}}};
+
+    // ===========================================================================
+    // CURVE ENGINE
+    // ---------------------------------------------------------------------------
+    // For each paired attribute, infers the candidate's preference curve from
+    // their survey responses, then evaluates how well a company's value fits
+    // that curve. This replaces the M4 assumption that "closer = better" with
+    // attribute-specific shapes.
+    //
+    // Curve types (constrained by expected_curves on each attribute in the
+    // taxonomy — usually a subset of these is plausible per attribute):
+    //   - monotonic_increasing: more is better
+    //   - monotonic_decreasing: less is better
+    //   - peaked:               a sweet spot exists, distance from it hurts
+    //   - u_shaped:             extremes preferred, middle worst
+    //   - indifferent:          no strong preference, returns flat 1.0 fit
+    //
+    // Inference rules (rule-based, since we have no real candidate data yet):
+    //   1. If the attribute has a triangulation item (e.g. pressure_level_c2),
+    //      use the relationship between the two responses to infer the curve.
+    //   2. Otherwise, use the candidate's response position relative to the
+    //      anchors and the attribute's expected_curves to pick the most
+    //      plausible curve.
+    //   3. If the candidate flagged the attribute as a deal-breaker, infer
+    //      the curve from their boundary direction (min → monotonic_inc,
+    //      max → monotonic_dec, specific → peaked at their value).
+    //   4. Each curve carries a confidence score reflecting how well-supported
+    //      it is by the available signal.
+    // ===========================================================================
+    const CurveEngine = (() => {
+
+      // -----------------------------------------------------------------------
+      // Curve evaluation: given a curve descriptor and a company value (1-5),
+      // return a fit score in [0, 1].
+      // -----------------------------------------------------------------------
+      function evaluateCurve(curve, companyValue) {
+        if (curve.type === 'indifferent') return 1.0;
+        const v = companyValue;
+        if (typeof v !== 'number') return null;
+
+        if (curve.type === 'monotonic_increasing') {
+          // Fit rises linearly from low end to high end of preferred range.
+          // tolerance shapes how steep: higher tolerance = gentler penalty.
+          return (v - 1) / 4;
+        }
+        if (curve.type === 'monotonic_decreasing') {
+          return (5 - v) / 4;
+        }
+        if (curve.type === 'peaked') {
+          // peak: position 1-5, tolerance: how wide the peak is (1=narrow, 2=wide)
+          const peak = curve.peak;
+          const tolerance = curve.tolerance ?? 2;
+          const distance = Math.abs(v - peak);
+          return Math.max(0, 1 - distance / (tolerance + 2));
+        }
+        if (curve.type === 'u_shaped') {
+          // Inverse of peaked at midpoint
+          const distance = Math.abs(v - 3);
+          return Math.min(1, distance / 2);
+        }
+        return null;
+      }
+
+      // -----------------------------------------------------------------------
+      // For numeric scales other than likert_5 (i.e. ordinal_bands), normalise
+      // the company value into a 1-5 equivalent before evaluation.
+      // -----------------------------------------------------------------------
+      function normalisedValue(attrId, rawValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+        if (meta.scale_kind === 'likert_5') return rawValue;
+        if (meta.scale_kind === 'ordinal_bands') {
+          const bands = meta.band_count || 5;
+          if (bands === 5) return rawValue;
+          // Linear remap to 1-5
+          return 1 + ((rawValue - 1) / (bands - 1)) * 4;
+        }
+        return null;
+      }
+
+      // -----------------------------------------------------------------------
+      // Get candidate's primary and (if present) triangulation response for
+      // an attribute.
+      // -----------------------------------------------------------------------
+      function getResponses(responses, attrId) {
+        const matches = SURVEY_DATA.questions
+          .filter(q => q.attribute_id === attrId && q.id.endsWith('_c1') || q.id.endsWith('_c2'));
+        const primary = SURVEY_DATA.questions.find(q =>
+          q.attribute_id === attrId && q.id.endsWith('_c1'));
+        const secondary = SURVEY_DATA.questions.find(q =>
+          q.attribute_id === attrId && q.id.endsWith('_c2'));
+        return {
+          primary: primary ? responses[primary.id] : null,
+          secondary: secondary ? responses[secondary.id] : null,
+          hasTriangulation: !!secondary,
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // Find the attribute definition (with expected_curves) from the
+      // taxonomy. We need this for the inference rules.
+      // -----------------------------------------------------------------------
+      function getAttrInfo(attrId) {
+        return SURVEY_DATA.attribute_curves?.[attrId] || null;
+      }
+
+      // -----------------------------------------------------------------------
+      // Inference rule set. Returns {type, peak?, tolerance?, confidence}.
+      // Confidence is 0-1, reflecting how well-supported the inferred curve is.
+      // -----------------------------------------------------------------------
+      function inferCurve(attrId, responses, flagged, boundaries) {
+        const info = getAttrInfo(attrId);
+        const expected = info?.expected_curves || ['monotonic_increasing', 'monotonic_decreasing', 'peaked'];
+        const { primary: c1, secondary: c2, hasTriangulation } = getResponses(responses, attrId);
+
+        if (c1 == null) return null;
+
+        // Rule 3: deal-breaker boundary takes precedence (highest confidence)
+        if (flagged?.includes(attrId) && boundaries?.[attrId]?.direction) {
+          const dir = boundaries[attrId].direction;
+          if (dir === 'min' && expected.includes('monotonic_increasing')) {
+            return { type: 'monotonic_increasing', confidence: 0.9, source: 'deal_breaker' };
+          }
+          if (dir === 'max' && expected.includes('monotonic_decreasing')) {
+            return { type: 'monotonic_decreasing', confidence: 0.9, source: 'deal_breaker' };
+          }
+          if (dir === 'specific' && expected.includes('peaked')) {
+            return { type: 'peaked', peak: c1, tolerance: 0, confidence: 0.95, source: 'deal_breaker' };
+          }
+        }
+
+        // Rule 1: triangulation items disambiguate curve shape
+        // c1 = preference, c2 = remembered concrete experience (or related sub-aspect)
+        if (hasTriangulation && c2 != null) {
+          // The semantics of c1/c2 vary by attribute, but the principle is:
+          // if c1 (preference) and c2 (experience or related sub-aspect) align,
+          // we have stronger signal for the implied curve. If they diverge,
+          // we have weaker signal and should default to a more conservative curve.
+          const agreement = 1 - Math.abs(c1 - c2) / 4; // 0-1, 1 = perfect agreement
+
+          // Strong high response on both -> monotonic_increasing
+          if (c1 >= 4 && c2 >= 4 && expected.includes('monotonic_increasing')) {
+            return { type: 'monotonic_increasing', confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Strong low response on both -> monotonic_decreasing
+          if (c1 <= 2 && c2 <= 2 && expected.includes('monotonic_decreasing')) {
+            return { type: 'monotonic_decreasing', confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Both around midpoint -> peaked at midpoint
+          if (Math.abs(c1 - 3) <= 1 && Math.abs(c2 - 3) <= 1 && expected.includes('peaked')) {
+            return { type: 'peaked', peak: 3, tolerance: 1.5, confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Divergence: c1 high but c2 low (or vice versa) -> peaked, possibly U-shaped
+          if (Math.abs(c1 - c2) >= 2) {
+            // Peaked at midpoint of the two responses (lower confidence)
+            if (expected.includes('peaked')) {
+              return {
+                type: 'peaked',
+                peak: Math.round((c1 + c2) / 2),
+                tolerance: 1.5,
+                confidence: 0.5,
+                source: 'triangulation_divergent',
+              };
+            }
+          }
+        }
+
+        // Rule 2: single-item inference based on response position + expected curves
+        // When the attribute has only monotonic_increasing in expected_curves,
+        // we trust the response as a monotonic preference.
+        if (expected.length === 1) {
+          if (expected[0] === 'monotonic_increasing') {
+            return { type: 'monotonic_increasing', confidence: 0.65, source: 'single_item' };
+          }
+          if (expected[0] === 'monotonic_decreasing') {
+            return { type: 'monotonic_decreasing', confidence: 0.65, source: 'single_item' };
+          }
+        }
+
+        // For attributes with multiple plausible curves, pick by response position:
+        // - Strong high (5): monotonic_increasing if available, else peaked at 5
+        // - Strong low (1): monotonic_decreasing if available, else peaked at 1
+        // - Mid (3): peaked at 3 if available, else default to peaked
+        // - Mid-high (4): peaked at 4 if available, else monotonic_increasing
+        // - Mid-low (2): peaked at 2 if available, else monotonic_decreasing
+        if (c1 === 5 && expected.includes('monotonic_increasing')) {
+          return { type: 'monotonic_increasing', confidence: 0.6, source: 'response_position' };
+        }
+        if (c1 === 1 && expected.includes('monotonic_decreasing')) {
+          return { type: 'monotonic_decreasing', confidence: 0.6, source: 'response_position' };
+        }
+        if (expected.includes('peaked')) {
+          return { type: 'peaked', peak: c1, tolerance: 1.5, confidence: 0.55, source: 'response_position' };
+        }
+        if (c1 >= 4 && expected.includes('monotonic_increasing')) {
+          return { type: 'monotonic_increasing', confidence: 0.5, source: 'response_position' };
+        }
+        if (c1 <= 2 && expected.includes('monotonic_decreasing')) {
+          return { type: 'monotonic_decreasing', confidence: 0.5, source: 'response_position' };
+        }
+
+        // Fallback: indifferent
+        return { type: 'indifferent', confidence: 0.3, source: 'fallback' };
+      }
+
+      // -----------------------------------------------------------------------
+      // Curve-based per-attribute fit, replacing the M4 distance fit.
+      // For non-numeric attributes (categorical), falls back to M4-style
+      // categorical distance — curves don't apply to unordered categoricals.
+      // -----------------------------------------------------------------------
+      function curveBasedFit(attrId, responses, flagged, boundaries, companyValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+
+        // Categoricals: use M4 fallback (handled in MatchEngine)
+        if (meta.scale_kind === 'categorical') return null;
+
+        const curve = inferCurve(attrId, responses, flagged, boundaries);
+        if (!curve) return null;
+
+        const normalised = normalisedValue(attrId, companyValue);
+        if (normalised == null) return null;
+
+        const fit = evaluateCurve(curve, normalised);
+        return { fit, curve };
+      }
+
+      return { inferCurve, evaluateCurve, curveBasedFit, normalisedValue };
+    })();
+
+    // ===========================================================================
+    // MATCHING ENGINE
+    // ---------------------------------------------------------------------------
+    // Computes per-attribute fit using CurveEngine for numeric attributes (so
+    // the same company value can correctly score differently for different
+    // candidates), aggregates into per-category fit, applies category weights
+    // from the candidate's ranking, and applies deal-breaker hard gates.
+    // Self-contained — could be lifted into its own module.
+    // ===========================================================================
+    const MatchEngine = (() => {
+      const CATEGORICAL = SURVEY_DATA.categorical_distances || {};
+
+      // Categorical fit: kept from M4 — curves don't apply to unordered values
+      function categoricalFit(attrId, candidateValue, companyValue) {
+        if (candidateValue == null || companyValue == null) return null;
+        const ord = CATEGORICAL[attrId]?.ordering;
+        if (ord) {
+          const ai = ord.indexOf(candidateValue);
+          const bi = ord.indexOf(companyValue);
+          if (ai === -1 || bi === -1) return candidateValue === companyValue ? 1 : 0;
+          return 1 - Math.abs(ai - bi) / (ord.length - 1);
+        }
+        return candidateValue === companyValue ? 1 : 0;
+      }
+
+      // Per-attribute fit: dispatches to CurveEngine for numeric, falls back
+      // to categorical handling for unordered categoricals.
+      function attrFit(attrId, responses, flagged, boundaries, companyValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+
+        if (meta.scale_kind === 'categorical') {
+          const candVal = candidateValue(responses, attrId);
+          const fit = categoricalFit(attrId, candVal, companyValue);
+          return fit == null ? null : { fit, curve: { type: 'categorical' } };
+        }
+
+        return CurveEngine.curveBasedFit(attrId, responses, flagged, boundaries, companyValue);
+      }
+
+      // Get the candidate's response for a given paired attribute, picking the
+      // first item if the attribute has multiple candidate questions.
+      function candidateValue(responses, attrId) {
+        for (const q of SURVEY_DATA.questions) {
+          if (q.attribute_id === attrId && responses[q.id] !== undefined) {
+            return responses[q.id];
+          }
+        }
+        return null;
+      }
+
+      // Linear category weights from rank: rank 1 → 8, rank 8 → 1, normalised.
+      function categoryWeightsFromRanking(rankingResponse) {
+        const cats = SURVEY_DATA.categories;
+        const weights = {};
+        if (!rankingResponse || !rankingResponse.length) {
+          // Equal weights as fallback
+          cats.forEach(c => { weights[c.id] = 1 / cats.length; });
+          return weights;
+        }
+        // rankingResponse is an array of category-display-strings in priority order.
+        // Map each back to category id by name match.
+        const rankByName = {};
+        rankingResponse.forEach((label, idx) => {
+          // Label format: "Category Name (description)" — extract the name before " ("
+          const name = label.split('(')[0].trim().replace(/\s+&\s+/g, ' & ');
+          rankByName[name] = idx;
+        });
+        let total = 0;
+        cats.forEach(c => {
+          const rank = rankByName[c.name];
+          const raw = rank == null ? 1 : (cats.length - rank);
+          weights[c.id] = raw;
+          total += raw;
+        });
+        if (total > 0) {
+          Object.keys(weights).forEach(k => { weights[k] /= total; });
+        }
+        return weights;
+      }
+
+      // Check if a single attribute violates a deal-breaker boundary
+      function violatesBoundary(attrId, candidateVal, companyVal, boundary) {
+        if (!boundary || !boundary.direction) return false;
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return false;
+
+        const dir = boundary.direction;
+        // For min/max we compare numerically against the candidate's stated
+        // preferred value: a 'min' boundary means the company must score AT
+        // LEAST as high as the candidate's preferred value on that attribute.
+        // (Simplification: the candidate's response is also their boundary.)
+        if (meta.scale_kind === 'likert_5' || meta.scale_kind === 'ordinal_bands') {
+          if (dir === 'min' && companyVal < candidateVal) return true;
+          if (dir === 'max' && companyVal > candidateVal) return true;
+          if (dir === 'specific' && companyVal !== candidateVal) return true;
+        } else {
+          if (dir === 'specific' && companyVal !== candidateVal) return true;
+          if (dir === 'avoid' && companyVal === candidateVal) return true;
+        }
+        return false;
+      }
+
+      // Main entrypoint: compute match between a candidate's responses and a company
+      function matchCandidate(responses, flagged, boundaries, company) {
+        // 1. Deal-breaker hard gates
+        const gatedBy = [];
+        for (const fId of (flagged || [])) {
+          const cVal = candidateValue(responses, fId);
+          const oVal = company.attributes[fId];
+          const boundary = boundaries[fId];
+          if (cVal != null && oVal != null && violatesBoundary(fId, cVal, oVal, boundary)) {
+            const meta = SURVEY_DATA.attribute_meta[fId];
+            gatedBy.push({ id: fId, name: meta?.name || fId, candidateVal: cVal, companyVal: oVal });
+          }
+        }
+        if (gatedBy.length > 0) {
+          return { overall: 0, gated: true, gatedBy, perAttributeFit: {}, perCategoryFit: {} };
+        }
+
+        // 2. Per-attribute fit using CurveEngine (with categorical fallback)
+        const perAttributeFit = {};
+        for (const cat of SURVEY_DATA.categories) {
+          for (const attr of (SURVEY_DATA.category_attributes[cat.id] || [])) {
+            const oVal = company.attributes[attr.id];
+            if (oVal == null) continue;
+            const result = attrFit(attr.id, responses, flagged, boundaries, oVal);
+            if (result != null && result.fit != null) {
+              perAttributeFit[attr.id] = {
+                fit: result.fit,
+                candidateVal: candidateValue(responses, attr.id),
+                companyVal: oVal,
+                name: attr.name,
+                category: cat.id,
+                curve: result.curve,
+              };
+            }
+          }
+        }
+
+        // 3. Per-category fit (mean of attribute fits)
+        const perCategoryFit = {};
+        for (const cat of SURVEY_DATA.categories) {
+          const fits = (SURVEY_DATA.category_attributes[cat.id] || [])
+            .map(a => perAttributeFit[a.id]?.fit)
+            .filter(f => f != null);
+          perCategoryFit[cat.id] = fits.length ? fits.reduce((a, b) => a + b, 0) / fits.length : null;
+        }
+
+        // 4. Overall fit weighted by category importance
+        const ranking = responses['priority_categories_ranking_c1'];
+        const weights = categoryWeightsFromRanking(ranking);
+        let weightedSum = 0, weightTotal = 0;
+        for (const [catId, fit] of Object.entries(perCategoryFit)) {
+          if (fit == null) continue;
+          const w = weights[catId] || 0;
+          weightedSum += fit * w;
+          weightTotal += w;
+        }
+        const overall = weightTotal > 0 ? weightedSum / weightTotal : 0;
+
+        return { overall, gated: false, gatedBy: [], perAttributeFit, perCategoryFit, weights };
+      }
+
+      // Rank all companies for a candidate
+      function rankAll(responses, flagged, boundaries) {
+        const results = SURVEY_DATA.companies.map(co => ({
+          company: co,
+          match: matchCandidate(responses, flagged, boundaries, co),
+        }));
+        // Non-gated first, sorted by overall desc; gated at the end
+        results.sort((a, b) => {
+          if (a.match.gated && !b.match.gated) return 1;
+          if (!a.match.gated && b.match.gated) return -1;
+          return b.match.overall - a.match.overall;
+        });
+        return results;
+      }
+
+      // Best/worst attribute fits within a match, for the breakdown UI
+      function topReasons(match, n = 3) {
+        const sorted = Object.entries(match.perAttributeFit)
+          .sort(([, a], [, b]) => b.fit - a.fit);
+        return sorted.slice(0, n).map(([id, info]) => ({ id, ...info }));
+      }
+      function bottomReasons(match, n = 3) {
+        const sorted = Object.entries(match.perAttributeFit)
+          .sort(([, a], [, b]) => a.fit - b.fit);
+        return sorted.slice(0, n).map(([id, info]) => ({ id, ...info }));
+      }
+
+      return { matchCandidate, rankAll, topReasons, bottomReasons };
+    })();
+
+    // ===========================================================================
+    // STATE
+    // ===========================================================================
+    const state = {
+      screen: 'welcome',          // welcome | survey | boundary | results
+      currentQuestionIdx: 0,
+      responses: {},              // {question_id: response_value}
+      flagged: [],                // selected deal-breaker attribute_ids
+      boundaries: {},             // {attr_id: {direction, value}}
+      currentBoundaryIdx: 0,
+      dirty: false,
+    };
+
+    // ===========================================================================
+    // HELPERS
+    // ===========================================================================
+    function el(tag, attrs = {}, ...children) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'class') e.className = v;
+        else if (k.startsWith('on')) e.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (k === 'html') e.innerHTML = v;
+        else e.setAttribute(k, v);
+      }
+      for (const c of children) {
+        if (c == null) continue;
+        if (typeof c === 'string') e.appendChild(document.createTextNode(c));
+        else e.appendChild(c);
+      }
+      return e;
+    }
+
+    function categoryName(catId) {
+      const c = SURVEY_DATA.categories.find(c => c.id === catId);
+      return c ? c.name : catId;
+    }
+
+    function shouldSkipQuestion(q) {
+      // Skip physical_environment if location_mode answer indicates fully_remote
+      if (q.attribute_id === 'physical_environment') {
+        const loc = state.responses['location_mode_c1'];
+        if (loc === 'fully_remote') return true;
+      }
+      return false;
+    }
+
+    function visibleQuestions() {
+      return SURVEY_DATA.questions.filter(q => !shouldSkipQuestion(q));
+    }
+
+    function progressPct() {
+      const visible = visibleQuestions();
+      const idx = Math.min(state.currentQuestionIdx, visible.length);
+      return (idx / visible.length) * 100;
+    }
+
+    // ===========================================================================
+    // RENDERERS
+    // ===========================================================================
+    function renderWelcome() {
+      const root = el('div', { class: 'screen welcome' });
+      root.appendChild(el('div', { class: 'eyebrow' }, 'Work environment fit · v1.0'));
+      const h1 = el('h1', { html: 'Find your <em>working conditions</em>.' });
+      root.appendChild(h1);
+      root.appendChild(el('p', {},
+        "A short survey that maps how you work best — pace, autonomy, " +
+        "communication style, the things you can't compromise on. The result is a profile " +
+        "you can use to evaluate fit with any job, team, or company."
+      ));
+      root.appendChild(el('p', {},
+        "Most environment surveys flatten everything into 'more is better.' This one doesn't. " +
+        "It's built around the fact that the same level of pressure helps one person thrive and stresses another. " +
+        "Your answers are kept in your browser — nothing is sent anywhere."
+      ));
+      const meta = el('div', { class: 'meta' });
+      const m1 = el('span', {});
+      m1.appendChild(el('strong', {}, '~5 min')); m1.appendChild(document.createTextNode(' to complete'));
+      const m2 = el('span', {});
+      m2.appendChild(el('strong', {}, '50+ questions'));
+      const m3 = el('span', {});
+      m3.appendChild(el('strong', {}, 'No account')); m3.appendChild(document.createTextNode(' needed'));
+      meta.appendChild(m1); meta.appendChild(m2); meta.appendChild(m3);
+      root.appendChild(meta);
+      const startBtn = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => { state.screen = 'survey'; state.currentQuestionIdx = 0; render(); }
+      });
+      startBtn.innerHTML = 'Begin survey <span class="arrow">→</span>';
+      root.appendChild(startBtn);
+      return root;
+    }
+
+    function renderQuestion() {
+      const visible = visibleQuestions();
+      if (state.currentQuestionIdx >= visible.length) {
+        state.screen = 'boundary';
+        state.currentBoundaryIdx = 0;
+        return renderBoundaryOrResults();
+      }
+      const q = visible[state.currentQuestionIdx];
+      const root = el('div', { class: 'screen' });
+
+      // Top bar
+      const total = visible.length;
+      const cur = state.currentQuestionIdx + 1;
+      const topbar = el('div', { class: 'topbar' });
+      topbar.appendChild(el('span', { class: 'label' }, q.category === 'meta' ? 'Profile' : categoryName(q.category)));
+      topbar.appendChild(el('span', {}, `${cur} / ${total}`));
+      const wrapper = el('div');
+      wrapper.appendChild(topbar);
+      const track = el('div', { class: 'progress-track' });
+      track.appendChild(el('div', { class: 'progress-fill', style: `width: ${progressPct()}%` }));
+      wrapper.appendChild(track);
+
+      // Attention check warning (subtle hint that this isn't a 'normal' question)
+      if (q.style === 'attention_check') {
+        const warn = el('div', { class: 'ac-warning' });
+        warn.innerHTML = '<strong>Quality check.</strong> This is a check that you\'re reading carefully. Just follow the instruction in the question.';
+        root.appendChild(warn);
+      }
+
+      root.appendChild(el('div', { class: 'q-category' },
+        q.style === 'situational' ? 'Situational' :
+        q.style === 'behavioral' ? 'Reflective' :
+        q.style === 'forced_choice' ? 'Forced choice' :
+        q.style === 'attention_check' ? 'Quality check' :
+        q.style === 'free_text' ? 'In your own words' :
+        q.style === 'ranking' ? 'Priority' :
+        q.style === 'multi_select' ? 'Pick what applies' :
+        'Question'
+      ));
+      root.appendChild(el('h2', { class: 'q-text' }, q.text));
+
+      // Render input based on scale
+      const inputArea = renderInput(q);
+      root.appendChild(inputArea);
+
+      // Nav
+      const nav = renderNav(q);
+      root.appendChild(nav);
+
+      const final = el('div');
+      final.appendChild(wrapper);
+      final.appendChild(root);
+      return final;
+    }
+
+    function renderInput(q) {
+      const wrap = el('div', { class: 'options' });
+      const current = state.responses[q.id];
+
+      if (q.scale_kind === 'likert_5') {
+        // Render anchors at 1, 3, 5; intermediate positions 2, 4 unanchored
+        const labels = {
+          1: q.anchors[1] || 'Strongly toward this',
+          2: q.anchors[2] || null,
+          3: q.anchors[3] || 'In between',
+          4: q.anchors[4] || null,
+          5: q.anchors[5] || 'Strongly toward this',
+        };
+        for (let i = 1; i <= 5; i++) {
+          const text = labels[i];
+          const opt = el('button', {
+            class: 'option' + (current === i ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = i; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          const txtSpan = el('span');
+          if (!text) {
+            txtSpan.appendChild(el('span', { class: 'option-num' }, String(i)));
+            txtSpan.appendChild(document.createTextNode('Somewhere in between'));
+          } else {
+            txtSpan.appendChild(el('span', { class: 'option-num' }, String(i)));
+            txtSpan.appendChild(document.createTextNode(text));
+          }
+          opt.appendChild(txtSpan);
+          wrap.appendChild(opt);
+        }
+      } else if (q.scale_kind === 'ordinal_bands') {
+        const bands = q.bands || [];
+        bands.forEach((b, i) => {
+          const opt = el('button', {
+            class: 'option' + (current === i + 1 ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = i + 1; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          const span = el('span');
+          span.appendChild(el('span', { class: 'option-num' }, String(i + 1)));
+          span.appendChild(document.createTextNode(b));
+          opt.appendChild(span);
+          wrap.appendChild(opt);
+        });
+      } else if (q.scale_kind === 'categorical') {
+        const opts = q.options || [];
+        opts.forEach((o) => {
+          const display = o.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const opt = el('button', {
+            class: 'option' + (current === o ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = o; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          opt.appendChild(el('span', {}, display));
+          wrap.appendChild(opt);
+        });
+      } else if (q.scale_kind === 'multi_select') {
+        const opts = q.options || [];
+        const cur = current || [];
+        opts.forEach((o) => {
+          const display = o.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const isSelected = cur.includes(o);
+          const opt = el('button', {
+            class: 'option multi' + (isSelected ? ' selected' : ''),
+            onClick: () => {
+              const list = state.responses[q.id] || [];
+              if (list.includes(o)) {
+                state.responses[q.id] = list.filter(x => x !== o);
+              } else {
+                if (q.max_selections && list.length >= q.max_selections) return;
+                state.responses[q.id] = [...list, o];
+              }
+              render();
+            }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          opt.appendChild(el('span', {}, display));
+          wrap.appendChild(opt);
+        });
+        if (q.max_selections) {
+          const note = el('div', { class: 'char-count' },
+            `${cur.length} / ${q.max_selections} selected`);
+          wrap.appendChild(note);
+        }
+      } else if (q.scale_kind === 'ranking') {
+        // Ranking: show items in current order, with up/down buttons
+        const items = q.items_to_rank || [];
+        const order = current || [...items];
+        if (!current) state.responses[q.id] = [...items];
+        const list = el('div', { class: 'rank-list' });
+        order.forEach((item, i) => {
+          const row = el('div', { class: 'rank-item' });
+          row.appendChild(el('span', { class: 'rank-num' }, String(i + 1)));
+          row.appendChild(el('span', { class: 'rank-text' }, item));
+          const ctrls = el('div', { class: 'rank-controls' });
+          const upBtn = el('button', {
+            class: 'rank-btn',
+            onClick: () => moveRank(q.id, i, -1),
+            'aria-label': 'Move up',
+          });
+          upBtn.disabled = (i === 0);
+          upBtn.innerHTML = '↑';
+          const downBtn = el('button', {
+            class: 'rank-btn',
+            onClick: () => moveRank(q.id, i, 1),
+            'aria-label': 'Move down',
+          });
+          downBtn.disabled = (i === order.length - 1);
+          downBtn.innerHTML = '↓';
+          ctrls.appendChild(upBtn); ctrls.appendChild(downBtn);
+          row.appendChild(ctrls);
+          list.appendChild(row);
+        });
+        wrap.appendChild(list);
+      } else if (q.scale_kind === 'free_text') {
+        const ta = el('textarea', {
+          placeholder: 'Take a moment. There\'s no wrong answer.',
+          maxlength: q.max_chars || 500,
+          onInput: (ev) => {
+            state.responses[q.id] = ev.target.value;
+            const cc = document.getElementById('char-count-' + q.id);
+            if (cc) cc.textContent = `${ev.target.value.length} / ${q.max_chars || 500}`;
+          }
+        });
+        ta.value = current || '';
+        wrap.appendChild(ta);
+        const cc = el('div', { class: 'char-count', id: 'char-count-' + q.id },
+          `${(current || '').length} / ${q.max_chars || 500}`);
+        wrap.appendChild(cc);
+      }
+      return wrap;
+    }
+
+    function moveRank(qId, idx, dir) {
+      const order = [...state.responses[qId]];
+      const target = idx + dir;
+      if (target < 0 || target >= order.length) return;
+      [order[idx], order[target]] = [order[target], order[idx]];
+      state.responses[qId] = order;
+      render();
+    }
+
+    function renderNav(q) {
+      const visible = visibleQuestions();
+      const isLast = state.currentQuestionIdx === visible.length - 1;
+      // Optional question types: user can advance without answering.
+      // Required types must have a value.
+      const isOptional = q.scale_kind === 'free_text' || q.scale_kind === 'multi_select';
+      const hasAnswer = isOptional || (state.responses[q.id] !== undefined && state.responses[q.id] !== null);
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => { if (state.currentQuestionIdx > 0) { state.currentQuestionIdx--; render(); } }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back';
+      back.disabled = (state.currentQuestionIdx === 0);
+      nav.appendChild(back);
+      const next = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => {
+          state.currentQuestionIdx++;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+      });
+      next.innerHTML = (isLast ? 'Continue' : 'Next') + ' <span class="arrow">→</span>';
+      next.disabled = !hasAnswer;
+      nav.appendChild(next);
+      return nav;
+    }
+
+    // ===========================================================================
+    // BOUNDARY (deal-breakers post-step)
+    // ===========================================================================
+    function renderBoundaryOrResults() {
+      const flagged = state.responses['deal_breakers_c1'] || [];
+      state.flagged = flagged;
+      // Filter to only attributes that actually have likert/ordinal scales (numeric)
+      const flaggedAttrs = flagged.map(f => SURVEY_DATA.flaggable_attributes.find(a => a.id === f)).filter(Boolean);
+      if (state.currentBoundaryIdx >= flaggedAttrs.length) {
+        state.screen = 'results';
+        return renderResults();
+      }
+      const attr = flaggedAttrs[state.currentBoundaryIdx];
+      const meta = SURVEY_DATA.attribute_meta[attr.id];
+
+      const root = el('div', { class: 'screen' });
+      const totalBoundaries = flaggedAttrs.length;
+      const cur = state.currentBoundaryIdx + 1;
+      const topbar = el('div', { class: 'topbar' });
+      topbar.appendChild(el('span', { class: 'label' }, 'Deal-breaker boundary'));
+      topbar.appendChild(el('span', {}, `${cur} / ${totalBoundaries}`));
+      const track = el('div', { class: 'progress-track' });
+      track.appendChild(el('div', { class: 'progress-fill', style: `width: 100%` }));
+      const wrapper = el('div');
+      wrapper.appendChild(topbar);
+      wrapper.appendChild(track);
+
+      root.appendChild(el('div', { class: 'q-category' }, 'Set the boundary'));
+      root.appendChild(el('h2', { class: 'q-text' },
+        `For ${attr.name.toLowerCase()}, what kind of mismatch would actually rule a job out?`));
+
+      const opts = el('div', { class: 'options' });
+      const choices = (meta.scale_kind === 'likert_5' || meta.scale_kind === 'ordinal_bands') ? [
+        { id: 'min', label: 'I need at least a certain level — anything below is out' },
+        { id: 'max', label: 'I need at most a certain level — anything above is out' },
+        { id: 'specific', label: 'I need it to be a specific level' },
+      ] : [
+        { id: 'specific', label: 'I need it to be a specific value' },
+        { id: 'avoid', label: 'There\'s a specific value I need to avoid' },
+      ];
+      const current = state.boundaries[attr.id]?.direction;
+      choices.forEach(c => {
+        const opt = el('button', {
+          class: 'option' + (current === c.id ? ' selected' : ''),
+          onClick: () => {
+            state.boundaries[attr.id] = { ...(state.boundaries[attr.id] || {}), direction: c.id };
+            render();
+          }
+        });
+        opt.appendChild(el('span', { class: 'marker' }));
+        opt.appendChild(el('span', {}, c.label));
+        opts.appendChild(opt);
+      });
+      root.appendChild(opts);
+
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => {
+          if (state.currentBoundaryIdx > 0) {
+            state.currentBoundaryIdx--;
+          } else {
+            state.screen = 'survey';
+            state.currentQuestionIdx = visibleQuestions().length - 1;
+          }
+          render();
+        }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back';
+      nav.appendChild(back);
+      const next = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => {
+          state.currentBoundaryIdx++;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+      });
+      next.disabled = !current;
+      next.innerHTML = (cur === totalBoundaries ? 'See results' : 'Next') + ' <span class="arrow">→</span>';
+      nav.appendChild(next);
+      root.appendChild(nav);
+
+      const final = el('div');
+      final.appendChild(wrapper);
+      final.appendChild(root);
+      return final;
+    }
+
+    // ===========================================================================
+    // RESULTS
+    // ===========================================================================
+    function buildProfile() {
+      // For each category, collect attribute responses on numeric scales
+      const profile = {};
+      SURVEY_DATA.categories.forEach(cat => {
+        const attrs = SURVEY_DATA.category_attributes[cat.id] || [];
+        const entries = [];
+        let strengthSum = 0, strengthCount = 0;
+        attrs.forEach(a => {
+          // Find candidate response — could be q1 or q2 for triangulated attrs
+          const meta = SURVEY_DATA.attribute_meta[a.id];
+          if (!meta) return;
+          const matchingQs = SURVEY_DATA.questions.filter(q => q.attribute_id === a.id);
+          // Use first candidate question's response
+          let response = null, kind = meta.scale_kind;
+          for (const q of matchingQs) {
+            if (state.responses[q.id] !== undefined) {
+              response = state.responses[q.id];
+              break;
+            }
+          }
+          if (response == null) return;
+          entries.push({ id: a.id, name: a.name, response, kind });
+          // Strength = distance from midpoint (3) for likert_5, normalised
+          if (kind === 'likert_5' && typeof response === 'number') {
+            strengthSum += Math.abs(response - 3) / 2; // 0..1
+            strengthCount++;
+          } else if (kind === 'ordinal_bands' && typeof response === 'number') {
+            const midpoint = ((1 + 5) / 2);
+            strengthSum += Math.abs(response - midpoint) / 2;
+            strengthCount++;
+          }
+        });
+        profile[cat.id] = {
+          name: cat.name,
+          entries,
+          strength: strengthCount ? strengthSum / strengthCount : 0,
+        };
+      });
+      return profile;
+    }
+
+    function renderRadar(profile) {
+      // Geometry. Polygon lives in a 360x360 area; viewBox has 90px slack on
+      // left/right so category labels (longest ~"Stability & Risk") don't clip.
+      const W = 360, H = 360, cx = W / 2, cy = H / 2, r = 130;
+      const HPAD = 90;  // horizontal padding on each side of the viewBox
+      const VB_X = -HPAD;
+      const VB_W = W + HPAD * 2;  // 540
+      const VB_H = H;
+
+      const cats = SURVEY_DATA.categories;
+      const n = cats.length;
+      const points = cats.map((c, i) => {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI / n);
+        const value = profile[c.id]?.strength || 0;
+        const x = cx + Math.cos(angle) * r * value;
+        const y = cy + Math.sin(angle) * r * value;
+        const lx = cx + Math.cos(angle) * (r + 22);
+        const ly = cy + Math.sin(angle) * (r + 22);
+        return { x, y, lx, ly, angle, name: c.name, value };
+      });
+      const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+      // Concentric rings
+      const ringSvg = [0.25, 0.5, 0.75, 1.0].map(t => {
+        const ringPts = cats.map((_, i) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI / n);
+          return `${cx + Math.cos(a) * r * t},${cy + Math.sin(a) * r * t}`;
+        }).join(' ');
+        return `<polygon points="${ringPts}" fill="none" stroke="var(--rule-soft)" stroke-width="1" />`;
+      }).join('');
+      // Spokes
+      const spokeSvg = points.map(p =>
+        `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(p.angle) * r}" y2="${cy + Math.sin(p.angle) * r}" stroke="var(--rule-soft)" stroke-width="1" />`
+      ).join('');
+      // Labels — use a tighter cosine threshold (0.15) for anchor decisions
+      // since the wider viewBox gives side labels more room to extend outward.
+      const labelSvg = points.map(p => {
+        const isTop = p.angle > -Math.PI / 2 - 0.1 && p.angle < -Math.PI / 2 + 0.1;
+        const isBottom = p.angle > Math.PI / 2 - 0.1 && p.angle < Math.PI / 2 + 0.1;
+        const anchor = Math.cos(p.angle) > 0.15 ? 'start' : Math.cos(p.angle) < -0.15 ? 'end' : 'middle';
+        const baseline = isTop ? 'auto' : isBottom ? 'hanging' : 'central';
+        return `<text x="${p.lx}" y="${p.ly}" text-anchor="${anchor}" dominant-baseline="${baseline}" font-family="Be Vietnam Pro, sans-serif" font-size="10" fill="var(--ink-soft)" font-weight="500">${p.name}</text>`;
+      }).join('');
+      // Data dots
+      const dotSvg = points.map(p =>
+        `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--accent)" />`
+      ).join('');
+      const html = `
+        <svg viewBox="${VB_X} 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" preserveAspectRatio="xMidYMid meet" aria-label="Profile radar">
+          ${ringSvg}
+          ${spokeSvg}
+          <polygon points="${polyPoints}" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.5" />
+          ${dotSvg}
+          ${labelSvg}
+        </svg>
+      `;
+      const radar = el('div', { class: 'radar', html });
+      return radar;
+    }
+
+    function renderResults() {
+      const profile = buildProfile();
+      const root = el('div', { class: 'screen results' });
+
+      root.appendChild(el('div', { class: 'results-eyebrow' }, 'Your work environment profile'));
+      root.appendChild(el('h1', { html: 'A shape <em>of your own</em>.' }));
+      root.appendChild(el('p', { class: 'lede' },
+        "Below: how strongly your preferences sit in each area, then a breakdown of every attribute. " +
+        "The radar shows how defined your preferences are by category — a longer reach means clearer preferences, " +
+        "not 'more' of anything."
+      ));
+
+      // Radar
+      const radarWrap = el('div', { class: 'radar-wrap' });
+      radarWrap.appendChild(renderRadar(profile));
+      radarWrap.appendChild(el('p', { class: 'caption' },
+        'Each axis is a category. Reach toward the edge means stronger, more defined preferences.'));
+      root.appendChild(radarWrap);
+
+      // Per-category cards
+      root.appendChild(el('h2', {}, 'By category'));
+      SURVEY_DATA.categories.forEach(cat => {
+        const data = profile[cat.id];
+        if (!data || !data.entries.length) return;
+        const card = el('div', { class: 'cat-card' });
+        card.appendChild(el('h3', {}, cat.name));
+        card.appendChild(el('div', { class: 'cat-meta' }, cat.description));
+        data.entries.forEach(e => {
+          const row = el('div', { class: 'attr-row' });
+          row.appendChild(el('span', { class: 'attr-name' }, e.name));
+          if (e.kind === 'likert_5' || e.kind === 'ordinal_bands') {
+            const scale = el('div', { class: 'attr-scale' });
+            const pct = ((e.response - 1) / 4) * 100;
+            scale.appendChild(el('div', { class: 'attr-marker', style: `left: ${pct}%` }));
+            row.appendChild(scale);
+          } else {
+            const display = String(e.response).replace(/_/g, ' ');
+            row.appendChild(el('span', { class: 'attr-categorical' }, display));
+          }
+          card.appendChild(row);
+        });
+        root.appendChild(card);
+      });
+
+      // Reflections
+      root.appendChild(el('h2', {}, 'Reflections'));
+      const thrived = state.responses['previous_thrived_in_c1'];
+      const struggled = state.responses['previous_struggled_in_c1'];
+      const r1 = el('div', { class: 'reflection' });
+      r1.appendChild(el('span', { class: 'reflection-label' }, 'Where you thrived'));
+      if (thrived) r1.appendChild(document.createTextNode('"' + thrived + '"'));
+      else r1.appendChild(el('span', { class: 'reflection-empty' }, 'No reflection given.'));
+      root.appendChild(r1);
+      const r2 = el('div', { class: 'reflection' });
+      r2.appendChild(el('span', { class: 'reflection-label' }, 'Where you struggled'));
+      if (struggled) r2.appendChild(document.createTextNode('"' + struggled + '"'));
+      else r2.appendChild(el('span', { class: 'reflection-empty' }, 'No reflection given.'));
+      root.appendChild(r2);
+
+      // Priorities
+      const ranking = state.responses['priority_categories_ranking_c1'];
+      if (ranking && ranking.length) {
+        root.appendChild(el('h2', {}, 'What matters most to you'));
+        const ul = el('ol', { class: 'ranking-list' });
+        ranking.forEach((item, i) => {
+          const li = el('li');
+          li.appendChild(el('span', { class: 'rank' }, String(i + 1)));
+          li.appendChild(el('span', {}, item));
+          ul.appendChild(li);
+        });
+        root.appendChild(ul);
+      }
+
+      // Deal-breakers
+      root.appendChild(el('h2', {}, 'Your deal-breakers'));
+      if (state.flagged.length) {
+        const ul = el('ul', { class: 'dealbreakers-list' });
+        state.flagged.forEach(fId => {
+          const attr = SURVEY_DATA.flaggable_attributes.find(a => a.id === fId);
+          if (!attr) return;
+          const b = state.boundaries[fId];
+          const dirText =
+            b?.direction === 'min' ? 'needs at least a minimum level' :
+            b?.direction === 'max' ? 'needs at most a maximum level' :
+            b?.direction === 'specific' ? 'needs to be a specific value' :
+            b?.direction === 'avoid' ? 'has a value to avoid' :
+            'boundary set';
+          const li = el('li');
+          li.appendChild(el('strong', {}, attr.name));
+          li.appendChild(document.createTextNode(' — ' + dirText));
+          ul.appendChild(li);
+        });
+        root.appendChild(ul);
+      } else {
+        root.appendChild(el('div', { class: 'dealbreakers-empty' }, 'You didn\'t flag any deal-breakers.'));
+      }
+
+      // Download row
+      const downloadRow = el('div', { class: 'download-row' });
+      const matchesBtn = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => { state.screen = 'matches'; window.scrollTo(0, 0); render(); }
+      });
+      matchesBtn.innerHTML = 'See your matches <span class="arrow">→</span>';
+      downloadRow.appendChild(matchesBtn);
+      const downloadBtn = el('button', { class: 'btn btn-primary', onClick: downloadProfile });
+      downloadBtn.innerHTML = 'Download profile <span class="arrow">↓</span>';
+      downloadRow.appendChild(downloadBtn);
+      root.appendChild(downloadRow);
+
+      const restart = el('div', { class: 'restart' });
+      const link = el('a', {
+        href: '#',
+        onClick: (ev) => {
+          ev.preventDefault();
+          if (confirm('Start over? Your answers will be cleared.')) {
+            state.screen = 'welcome';
+            state.responses = {};
+            state.flagged = [];
+            state.boundaries = {};
+            state.currentQuestionIdx = 0;
+            state.currentBoundaryIdx = 0;
+            window.scrollTo(0, 0);
+            render();
+          }
+        }
+      }, 'Take it again');
+      restart.appendChild(link);
+      root.appendChild(restart);
+
+      return root;
+    }
+
+    function renderMatches() {
+      const root = el('div', { class: 'screen results' });
+
+      root.appendChild(el('div', { class: 'results-eyebrow' }, 'Your ranked matches'));
+      root.appendChild(el('h1', { html: 'Six companies, <em>ranked by fit</em>.' }));
+      root.appendChild(el('p', { class: 'lede' },
+        "Six fictional companies, scored against your profile. Match percentage " +
+        "weighs each category by what you said matters most. Expand any card to " +
+        "see why."
+      ));
+
+      const caveat = el('div', { class: 'matches-caveat' });
+      caveat.innerHTML = '<strong>How matching works.</strong> For each attribute, ' +
+        'the engine infers the shape of your preference — whether more is better, ' +
+        'less is better, or there\'s a sweet spot — and scores companies against that ' +
+        'shape rather than against your raw answer. Match percentage weighs each ' +
+        'category by what you said matters most. Expand any card to see the per-attribute breakdown.';
+      root.appendChild(caveat);
+
+      // Run matching
+      const ranked = MatchEngine.rankAll(
+        state.responses,
+        state.flagged || [],
+        state.boundaries || {}
+      );
+      const nonGated = ranked.filter(r => !r.match.gated);
+      const gated = ranked.filter(r => r.match.gated);
+
+      // Render non-gated matches
+      nonGated.forEach((entry, i) => {
+        root.appendChild(renderMatchCard(entry, i + 1));
+      });
+
+      // Render gated matches separately
+      if (gated.length > 0) {
+        const div = el('div', { class: 'matches-divider' });
+        div.appendChild(el('div', { class: 'label' }, 'Ruled out by your deal-breakers'));
+        div.appendChild(el('p', { class: 'help' },
+          'These would otherwise have been ranked, but they violate one or more ' +
+          'of the deal-breakers you set.'
+        ));
+        root.appendChild(div);
+        gated.forEach((entry) => {
+          root.appendChild(renderMatchCard(entry, null));
+        });
+      }
+
+      // Back button
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => { state.screen = 'results'; window.scrollTo(0, 0); render(); }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back to profile';
+      nav.appendChild(back);
+      root.appendChild(nav);
+
+      return root;
+    }
+
+    function renderMatchCard(entry, rank) {
+      const { company, match } = entry;
+      const card = el('div', { class: 'match-card' + (match.gated ? ' gated' : '') });
+      const expanded = state.expandedMatches?.has(company.id);
+
+      if (rank != null) card.appendChild(el('div', { class: 'match-rank' }, `#${rank}`));
+      card.appendChild(el('h3', { class: 'match-name' }, company.name));
+      if (company.tagline) card.appendChild(el('p', { class: 'match-tagline' }, company.tagline));
+
+      if (!match.gated) {
+        const scoreRow = el('div', { class: 'match-score-row' });
+        const score = el('span', { class: 'match-score' });
+        score.appendChild(document.createTextNode(Math.round(match.overall * 100)));
+        score.appendChild(el('span', { class: 'match-score-suffix' }, '%'));
+        scoreRow.appendChild(score);
+        const bar = el('div', { class: 'match-score-bar' });
+        bar.appendChild(el('div', { class: 'match-score-fill', style: `width: ${match.overall * 100}%` }));
+        scoreRow.appendChild(bar);
+        card.appendChild(scoreRow);
+      }
+
+      if (company.description) {
+        card.appendChild(el('p', { class: 'match-desc' }, company.description));
+      }
+
+      if (match.gated) {
+        const reasonBox = el('div', { class: 'gated-reason' });
+        const reasons = match.gatedBy.map(g => g.name);
+        reasonBox.innerHTML = '<strong>Ruled out</strong> on: ' + reasons.join(', ') + '.';
+        card.appendChild(reasonBox);
+      } else {
+        // Toggle for breakdown
+        const toggle = el('button', {
+          class: 'match-toggle',
+          onClick: () => {
+            if (!state.expandedMatches) state.expandedMatches = new Set();
+            if (state.expandedMatches.has(company.id)) state.expandedMatches.delete(company.id);
+            else state.expandedMatches.add(company.id);
+            render();
+          }
+        }, expanded ? 'Hide breakdown' : 'See breakdown');
+        card.appendChild(toggle);
+
+        if (expanded) {
+          card.appendChild(renderBreakdown(match));
+        }
+      }
+
+      return card;
+    }
+
+    function renderBreakdown(match) {
+      const wrap = el('div', { class: 'match-breakdown' });
+
+      // M6: Headline reasons — a one-line narrative summary
+      wrap.appendChild(renderHeadlineReasons(match));
+
+      // M6: Category contributions — shows how the weighted average breaks down
+      wrap.appendChild(renderCategoryContributions(match));
+
+      const top = MatchEngine.topReasons(match, 3);
+      const bottom = MatchEngine.bottomReasons(match, 3);
+
+      const topSec = el('div', { class: 'breakdown-section' });
+      topSec.appendChild(el('div', { class: 'breakdown-label' }, 'Strongest fits'));
+      const topList = el('ul', { class: 'breakdown-list' });
+      top.forEach(r => topList.appendChild(renderReasonRow(r)));
+      topSec.appendChild(topList);
+      wrap.appendChild(topSec);
+
+      const botSec = el('div', { class: 'breakdown-section' });
+      botSec.appendChild(el('div', { class: 'breakdown-label' }, 'Biggest gaps'));
+      const botList = el('ul', { class: 'breakdown-list' });
+      bottom.forEach(r => botList.appendChild(renderReasonRow(r)));
+      botSec.appendChild(botList);
+      wrap.appendChild(botSec);
+
+      return wrap;
+    }
+
+    // M6: Generate a one-line narrative summary of the match.
+    // Uses the strongest and weakest categories to construct something specific.
+    function renderHeadlineReasons(match) {
+      const cats = SURVEY_DATA.categories;
+      const weights = match.weights || {};
+      // Find the highest-weighted category that scored well (≥0.7) and the
+      // highest-weighted category that scored poorly (<0.5).
+      const ranked = cats
+        .filter(c => match.perCategoryFit[c.id] != null)
+        .map(c => ({
+          ...c,
+          fit: match.perCategoryFit[c.id],
+          weight: weights[c.id] || 0,
+        }))
+        .sort((a, b) => b.weight - a.weight);
+
+      const goodHit = ranked.find(c => c.fit >= 0.7);
+      const poorHit = ranked.find(c => c.fit < 0.5);
+
+      const wrap = el('div', { class: 'headline-reasons' });
+      const parts = [];
+      parts.push(el('strong', {}, 'Why this score: '));
+      if (goodHit) {
+        parts.push(document.createTextNode('strong on '));
+        const span = el('span', { class: 'pos' }, goodHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(goodHit.fit * 100) + '% fit)'));
+      }
+      if (goodHit && poorHit) {
+        parts.push(document.createTextNode(', weaker on '));
+        const span = el('span', { class: 'neg' }, poorHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(poorHit.fit * 100) + '%)'));
+      } else if (poorHit && !goodHit) {
+        parts.push(document.createTextNode('weaker on '));
+        const span = el('span', { class: 'neg' }, poorHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(poorHit.fit * 100) + '% fit)'));
+      } else if (!goodHit && !poorHit) {
+        parts.push(document.createTextNode('mixed across categories — no single area dominates'));
+      }
+      parts.push(document.createTextNode('.'));
+      parts.forEach(p => wrap.appendChild(p));
+      return wrap;
+    }
+
+    // M6: Render category contributions — a bar per category showing fit,
+    // labelled with the candidate's weight on it.
+    function renderCategoryContributions(match) {
+      const sec = el('div', { class: 'contrib-section' });
+      sec.appendChild(el('div', { class: 'breakdown-label' }, 'By category'));
+      const list = el('ul', { class: 'contrib-list' });
+
+      const cats = SURVEY_DATA.categories;
+      const weights = match.weights || {};
+      // Sort by weight desc — most-important-to-candidate first
+      const ordered = cats
+        .filter(c => match.perCategoryFit[c.id] != null)
+        .sort((a, b) => (weights[b.id] || 0) - (weights[a.id] || 0));
+
+      ordered.forEach(c => {
+        const fit = match.perCategoryFit[c.id];
+        const weight = weights[c.id] || 0;
+        const weightPct = Math.round(weight * 100);
+        const isWeak = fit < 0.5;
+
+        const row = el('li', { class: 'contrib-row' });
+        const nameWrap = el('div', { class: 'contrib-name' });
+        nameWrap.appendChild(document.createTextNode(c.name));
+        nameWrap.appendChild(el('span', { class: 'weight' }, `${weightPct}% weight`));
+        row.appendChild(nameWrap);
+
+        const bar = el('div', { class: 'contrib-bar' });
+        bar.appendChild(el('div', {
+          class: 'contrib-fill' + (isWeak ? ' weak' : ''),
+          style: `width: ${fit * 100}%`
+        }));
+        row.appendChild(bar);
+
+        row.appendChild(el('span', {
+          class: 'contrib-fit' + (isWeak ? ' weak' : '')
+        }, Math.round(fit * 100) + '%'));
+
+        list.appendChild(row);
+      });
+
+      sec.appendChild(list);
+      return sec;
+    }
+
+    // M6: Render a small inline curve visualisation as SVG.
+    // Shows the candidate's preference curve with a marker at the company's value.
+    function renderCurveViz(curve, companyValue) {
+      if (!curve || curve.type === 'categorical' || curve.type === 'indifferent') return null;
+
+      // Generate fit values across the 1-5 range
+      const W = 64, H = 24;
+      const margin = 2;
+      const xRange = W - 2 * margin;
+      const yRange = H - 2 * margin;
+
+      const points = [];
+      for (let i = 0; i <= 20; i++) {
+        const v = 1 + (i / 20) * 4;
+        const fit = CurveEngine.evaluateCurve(curve, v);
+        const x = margin + (i / 20) * xRange;
+        const y = margin + (1 - fit) * yRange;
+        points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      // Marker for company value
+      let markerX = null, markerY = null;
+      if (typeof companyValue === 'number') {
+        const normalised = CurveEngine.normalisedValue
+          ? Math.max(1, Math.min(5, companyValue))  // assume already 1-5
+          : companyValue;
+        markerX = margin + ((normalised - 1) / 4) * xRange;
+        const fit = CurveEngine.evaluateCurve(curve, normalised);
+        if (fit != null) markerY = margin + (1 - fit) * yRange;
+      }
+
+      const html = `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">
+          <polyline points="${points.join(' ')}"
+                    fill="none" stroke="var(--accent)" stroke-width="1.25"
+                    stroke-linecap="round" stroke-linejoin="round" />
+          ${markerX != null && markerY != null ? `
+            <line x1="${markerX}" y1="${markerY}" x2="${markerX}" y2="${H - margin}"
+                  stroke="var(--ink-mute)" stroke-width="0.75" stroke-dasharray="1.5,1.5" />
+            <circle cx="${markerX}" cy="${markerY}" r="2.5"
+                    fill="var(--bg-paper)" stroke="var(--accent)" stroke-width="1.25" />
+          ` : ''}
+        </svg>
+      `;
+      return el('span', { class: 'curve-viz', html, 'aria-hidden': 'true' });
+    }
+
+    function renderReasonRow(r) {
+      const li = el('li');
+      const left = el('div');
+      const nameRow = el('span', { class: 'breakdown-attr' });
+      nameRow.appendChild(document.createTextNode(r.name));
+      // Inline curve viz next to the attribute name
+      const viz = renderCurveViz(r.curve, r.companyVal);
+      if (viz) nameRow.appendChild(viz);
+      left.appendChild(nameRow);
+
+      const curveText = r.curve ? describeCurve(r.curve) : '';
+      const detail = el('div', { class: 'breakdown-detail' },
+        formatValue(r.candidateVal, r.id) + ' · ' + formatValue(r.companyVal, r.id) + ' (you · them)' +
+        (curveText ? ' — ' + curveText : '')
+      );
+      left.appendChild(detail);
+      li.appendChild(left);
+      const fit = el('span', {
+        class: 'breakdown-fit' + (r.fit < 0.5 ? ' weak' : '')
+      }, Math.round(r.fit * 100) + '%');
+      li.appendChild(fit);
+      return li;
+    }
+
+    function describeCurve(curve) {
+      if (!curve) return '';
+      switch (curve.type) {
+        case 'monotonic_increasing': return 'more is better for you';
+        case 'monotonic_decreasing': return 'less is better for you';
+        case 'peaked':
+          return 'you prefer around ' + (curve.peak ?? '?') + ', tighter near it';
+        case 'u_shaped': return 'you prefer extremes, not the middle';
+        case 'indifferent': return 'no strong preference detected';
+        default: return '';
+      }
+    }
+
+    function formatValue(v, attrId) {
+      if (typeof v === 'number') return String(v);
+      if (typeof v === 'string') return v.replace(/_/g, ' ');
+      return String(v);
+    }
+
+    function downloadProfile() {
+      const out = {
+        schema_version: '1.0.0',
+        generated_at: new Date().toISOString(),
+        responses: state.responses,
+        deal_breakers: state.flagged.map(fId => ({
+          attribute_id: fId,
+          attribute_name: SURVEY_DATA.flaggable_attributes.find(a => a.id === fId)?.name,
+          boundary: state.boundaries[fId] || null,
+        })),
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'work-environment-profile.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ===========================================================================
+    // MAIN RENDER
+    // ===========================================================================
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+      let view;
+      if (state.screen === 'welcome') view = renderWelcome();
+      else if (state.screen === 'survey') view = renderQuestion();
+      else if (state.screen === 'boundary') view = renderBoundaryOrResults();
+      else if (state.screen === 'results') view = renderResults();
+      else if (state.screen === 'matches') view = renderMatches();
+      app.appendChild(view);
+    }
+
+    // Warn before close if there are unsaved responses
+    window.addEventListener('beforeunload', (e) => {
+      if (Object.keys(state.responses).length > 0 && state.screen !== 'results') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

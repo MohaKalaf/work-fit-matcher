@@ -1,0 +1,1117 @@
+# =============================================================================
+# Survey Questions
+# -----------------------------------------------------------------------------
+# Survey items for every attribute in taxonomy.yaml v1.0.0.
+# See docs/QUESTION_DESIGN.md for principles and rationale.
+#
+# Convention:
+#   - {attr}_c{n}  = candidate-side question, nth item for that attribute
+#   - {attr}_o{n}  = company-side ("organisation") question
+#   - Anchors are listed only when they differ from the parent attribute scale.
+# =============================================================================
+
+schema_version: "1.0.0"
+parent_schema: "taxonomy.yaml v1.0.0"
+last_updated: "2026-04-26"
+
+# -----------------------------------------------------------------------------
+# DESIGN PRINCIPLES (referenced per question via `principles:`)
+# -----------------------------------------------------------------------------
+design_principles:
+  - id: single_construct
+    description: "One concept per item. No double-barrels."
+  - id: balanced_anchors
+    description: "Endpoints carry equal-weight positive and negative framing."
+  - id: neutral_phrasing
+    description: "No leading language; no implied 'right answer'."
+  - id: behavioral_anchor
+    description: "Anchored in observable behaviour or specific situation, not self-perception."
+  - id: forced_choice
+    description: "Item structured to prevent everyone clustering at the agreeable end."
+  - id: concrete_over_abstract
+    description: "Concrete situations beat abstract self-rating."
+  - id: social_desirability_aware
+    description: "Phrased to reduce pull toward the socially expected answer."
+  - id: acquiescence_mitigation
+    description: "Reverse-coded variants exist for high-acquiescence-risk constructs."
+  - id: read_level
+    description: "Targeted at ~Flesch-Kincaid grade 7-8."
+  - id: variety_of_form
+    description: "Question forms vary across the survey to reduce response-set fatigue."
+
+# -----------------------------------------------------------------------------
+# ATTENTION CHECKS
+# -----------------------------------------------------------------------------
+# Recommended density: ~1 per 50 items. We have two for a ~107-item survey.
+# Order is decided in M3 (survey UI); attention checks should be distributed,
+# not clustered.
+attention_checks:
+  - id: ac_01
+    type: instructed_response
+    text: "To confirm you're reading carefully, please select 'Somewhat agree' for this item."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Strongly disagree", 3: "Neither", 5: "Strongly agree" }
+    correct_response: 4
+    notes: "Standard instructed-response check. Catches inattentive responders."
+
+  - id: ac_02
+    type: consistency_pair
+    pairs_with: [pressure_level_c1, pressure_level_c2]
+    flag_condition: "Flag if absolute difference between c1 and c2 (after reverse-coding c2) is >= 3 on a 5-point scale."
+    notes: "Two pressure_level items measure the same construct from different angles. Severe inconsistency flags the response."
+
+
+# =============================================================================
+# QUESTIONS BY CATEGORY
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Pace & Intensity
+# -----------------------------------------------------------------------------
+questions:
+
+  - id: work_pace_c1
+    attribute_id: work_pace
+    side: candidate
+    style: behavioral
+    text: "Think back to a time at work when you felt sharp, focused, and getting good things done. Which best describes the pace around you?"
+    anchors:
+      1: "Slow and steady — time to think things through"
+      3: "A balanced mix"
+      5: "Fast and shifting — energy from the speed"
+    principles: [behavioral_anchor, balanced_anchors, neutral_phrasing]
+    notes: "Anchors candidate's preference in a real memory rather than abstract self-rating, which reduces aspirational answers."
+
+  - id: work_pace_o1
+    attribute_id: work_pace
+    side: company
+    style: standard
+    text: "What pace best describes day-to-day work in this role?"
+    principles: [single_construct, neutral_phrasing]
+
+  - id: pressure_level_c1
+    attribute_id: pressure_level
+    side: candidate
+    style: forced_choice
+    text: "When stakes are high and people are watching, you tend to..."
+    anchors:
+      1: "Feel drained — you do your best work in calmer conditions"
+      3: "Handle it but it's not where you shine"
+      5: "Feel energised — high stakes pull your best work out"
+    principles: [forced_choice, balanced_anchors, neutral_phrasing]
+    notes: "Flagship attribute. Forced-choice framing prevents everyone landing at 5 (the socially-attractive answer). Balanced anchors give equal dignity to low-pressure preference."
+
+  - id: pressure_level_c2
+    attribute_id: pressure_level
+    side: candidate
+    style: situational
+    text: "Imagine your most successful work project in the last few years. Looking back, the level of pressure was..."
+    anchors:
+      1: "Pleasantly low"
+      3: "Moderate"
+      5: "Quite high"
+    principles: [behavioral_anchor, neutral_phrasing, concrete_over_abstract]
+    notes: "Triangulates pressure_level_c1 by anchoring in a concrete past event. Used in attention check ac_02. Note this asks about past experience, not preference — analysis combines them to infer the curve shape (peaked, monotonic-up, monotonic-down)."
+
+  - id: pressure_level_o1
+    attribute_id: pressure_level
+    side: company
+    style: standard
+    text: "How would you describe the typical level of pressure in this role?"
+    principles: [single_construct, neutral_phrasing]
+
+  - id: deadline_density_c1
+    attribute_id: deadline_density
+    side: candidate
+    style: behavioral
+    text: "Tight deadlines (where there's barely enough time) tend to..."
+    anchors:
+      1: "Drain me — I do worse work under them"
+      3: "Affect me about the same as anything else"
+      5: "Sharpen me — I focus better with them"
+    principles: [behavioral_anchor, balanced_anchors, neutral_phrasing]
+
+  - id: deadline_density_o1
+    attribute_id: deadline_density
+    side: company
+    style: standard
+    text: "How frequent and tight are deadlines in this role?"
+    principles: [single_construct]
+
+  - id: workload_volume_c1
+    attribute_id: workload_volume
+    side: candidate
+    style: forced_choice
+    text: "Which is more your style?"
+    anchors:
+      1: "A focused workload where I do a few things very well"
+      3: "Roughly balanced"
+      5: "A heavy workload where I move a lot at once"
+    principles: [forced_choice, balanced_anchors]
+
+  - id: workload_volume_o1
+    attribute_id: workload_volume
+    side: company
+    style: standard
+    text: "How heavy is the typical workload in this role?"
+    principles: [single_construct]
+
+  - id: context_switching_c1
+    attribute_id: context_switching
+    side: candidate
+    style: forced_choice
+    text: "On a productive day, you tend to..."
+    anchors:
+      1: "Sink deep into one thing for hours at a time"
+      3: "A mix"
+      5: "Move fluidly between many threads"
+    principles: [forced_choice, behavioral_anchor, balanced_anchors]
+    notes: "Strong candidate variance — neurodivergent profiles often differ sharply here. Phrasing avoids implying one mode is better."
+
+  - id: context_switching_o1
+    attribute_id: context_switching
+    side: company
+    style: standard
+    text: "How much does this role involve juggling multiple unrelated threads at once?"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Autonomy & Structure
+  # ---------------------------------------------------------------------------
+  - id: decision_authority_c1
+    attribute_id: decision_authority
+    side: candidate
+    style: behavioral
+    text: "When it comes to decisions about how your own work gets done, you'd rather..."
+    anchors:
+      1: "Have a manager set the direction and call the shots"
+      3: "Share decisions with a manager"
+      5: "Be trusted to decide for yourself"
+    principles: [behavioral_anchor, balanced_anchors, neutral_phrasing]
+    notes: "Phrasing 'be trusted' for the high-end and 'have a manager' for the low-end equalises social desirability — neither sounds weak."
+
+  - id: decision_authority_o1
+    attribute_id: decision_authority
+    side: company
+    style: standard
+    text: "How much decision-making authority does this role hold over its own work?"
+    principles: [single_construct]
+
+  - id: process_formality_c1
+    attribute_id: process_formality
+    side: candidate
+    style: forced_choice
+    text: "You do better in environments where..."
+    anchors:
+      1: "Things are done however works in the moment"
+      3: "There's a mix"
+      5: "Processes are documented and consistent"
+    principles: [forced_choice, balanced_anchors]
+
+  - id: process_formality_o1
+    attribute_id: process_formality
+    side: company
+    style: standard
+    text: "How formal and documented are processes here?"
+    principles: [single_construct]
+
+  - id: oversight_level_c1
+    attribute_id: oversight_level
+    side: candidate
+    style: behavioral
+    text: "Frequent manager check-ins (e.g. daily standups, weekly 1:1s, regular reviews) are..."
+    anchors:
+      1: "Helpful — I do better with regular check-ins"
+      3: "Neither here nor there"
+      5: "Tiring — I do better with space"
+    principles: [behavioral_anchor, balanced_anchors, social_desirability_aware]
+    notes: "Concrete examples of oversight anchor the abstract construct. Anchor wording avoids 'micromanagement' (loaded) and 'autonomy' (also loaded)."
+
+  - id: oversight_level_o1
+    attribute_id: oversight_level
+    side: company
+    style: standard
+    text: "How much oversight does this role typically receive?"
+    principles: [single_construct]
+
+  - id: role_definition_clarity_c1
+    attribute_id: role_definition_clarity
+    side: candidate
+    style: forced_choice
+    text: "Which is closer to what you want from a role?"
+    anchors:
+      1: "A clearly-defined role where I know exactly what's expected"
+      3: "A mix"
+      5: "An open role where I shape the scope as I go"
+    principles: [forced_choice, balanced_anchors, neutral_phrasing]
+
+  - id: role_definition_clarity_c2
+    attribute_id: role_definition_clarity
+    side: candidate
+    style: situational
+    text: "When a job description is vague about your day-to-day, you usually feel..."
+    anchors:
+      1: "Uneasy — you want to know what you're walking into"
+      3: "Neither"
+      5: "Curious — there's room to make it your own"
+    principles: [situational, balanced_anchors]
+    notes: "Triangulates role_definition_clarity_c1 from a different angle (reaction to ambiguity at the job-description stage)."
+
+  - id: role_definition_clarity_o1
+    attribute_id: role_definition_clarity
+    side: company
+    style: standard
+    text: "How well-defined vs. evolving is this role?"
+    principles: [single_construct]
+
+  - id: workflow_flexibility_c1
+    attribute_id: workflow_flexibility
+    side: candidate
+    style: standard
+    text: "How important is it to be able to choose your own working methods?"
+    anchors:
+      1: "Not important — happy to follow set methods"
+      3: "Somewhat"
+      5: "Very important"
+    principles: [balanced_anchors]
+
+  - id: workflow_flexibility_o1
+    attribute_id: workflow_flexibility
+    side: company
+    style: standard
+    text: "How much freedom does this role have in choosing its own methods?"
+    principles: [single_construct]
+
+  - id: goal_setting_locus_c1
+    attribute_id: goal_setting_locus
+    side: candidate
+    style: standard
+    text: "How would you most like your goals to be set?"
+    anchors:
+      1: "Assigned to me by a manager"
+      3: "Set together with a manager"
+      5: "Set by me, reviewed with a manager"
+    principles: [neutral_phrasing, balanced_anchors]
+
+  - id: goal_setting_locus_o1
+    attribute_id: goal_setting_locus
+    side: company
+    style: standard
+    text: "How are goals typically set for this role?"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Collaboration & Social
+  # ---------------------------------------------------------------------------
+  - id: interaction_frequency_c1
+    attribute_id: interaction_frequency
+    side: candidate
+    style: behavioral
+    text: "After a workday filled with talking to and working closely with other people, you usually feel..."
+    anchors:
+      1: "Drained — you need real recovery time"
+      3: "Mixed — depends on the people"
+      5: "Energised — that's the good stuff"
+    principles: [behavioral_anchor, balanced_anchors, social_desirability_aware]
+    notes: "The classic introvert/extrovert axis. Behavioral framing (post-day reaction) sidesteps identity labels and reduces social-desirability bias toward 'I love working with people'."
+
+  - id: interaction_frequency_o1
+    attribute_id: interaction_frequency
+    side: company
+    style: standard
+    text: "How much of this role is spent in direct interaction with others?"
+    principles: [single_construct]
+
+  - id: team_size_preferred_c1
+    attribute_id: team_size_preferred
+    side: candidate
+    style: standard
+    text: "What size immediate team feels best to work in day-to-day?"
+    principles: [single_construct]
+
+  - id: team_size_preferred_o1
+    attribute_id: team_size_preferred
+    side: company
+    style: standard
+    text: "How big is the immediate team this role works with day-to-day?"
+    principles: [single_construct]
+
+  - id: cross_functional_exposure_c1
+    attribute_id: cross_functional_exposure
+    side: candidate
+    style: standard
+    text: "How much do you want your work to involve people from different disciplines or functions?"
+    anchors:
+      1: "I prefer staying within my own discipline"
+      3: "Some mix is good"
+      5: "I want broad cross-functional work"
+    principles: [balanced_anchors]
+
+  - id: cross_functional_exposure_o1
+    attribute_id: cross_functional_exposure
+    side: company
+    style: standard
+    text: "How cross-functional is this role?"
+    principles: [single_construct]
+
+  - id: meeting_load_c1
+    attribute_id: meeting_load
+    side: candidate
+    style: behavioral
+    text: "Roughly how many hours per week of meetings still leaves you productive?"
+    anchors:
+      1: "Almost none (under 2 hours/week)"
+      2: "A few (2-5 hours/week)"
+      3: "Moderate (5-10 hours/week)"
+      4: "Heavy (10-15 hours/week)"
+      5: "Very heavy (15+ hours/week)"
+    principles: [behavioral_anchor, concrete_over_abstract]
+    notes: "Concrete hour ranges anchor a construct people otherwise rate inconsistently. Critical for non-monotonic curves: many candidates have a ceiling above which productivity drops sharply."
+
+  - id: meeting_load_o1
+    attribute_id: meeting_load
+    side: company
+    style: standard
+    text: "How many hours of meetings per week does this role typically involve?"
+    anchors:
+      1: "Under 2 hours/week"
+      2: "2-5 hours/week"
+      3: "5-10 hours/week"
+      4: "10-15 hours/week"
+      5: "15+ hours/week"
+    principles: [concrete_over_abstract]
+
+  - id: public_facing_work_c1
+    attribute_id: public_facing_work
+    side: candidate
+    style: situational
+    text: "Work that puts you in front of customers or external audiences (calls, presentations, public events) is..."
+    anchors:
+      1: "Something I'd rather avoid"
+      3: "Fine in moderation"
+      5: "Something I actively enjoy"
+    principles: [situational, balanced_anchors, neutral_phrasing]
+
+  - id: public_facing_work_o1
+    attribute_id: public_facing_work
+    side: company
+    style: standard
+    text: "How much of this role involves customers or external audiences?"
+    principles: [single_construct]
+
+  - id: solo_vs_group_balance_c1
+    attribute_id: solo_vs_group_balance
+    side: candidate
+    style: forced_choice
+    text: "Roughly what split of solo work to group work feels right to you?"
+    anchors:
+      1: "Mostly solo (~80% alone)"
+      3: "Roughly even"
+      5: "Mostly group (~80% with others)"
+    principles: [forced_choice, concrete_over_abstract]
+
+  - id: solo_vs_group_balance_o1
+    attribute_id: solo_vs_group_balance
+    side: company
+    style: standard
+    text: "What's the typical solo-to-group split in this role?"
+    anchors:
+      1: "Mostly solo (~80% alone)"
+      3: "Roughly even"
+      5: "Mostly group (~80% with others)"
+    principles: [concrete_over_abstract]
+
+
+  # ---------------------------------------------------------------------------
+  # Communication Style
+  # ---------------------------------------------------------------------------
+  - id: sync_vs_async_c1
+    attribute_id: sync_vs_async
+    side: candidate
+    style: forced_choice
+    text: "When you need to discuss something important with a colleague, you'd usually rather..."
+    anchors:
+      1: "Send a written message and wait for a reply"
+      3: "Either, depending on what it is"
+      5: "Have a quick call"
+    principles: [forced_choice, behavioral_anchor]
+
+  - id: sync_vs_async_o1
+    attribute_id: sync_vs_async
+    side: company
+    style: standard
+    text: "How does important communication tend to happen in this team?"
+    anchors:
+      1: "Mostly written / asynchronous"
+      3: "Mixed"
+      5: "Mostly calls / synchronous"
+    principles: [single_construct]
+
+  - id: written_vs_verbal_c1
+    attribute_id: written_vs_verbal
+    side: candidate
+    style: forced_choice
+    text: "You communicate most clearly when..."
+    anchors:
+      1: "Writing things down"
+      3: "Either works"
+      5: "Talking them through out loud"
+    principles: [forced_choice, balanced_anchors]
+
+  - id: written_vs_verbal_o1
+    attribute_id: written_vs_verbal
+    side: company
+    style: standard
+    text: "What's the default mode for important communication in this team?"
+    anchors:
+      1: "Written-first culture"
+      3: "Mixed"
+      5: "Verbal-first culture"
+    principles: [single_construct]
+
+  - id: communication_directness_c1
+    attribute_id: communication_directness
+    side: candidate
+    style: situational
+    text: "When a colleague disagrees with you, you'd rather they..."
+    anchors:
+      1: "Frame it gently and diplomatically"
+      3: "Mix of the two"
+      5: "Say it directly, even bluntly"
+    principles: [situational, balanced_anchors, social_desirability_aware]
+    notes: "Most people overstate their directness preference when asked abstractly. Situational framing in receiver mode reduces this bias."
+
+  - id: communication_directness_c2
+    attribute_id: communication_directness
+    side: candidate
+    style: reverse_coded
+    text: "When you have something hard to say, you usually..."
+    anchors:
+      1: "Find the most diplomatic way to say it"
+      3: "Both, depending"
+      5: "Just say it directly"
+    reverse_coded: false
+    principles: [acquiescence_mitigation, situational]
+    notes: "Pairs with c1 to check directness preference is consistent in both giving and receiving directions. Mismatch is informative, not necessarily an attention-check failure."
+
+  - id: communication_directness_o1
+    attribute_id: communication_directness
+    side: company
+    style: standard
+    text: "How direct is communication in this team's culture?"
+    principles: [single_construct]
+
+  - id: feedback_directness_c1
+    attribute_id: feedback_directness
+    side: candidate
+    style: situational
+    text: "When you receive feedback on your work, you'd rather it be..."
+    anchors:
+      1: "Carefully softened so it lands well"
+      3: "Balanced"
+      5: "Direct, even if it stings"
+    principles: [situational, balanced_anchors, social_desirability_aware]
+
+  - id: feedback_directness_c2
+    attribute_id: feedback_directness
+    side: candidate
+    style: situational
+    text: "When you give feedback to a colleague, you usually..."
+    anchors:
+      1: "Soften it so it doesn't sting"
+      3: "Balance the two"
+      5: "Give it straight, even if it stings"
+    principles: [situational, balanced_anchors]
+    notes: "Receiving and giving feedback preferences can diverge. Both are useful inputs. M5 may treat them as a single construct or split — TBD with data."
+
+  - id: feedback_directness_o1
+    attribute_id: feedback_directness
+    side: company
+    style: standard
+    text: "How direct is feedback typically delivered here?"
+    principles: [single_construct]
+
+  - id: conflict_engagement_c1
+    attribute_id: conflict_engagement
+    side: candidate
+    style: situational
+    text: "When you and a colleague clearly disagree, you'd rather..."
+    anchors:
+      1: "Smooth it over and find a quiet way through"
+      3: "Depends on the situation"
+      5: "Surface it openly and work it out"
+    principles: [situational, balanced_anchors, social_desirability_aware]
+    notes: "Strong social desirability bias toward 'surface it openly.' Anchor 'find a quiet way through' is phrased to give legitimacy to the lower end."
+
+  - id: conflict_engagement_o1
+    attribute_id: conflict_engagement
+    side: company
+    style: standard
+    text: "How does this team typically handle disagreement?"
+    anchors:
+      1: "Smoothed over, kept private"
+      3: "Engaged when needed"
+      5: "Actively surfaced and debated"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Growth & Development
+  # ---------------------------------------------------------------------------
+  - id: feedback_frequency_c1
+    attribute_id: feedback_frequency
+    side: candidate
+    style: standard
+    text: "How often do you want feedback on your work?"
+    anchors:
+      1: "Once a year is fine"
+      2: "A few times a year"
+      3: "About once a month"
+      4: "Weekly"
+      5: "Continuously, in the moment"
+    principles: [concrete_over_abstract]
+    notes: "Concrete time intervals replace 'rare/frequent' which different people interpret differently."
+
+  - id: feedback_frequency_o1
+    attribute_id: feedback_frequency
+    side: company
+    style: standard
+    text: "How often is feedback typically given to people in this role?"
+    anchors:
+      1: "Annual review"
+      2: "A few times a year"
+      3: "About monthly"
+      4: "Weekly"
+      5: "Continuous, in the moment"
+    principles: [concrete_over_abstract]
+
+  - id: learning_support_c1
+    attribute_id: learning_support
+    side: candidate
+    style: standard
+    text: "How important is formal learning support (training budget, paid courses, dedicated learning time)?"
+    anchors:
+      1: "Not important — I learn on my own"
+      3: "Nice to have"
+      5: "Very important — I want real investment in my development"
+    principles: [balanced_anchors, concrete_over_abstract]
+
+  - id: learning_support_o1
+    attribute_id: learning_support
+    side: company
+    style: standard
+    text: "How much formal learning support does this company provide (budget, time, structure)?"
+    principles: [single_construct, concrete_over_abstract]
+
+  - id: mentorship_availability_c1
+    attribute_id: mentorship_availability
+    side: candidate
+    style: standard
+    text: "How important is having access to a mentor inside the company?"
+    anchors:
+      1: "Not important"
+      3: "Nice to have"
+      5: "Very important"
+    principles: [balanced_anchors]
+
+  - id: mentorship_availability_o1
+    attribute_id: mentorship_availability
+    side: company
+    style: standard
+    text: "How available is mentorship in this organisation?"
+    principles: [single_construct]
+
+  - id: skill_stretch_c1
+    attribute_id: skill_stretch
+    side: candidate
+    style: behavioral
+    text: "Roughly what percentage of your work would you ideally be doing where you don't yet know the answer?"
+    anchors:
+      1: "Under 10% — I want to use what I already know"
+      2: "10-25%"
+      3: "25-50%"
+      4: "50-75%"
+      5: "75%+ — most of it should be unfamiliar"
+    principles: [behavioral_anchor, concrete_over_abstract]
+    notes: "Almost universally peaked. Concrete percentages anchor the construct better than 'how much stretch?'"
+
+  - id: skill_stretch_c2
+    attribute_id: skill_stretch
+    side: candidate
+    style: situational
+    text: "When you're given a task you've never done before, you usually feel..."
+    anchors:
+      1: "Anxious — you'd rather have practiced first"
+      3: "Mixed"
+      5: "Excited — that's the fun part"
+    principles: [situational, balanced_anchors]
+    notes: "Triangulates skill_stretch_c1 from emotional-reaction angle. Two together help fit the peak position more accurately."
+
+  - id: skill_stretch_o1
+    attribute_id: skill_stretch
+    side: company
+    style: standard
+    text: "How often does this role require doing things the person hasn't done before?"
+    principles: [single_construct]
+
+  - id: progression_clarity_c1
+    attribute_id: progression_clarity
+    side: candidate
+    style: standard
+    text: "How important is having a clear, structured path for promotion and progression?"
+    principles: [single_construct, balanced_anchors]
+
+  - id: progression_clarity_o1
+    attribute_id: progression_clarity
+    side: company
+    style: standard
+    text: "How clear and structured is the progression path for this role?"
+    principles: [single_construct]
+
+  - id: failure_tolerance_c1
+    attribute_id: failure_tolerance
+    side: candidate
+    style: situational
+    text: "When you make a real mistake at work, you most need..."
+    anchors:
+      1: "A clear correction so it doesn't happen again"
+      3: "A mix"
+      5: "Space to learn from it without it counting against you"
+    principles: [situational, balanced_anchors, neutral_phrasing]
+    notes: "One of the few attributes where monotonic-increasing dominates (almost everyone wants high psychological safety). Anchor 1 phrased respectably to avoid making 'less safe' sound bad — important for honest reporting."
+
+  - id: failure_tolerance_o1
+    attribute_id: failure_tolerance
+    side: company
+    style: standard
+    text: "How does this culture handle mistakes?"
+    anchors:
+      1: "Mistakes are corrected and tracked"
+      3: "Tolerated"
+      5: "Treated as learning, actively welcomed"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Mission & Meaning
+  # ---------------------------------------------------------------------------
+  - id: mission_alignment_importance_c1
+    attribute_id: mission_alignment_importance
+    side: candidate
+    style: forced_choice
+    text: "Which is closer to true for you?"
+    anchors:
+      1: "A job is a job — pay, conditions, and people matter more than mission"
+      3: "Both, equally"
+      5: "Mission alignment is essential — I won't do work I don't believe in"
+    principles: [forced_choice, balanced_anchors, social_desirability_aware]
+    notes: "High social desirability toward the mission-driven end. Anchor 1 written respectably ('pay, conditions, and people') to legitimise honest 'not mission-led' answers."
+
+  - id: mission_alignment_importance_o1
+    attribute_id: mission_alignment_importance
+    side: company
+    style: standard
+    text: "How mission-driven is this organisation?"
+    anchors:
+      1: "Commercial — mission isn't the centre"
+      3: "Both matter"
+      5: "Deeply mission-led"
+    principles: [single_construct]
+
+  - id: impact_visibility_c1
+    attribute_id: impact_visibility
+    side: candidate
+    style: standard
+    text: "How important is it to see the real-world effect of your work?"
+    anchors:
+      1: "Not important — I'm fine working on abstract or upstream things"
+      3: "Somewhat"
+      5: "Very important — I need to see the impact"
+    principles: [balanced_anchors]
+
+  - id: impact_visibility_o1
+    attribute_id: impact_visibility
+    side: company
+    style: standard
+    text: "How visible is the downstream impact of this role's work?"
+    principles: [single_construct]
+
+  - id: ethics_considerations_weight_c1
+    attribute_id: ethics_considerations_weight
+    side: candidate
+    style: situational
+    text: "When ethical concerns come up in work decisions, you'd want them to be..."
+    anchors:
+      1: "Considered when relevant, but the work comes first"
+      3: "A regular part of the conversation"
+      5: "Central to almost every decision"
+    principles: [situational, balanced_anchors, social_desirability_aware]
+    notes: "Ethics has heavy social desirability pull. Anchor 1 is phrased without judgement to allow honest reporting."
+
+  - id: ethics_considerations_weight_o1
+    attribute_id: ethics_considerations_weight
+    side: company
+    style: standard
+    text: "How central are ethical considerations in this organisation's decisions?"
+    principles: [single_construct]
+
+  - id: user_proximity_c1
+    attribute_id: user_proximity
+    side: candidate
+    style: standard
+    text: "How close to end users (or beneficiaries) of your work do you want to be?"
+    anchors:
+      1: "Far — I prefer not to be in direct contact"
+      3: "Some indirect contact is fine"
+      5: "Direct daily contact"
+    principles: [balanced_anchors]
+
+  - id: user_proximity_o1
+    attribute_id: user_proximity
+    side: company
+    style: standard
+    text: "How close is this role to end users or beneficiaries?"
+    principles: [single_construct]
+
+  - id: industry_domain_specificity_c1
+    attribute_id: industry_domain_specificity
+    side: candidate
+    style: standard
+    text: "How tied are you to working in a specific industry or domain?"
+    anchors:
+      1: "Not tied at all — I'm domain-agnostic"
+      3: "Some preferences"
+      5: "I'll only work in one specific domain"
+    principles: [balanced_anchors]
+
+  - id: industry_domain_specificity_o1
+    attribute_id: industry_domain_specificity
+    side: company
+    style: standard
+    text: "How specialised is the industry context of this role?"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Work-Life & Environment
+  # ---------------------------------------------------------------------------
+  - id: hours_expectation_c1
+    attribute_id: hours_expectation
+    side: candidate
+    style: standard
+    text: "What weekly hours fit best with the rest of your life right now?"
+    principles: [single_construct, concrete_over_abstract]
+
+  - id: hours_expectation_o1
+    attribute_id: hours_expectation
+    side: company
+    style: standard
+    text: "What weekly hours does this role typically involve?"
+    principles: [single_construct, concrete_over_abstract]
+
+  - id: schedule_flexibility_c1
+    attribute_id: schedule_flexibility
+    side: candidate
+    style: standard
+    text: "How much flexibility do you need in setting your own working hours?"
+    anchors:
+      1: "Fixed hours are fine"
+      3: "Some flexibility"
+      5: "I need to set my own hours"
+    principles: [balanced_anchors]
+
+  - id: schedule_flexibility_o1
+    attribute_id: schedule_flexibility
+    side: company
+    style: standard
+    text: "How flexible are working hours in this role?"
+    principles: [single_construct]
+
+  - id: location_mode_c1
+    attribute_id: location_mode
+    side: candidate
+    style: standard
+    text: "Which location setup do you want?"
+    principles: [single_construct]
+
+  - id: location_mode_o1
+    attribute_id: location_mode
+    side: company
+    style: standard
+    text: "What's the location setup for this role?"
+    principles: [single_construct]
+
+  - id: travel_frequency_c1
+    attribute_id: travel_frequency
+    side: candidate
+    style: standard
+    text: "How much business travel works for your life right now?"
+    principles: [single_construct, concrete_over_abstract]
+
+  - id: travel_frequency_o1
+    attribute_id: travel_frequency
+    side: company
+    style: standard
+    text: "How much travel does this role involve?"
+    principles: [single_construct]
+
+  - id: after_hours_contact_norm_c1
+    attribute_id: after_hours_contact_norm
+    side: candidate
+    style: behavioral
+    text: "Being contacted by colleagues outside working hours (evenings, weekends) is..."
+    anchors:
+      1: "A line I'd rather not have crossed"
+      3: "Fine sometimes, depending"
+      5: "Normal and expected — it's how the work flows"
+    principles: [behavioral_anchor, balanced_anchors, neutral_phrasing]
+
+  - id: after_hours_contact_norm_o1
+    attribute_id: after_hours_contact_norm
+    side: company
+    style: standard
+    text: "How common is after-hours contact in this team?"
+    principles: [single_construct]
+
+  - id: physical_environment_c1
+    attribute_id: physical_environment
+    side: candidate
+    style: situational
+    text: "(For in-person work) The physical workspace where you focus best is..."
+    anchors:
+      1: "Quiet, library-like"
+      3: "Moderate background activity"
+      5: "Active, buzzy, lots going on"
+    principles: [situational, balanced_anchors]
+    notes: "Skip-logic: not asked if location_mode_c1 is 'fully_remote'."
+
+  - id: physical_environment_o1
+    attribute_id: physical_environment
+    side: company
+    style: standard
+    text: "What's the physical workspace like (when in person)?"
+    anchors:
+      1: "Quiet, focused"
+      3: "Moderate"
+      5: "Active, buzzy, open"
+    principles: [single_construct]
+
+
+  # ---------------------------------------------------------------------------
+  # Stability & Risk
+  # ---------------------------------------------------------------------------
+  - id: org_stage_preference_c1
+    attribute_id: org_stage_preference
+    side: candidate
+    style: standard
+    text: "What stage of organisation suits you best right now?"
+    principles: [single_construct]
+
+  - id: org_stage_preference_o1
+    attribute_id: org_stage_preference
+    side: company
+    style: standard
+    text: "What stage is this organisation at?"
+    principles: [single_construct]
+
+  - id: role_change_frequency_c1
+    attribute_id: role_change_frequency
+    side: candidate
+    style: standard
+    text: "How stable do you want your role's responsibilities to be over time?"
+    anchors:
+      1: "Stable — I want my role to stay broadly the same"
+      3: "Some shifts are fine"
+      5: "I want my role to constantly evolve"
+    principles: [balanced_anchors, neutral_phrasing]
+
+  - id: role_change_frequency_o1
+    attribute_id: role_change_frequency
+    side: company
+    style: standard
+    text: "How often does this role's scope shift over time?"
+    principles: [single_construct]
+
+  - id: financial_stability_priority_c1
+    attribute_id: financial_stability_priority
+    side: candidate
+    style: forced_choice
+    text: "Which is closer to true for you right now?"
+    anchors:
+      1: "I can handle income variability for the right opportunity"
+      3: "Both matter"
+      5: "I need predictable, stable income"
+    principles: [forced_choice, balanced_anchors, neutral_phrasing]
+
+  - id: financial_stability_priority_o1
+    attribute_id: financial_stability_priority
+    side: company
+    style: standard
+    text: "How stable and predictable is the financial picture for this role?"
+    principles: [single_construct]
+
+  - id: compensation_structure_c1
+    attribute_id: compensation_structure
+    side: candidate
+    style: standard
+    text: "What compensation structure do you most prefer?"
+    principles: [single_construct]
+
+  - id: compensation_structure_o1
+    attribute_id: compensation_structure
+    side: company
+    style: standard
+    text: "What compensation structure does this role use?"
+    principles: [single_construct]
+
+  - id: job_security_priority_c1
+    attribute_id: job_security_priority
+    side: candidate
+    style: forced_choice
+    text: "Which is closer to true for you?"
+    anchors:
+      1: "I'd take more risk for more upside or interest"
+      3: "Both matter"
+      5: "Job security is paramount"
+    principles: [forced_choice, balanced_anchors]
+
+  - id: job_security_priority_o1
+    attribute_id: job_security_priority
+    side: company
+    style: standard
+    text: "How secure are roles in this organisation?"
+    principles: [single_construct]
+
+  - id: resourcing_norm_c1
+    attribute_id: resourcing_norm
+    side: candidate
+    style: forced_choice
+    text: "Which environment do you do better work in?"
+    anchors:
+      1: "Scrappy and constrained — figuring it out with what's there"
+      3: "Either works"
+      5: "Well-resourced — proper tools, time, and budget"
+    principles: [forced_choice, balanced_anchors]
+
+  - id: resourcing_norm_o1
+    attribute_id: resourcing_norm
+    side: company
+    style: standard
+    text: "How well-resourced is this role/team?"
+    principles: [single_construct]
+
+
+# =============================================================================
+# CANDIDATE-ONLY QUESTIONS
+# =============================================================================
+candidate_only_questions:
+
+  - id: priority_categories_ranking_c1
+    attribute_id: priority_categories_ranking
+    style: ranking
+    text: "Drag these areas into the order they matter to you right now in choosing a role — most important at the top."
+    items_to_rank:
+      - "Pace & Intensity (speed, pressure, deadlines)"
+      - "Autonomy & Structure (decision authority, oversight, process)"
+      - "Collaboration & Social (interaction, team size, public-facing work)"
+      - "Communication Style (sync/async, directness, conflict)"
+      - "Growth & Development (feedback, learning, mentorship, stretch)"
+      - "Mission & Meaning (alignment, impact, ethics)"
+      - "Work-Life & Environment (hours, flexibility, location, travel)"
+      - "Stability & Risk (org stage, role change, compensation, security)"
+    principles: [forced_choice]
+    notes: "Forced ranking prevents 'everything is important' clustering. Output drives top-level category weights in matching."
+
+  - id: deal_breakers_c1
+    attribute_id: deal_breakers
+    style: multi_select
+    text: "Pick up to 5 things where mismatch would actually rule a job out for you. (You'll specify the boundary on each one.)"
+    instruction: "Then for each pick, indicate whether you need a minimum, a maximum, or a specific value."
+    max_selections: 5
+    options_source: "paired_attributes where importance_flaggable: true"
+    principles: [forced_choice]
+    notes: "Hard cap of 5 forces real prioritisation. M5 treats deal-breaker mismatch as zero overall match score, not a soft signal."
+
+  - id: career_stage_self_c1
+    attribute_id: career_stage_self
+    style: standard
+    text: "Where would you place yourself in your career right now?"
+    options:
+      - "Early career"
+      - "Mid career"
+      - "Senior"
+      - "Leadership"
+      - "In transition"
+      - "Returning after a break"
+    principles: [neutral_phrasing]
+    notes: "Self-described, not pegged to years of experience — a returner with 15 years' experience may legitimately answer 'in transition' or 'returning'."
+
+  - id: previous_thrived_in_c1
+    attribute_id: previous_thrived_in
+    style: free_text
+    text: "Describe a past work environment where you really thrived. What was happening around you, and what about it worked for you?"
+    max_chars: 500
+    principles: [concrete_over_abstract, behavioral_anchor]
+    notes: "Free-text validation signal. Used in M2+ to check whether the structured profile matches what the candidate describes in their own words."
+
+  - id: previous_struggled_in_c1
+    attribute_id: previous_struggled_in
+    style: free_text
+    text: "Describe a past work environment where you really struggled. What was happening, and what made it hard for you?"
+    max_chars: 500
+    principles: [concrete_over_abstract, behavioral_anchor]
+    notes: "Pairs with previous_thrived_in. Negative case validation often reveals different dimensions than positive case."
+
+
+# =============================================================================
+# COMPANY-ONLY QUESTIONS
+# =============================================================================
+company_only_questions:
+
+  - id: org_size_headcount_o1
+    attribute_id: org_size_headcount
+    style: standard
+    text: "How many people work at the organisation overall?"
+    principles: [single_construct]
+
+  - id: industry_sector_o1
+    attribute_id: industry_sector
+    style: multi_select
+    text: "Which sector(s) does the organisation operate in? (Select all that apply.)"
+    principles: [single_construct]
+
+  - id: funding_or_org_type_o1
+    attribute_id: funding_or_org_type
+    style: standard
+    text: "How is the organisation financed and structured?"
+    principles: [single_construct]
+
+  - id: regulatory_environment_o1
+    attribute_id: regulatory_environment
+    style: standard
+    text: "How regulated is the working environment in this role?"
+    anchors:
+      1: "Light or none"
+      3: "Moderate"
+      5: "Heavily regulated (e.g. finance, healthcare, public sector compliance)"
+    principles: [concrete_over_abstract]
+    notes: "Concrete examples in anchor 5 reduce inconsistent interpretation."
+
+  - id: hiring_role_seniority_o1
+    attribute_id: hiring_role_seniority
+    style: standard
+    text: "What's the seniority level of this role?"
+    principles: [single_construct]
+
+
+# =============================================================================
+# OPEN FOR M3 (SURVEY UI)
+# =============================================================================
+# - Question ordering / sequencing (currently grouped by category for review;
+#   distribute attention checks, mix question forms, defer sensitive items).
+# - Skip-logic rules (e.g. physical_environment_c1 skipped if fully_remote).
+# - Categorical-scale distance metrics for location_mode and compensation_structure.
+# - Free-text parsing for previous_thrived_in / previous_struggled_in.

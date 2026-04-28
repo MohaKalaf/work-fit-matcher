@@ -1,0 +1,760 @@
+# =============================================================================
+# Work Environment Fit Taxonomy
+# -----------------------------------------------------------------------------
+# Schema for matching candidates to companies on environmental/cultural fit.
+# v1: 50 candidate-side attributes, 50 company-side attributes.
+# 45 are paired (asked of both sides in different framing); 5 are unique to
+# each side. See docs/TAXONOMY.md for full design rationale.
+# =============================================================================
+
+schema_version: "1.0.0"
+last_updated: "2026-04-26"
+counts:
+  paired_attributes: 45
+  candidate_only_attributes: 5
+  company_only_attributes: 5
+  total_candidate_side: 50
+  total_company_side: 50
+
+# -----------------------------------------------------------------------------
+# CATEGORIES
+# -----------------------------------------------------------------------------
+categories:
+  - id: pace_intensity
+    name: "Pace & Intensity"
+    description: "How fast, pressured, and dense the day-to-day work feels."
+
+  - id: autonomy_structure
+    name: "Autonomy & Structure"
+    description: "How much direction, process, and oversight shape the work."
+
+  - id: collaboration_social
+    name: "Collaboration & Social"
+    description: "How much, with whom, and in what configurations people work together."
+
+  - id: communication_style
+    name: "Communication Style"
+    description: "How information moves: sync/async, written/verbal, direct/diplomatic."
+
+  - id: growth_development
+    name: "Growth & Development"
+    description: "How feedback, learning, mentorship, and stretch are handled."
+
+  - id: mission_meaning
+    name: "Mission & Meaning"
+    description: "How much the work's purpose, ethics, and impact matter and are visible."
+
+  - id: work_life_environment
+    name: "Work-Life & Environment"
+    description: "Hours, flexibility, location, travel, and physical setting."
+
+  - id: stability_risk
+    name: "Stability & Risk"
+    description: "Org maturity, role change, financial security, compensation structure."
+
+
+# -----------------------------------------------------------------------------
+# SCALE TYPES
+# -----------------------------------------------------------------------------
+# All attributes use one of these scale types. Anchors are attribute-specific.
+scale_types:
+  likert_5:
+    description: "5-point semantic differential. Mid-point allowed."
+  ordinal_bands:
+    description: "Ordered discrete bands (e.g. headcount ranges)."
+  categorical:
+    description: "Unordered categorical choice."
+  multi_select:
+    description: "Pick any number from a list."
+  ranking:
+    description: "Rank a set of items by priority."
+
+
+# -----------------------------------------------------------------------------
+# CURVE TYPES (used in matching engine, M5)
+# -----------------------------------------------------------------------------
+# Each candidate's preference for an attribute is modelled as one of:
+curve_types:
+  monotonic_increasing: "More is always better for this candidate."
+  monotonic_decreasing: "Less is always better for this candidate."
+  peaked: "There's a sweet spot; too little or too much is worse."
+  u_shaped: "Extremes are preferred; middle is worst."
+  indifferent: "Candidate has no strong preference on this attribute."
+
+
+# =============================================================================
+# PAIRED ATTRIBUTES (45)
+# Asked of both candidates and companies, with side-specific framing.
+# =============================================================================
+paired_attributes:
+
+  # --- Pace & Intensity (5) -------------------------------------------------
+  - id: work_pace
+    category: pace_intensity
+    name: "Work pace"
+    description: "General tempo of day-to-day work — how quickly tasks shift and outputs are produced."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Slow, deliberate, steady", 3: "Moderate, balanced", 5: "Fast, constantly shifting" }
+    candidate_framing: "What pace allows you to do your best work?"
+    company_framing: "What pace does this role typically operate at?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+    notes: "High variance across candidates. Good test case for non-monotonic curves."
+
+  - id: pressure_level
+    category: pace_intensity
+    name: "Pressure level"
+    description: "Sustained level of stakes, scrutiny, and consequence felt in the work."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Low-stakes, calm", 3: "Some pressure, manageable", 5: "High-stakes, intense scrutiny" }
+    candidate_framing: "How much pressure helps you thrive vs. burn out?"
+    company_framing: "How much pressure does this environment typically carry?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing, u_shaped]
+    importance_flaggable: true
+    notes: "The brief's flagship example. Must support 'helps some, stresses others' scoring."
+
+  - id: deadline_density
+    category: pace_intensity
+    name: "Deadline density"
+    description: "Frequency and tightness of deadlines."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Rare, generous deadlines", 3: "Regular, reasonable deadlines", 5: "Constant, tight deadlines" }
+    candidate_framing: "How often do tight deadlines energise vs. drain you?"
+    company_framing: "How frequent and tight are deadlines in this role?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: workload_volume
+    category: pace_intensity
+    name: "Workload volume"
+    description: "Sheer quantity of work expected — distinct from pace and pressure."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Light, focused load", 3: "Full but manageable", 5: "Consistently overflowing" }
+    candidate_framing: "What workload feels right for you?"
+    company_framing: "How heavy is the typical workload?"
+    expected_curves: [peaked, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: context_switching
+    category: pace_intensity
+    name: "Context switching"
+    description: "How often the work requires shifting between unrelated tasks or threads."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Single deep focus", 3: "A few parallel threads", 5: "Constantly juggling many threads" }
+    candidate_framing: "Do you do better with deep focus or many parallel threads?"
+    company_framing: "How much context switching does this role involve?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+    notes: "Strongly preference-dependent (e.g. ADHD profiles often U-shaped or increasing)."
+
+  # --- Autonomy & Structure (6) ---------------------------------------------
+  - id: decision_authority
+    category: autonomy_structure
+    name: "Decision authority"
+    description: "How much the person decides vs. is directed by others."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Heavily directed", 3: "Shared decisions", 5: "Self-directed" }
+    candidate_framing: "How much decision-making authority do you want over your work?"
+    company_framing: "How much authority does this role hold over its own decisions?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: process_formality
+    category: autonomy_structure
+    name: "Process formality"
+    description: "How documented, codified, and consistent the working processes are."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Informal, ad hoc", 3: "Light process", 5: "Formal, fully documented" }
+    candidate_framing: "Do you prefer ad hoc work or documented processes?"
+    company_framing: "How formal and documented are processes here?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: oversight_level
+    category: autonomy_structure
+    name: "Oversight level"
+    description: "How closely managers check in on and review the work."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Close, frequent check-ins", 3: "Regular but not heavy", 5: "Hands-off, minimal oversight" }
+    candidate_framing: "How much manager check-in helps you do good work?"
+    company_framing: "How much oversight does this role typically receive?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: role_definition_clarity
+    category: autonomy_structure
+    name: "Role definition clarity"
+    description: "How well-defined vs. ambiguous the role's scope and responsibilities are."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Well-defined, fixed scope", 3: "Defined but evolving", 5: "Ambiguous, shape-it-yourself" }
+    candidate_framing: "Do you prefer a clearly-defined role or one you shape as you go?"
+    company_framing: "How defined vs. evolving is this role?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+    notes: "Career-stage-dependent. Earlier-career often prefers more clarity."
+
+  - id: workflow_flexibility
+    category: autonomy_structure
+    name: "Workflow flexibility"
+    description: "How much freedom to choose your own methods and approaches."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Prescribed methods", 3: "Some flexibility", 5: "Pick your own approach" }
+    candidate_framing: "How much do you want to choose your own working methods?"
+    company_framing: "How much method flexibility does this role offer?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: goal_setting_locus
+    category: autonomy_structure
+    name: "Goal-setting locus"
+    description: "Whether goals are set top-down, collaboratively, or self-directed."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Top-down assigned", 3: "Collaboratively negotiated", 5: "Self-set" }
+    candidate_framing: "How do you want your goals to be set?"
+    company_framing: "How are goals set for this role?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  # --- Collaboration & Social (6) -------------------------------------------
+  - id: interaction_frequency
+    category: collaboration_social
+    name: "Interaction frequency"
+    description: "How much of the day involves talking to or working directly with other people."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Mostly solo", 3: "Mix of solo and collaborative", 5: "Constant interaction" }
+    candidate_framing: "How much human interaction energises you each day?"
+    company_framing: "How much interaction does this role involve?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+    notes: "Classic introvert/extrovert axis — strong candidate variance expected."
+
+  - id: team_size_preferred
+    category: collaboration_social
+    name: "Immediate team size"
+    description: "Size of the day-to-day working team."
+    scale:
+      kind: ordinal_bands
+      bands: ["1-3", "4-7", "8-15", "16-30", "30+"]
+    candidate_framing: "What immediate team size do you do best in?"
+    company_framing: "How big is the immediate team for this role?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: cross_functional_exposure
+    category: collaboration_social
+    name: "Cross-functional exposure"
+    description: "Breadth of disciplines/functions the role works alongside."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Single discipline", 3: "Two or three", 5: "Broad cross-functional" }
+    candidate_framing: "How much do you want to work across different disciplines?"
+    company_framing: "How cross-functional is this role?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: meeting_load
+    category: collaboration_social
+    name: "Meeting load"
+    description: "How much of the working week is spent in meetings."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Almost none (<2h/wk)", 3: "Moderate (5-10h/wk)", 5: "Heavy (15h+/wk)" }
+    candidate_framing: "How much meeting time still leaves you productive?"
+    company_framing: "How much time does this role spend in meetings?"
+    expected_curves: [peaked, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: public_facing_work
+    category: collaboration_social
+    name: "Public-facing work"
+    description: "How much the role involves customers, public audiences, or external stakeholders."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Internal only", 3: "Some external contact", 5: "Heavily public-facing" }
+    candidate_framing: "How comfortable are you working in front of customers or the public?"
+    company_framing: "How public-facing is this role?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: solo_vs_group_balance
+    category: collaboration_social
+    name: "Solo vs. group work balance"
+    description: "Proportion of work done alone vs. as a group."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Almost all solo", 3: "Roughly even", 5: "Almost all group" }
+    candidate_framing: "What balance of solo to group work suits you?"
+    company_framing: "What's the typical solo/group split in this role?"
+    expected_curves: [peaked]
+    importance_flaggable: true
+
+  # --- Communication Style (5) ----------------------------------------------
+  - id: sync_vs_async
+    category: communication_style
+    name: "Sync vs. async balance"
+    description: "How much communication happens in real-time vs. asynchronously."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Heavily async", 3: "Mixed", 5: "Heavily sync (calls/meetings)" }
+    candidate_framing: "Do you do better with async messages or live calls?"
+    company_framing: "How sync- or async-heavy is communication here?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: written_vs_verbal
+    category: communication_style
+    name: "Written vs. verbal communication"
+    description: "Cultural default for important communications."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Written-first", 3: "Mixed", 5: "Verbal-first" }
+    candidate_framing: "Do you communicate best in writing or out loud?"
+    company_framing: "What's the default mode for important communication here?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: false
+
+  - id: communication_directness
+    category: communication_style
+    name: "Communication directness"
+    description: "How blunt vs. diplomatic the cultural norm is."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Diplomatic, softened", 3: "Balanced", 5: "Blunt, direct" }
+    candidate_framing: "How direct do you want communication to be around you?"
+    company_framing: "How direct is communication here?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: feedback_directness
+    category: communication_style
+    name: "Feedback directness"
+    description: "How blunt vs. softened performance feedback tends to be."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Heavily softened", 3: "Balanced", 5: "Very direct, even harsh" }
+    candidate_framing: "How direct do you want feedback to be?"
+    company_framing: "How direct is feedback here?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: conflict_engagement
+    category: communication_style
+    name: "Conflict engagement"
+    description: "Cultural norm around surfacing and engaging with disagreement."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Avoid, smooth over", 3: "Engage when needed", 5: "Actively surface and debate" }
+    candidate_framing: "How comfortable are you engaging with conflict at work?"
+    company_framing: "How does this culture handle disagreement?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  # --- Growth & Development (6) ---------------------------------------------
+  - id: feedback_frequency
+    category: growth_development
+    name: "Feedback frequency"
+    description: "How often performance feedback is given."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Annual review only", 3: "Quarterly", 5: "Continuous, daily" }
+    candidate_framing: "How often do you want feedback on your work?"
+    company_framing: "How frequently is feedback given here?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: learning_support
+    category: growth_development
+    name: "Learning support"
+    description: "Formal support (budget, time, structure) for learning and development."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Self-directed only", 3: "Some budget/time", 5: "Heavy formal investment" }
+    candidate_framing: "How much formal learning support do you want?"
+    company_framing: "How much formal learning support does this company provide?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: mentorship_availability
+    category: growth_development
+    name: "Mentorship availability"
+    description: "Access to mentors and coaches inside the company."
+    scale:
+      kind: likert_5
+      anchors: { 1: "None", 3: "Informal, ad hoc", 5: "Structured, assigned" }
+    candidate_framing: "How important is access to mentorship for you?"
+    company_framing: "How available is mentorship here?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: skill_stretch
+    category: growth_development
+    name: "Skill stretch"
+    description: "How much the role pushes beyond current skills."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Comfortably within skills", 3: "Some stretch", 5: "Constantly outside comfort zone" }
+    candidate_framing: "How much do you want to be stretched beyond your current skills?"
+    company_framing: "How much does this role stretch the person in it?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+    notes: "Almost always peaked — too little = bored, too much = drowning. Good curve test."
+
+  - id: progression_clarity
+    category: growth_development
+    name: "Progression clarity"
+    description: "How clear and structured promotion/career paths are."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Unclear, ad hoc", 3: "Some structure", 5: "Clear ladders, defined milestones" }
+    candidate_framing: "How important is a clear career progression path?"
+    company_framing: "How clear are progression paths here?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: failure_tolerance
+    category: growth_development
+    name: "Failure tolerance"
+    description: "Cultural psychological safety around mistakes and experiments."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Mistakes are punished", 3: "Mistakes tolerated", 5: "Mistakes actively welcomed" }
+    candidate_framing: "How safe do you need to feel making mistakes at work?"
+    company_framing: "How does this culture handle mistakes?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+    notes: "One of few attributes where monotonic_increasing dominates — high psychological safety is near-universally preferred."
+
+  # --- Mission & Meaning (5) ------------------------------------------------
+  - id: mission_alignment_importance
+    category: mission_meaning
+    name: "Mission alignment importance"
+    description: "How much the work's mission needs to personally resonate."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Job is just a job", 3: "Nice to align", 5: "Must deeply align" }
+    candidate_framing: "How important is it that you believe in the company's mission?"
+    company_framing: "How mission-driven is this organisation?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+    notes: "Asymmetric: candidate's importance × company's mission-strength."
+
+  - id: impact_visibility
+    category: mission_meaning
+    name: "Impact visibility"
+    description: "How visible the downstream effect of one's work is."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Invisible/abstract", 3: "Some line of sight", 5: "Highly visible, tangible" }
+    candidate_framing: "How important is seeing the impact of your work?"
+    company_framing: "How visible is impact in this role?"
+    expected_curves: [monotonic_increasing, peaked]
+    importance_flaggable: true
+
+  - id: ethics_considerations_weight
+    category: mission_meaning
+    name: "Ethics considerations weight"
+    description: "How central ethical considerations are in decision-making."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Largely set aside", 3: "Considered when relevant", 5: "Central to every decision" }
+    candidate_framing: "How central should ethics be in your daily work?"
+    company_framing: "How central are ethics in this organisation's decisions?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+
+  - id: user_proximity
+    category: mission_meaning
+    name: "User proximity"
+    description: "Closeness to end users / beneficiaries of the work."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Far removed", 3: "Indirect contact", 5: "Direct daily contact" }
+    candidate_framing: "How close to end users do you want to be?"
+    company_framing: "How close is this role to end users?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: industry_domain_specificity
+    category: mission_meaning
+    name: "Industry/domain specificity of preference"
+    description: "How attached the candidate is to a specific industry/domain (used with company-only industry_sector)."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Domain-agnostic", 3: "Some preferences", 5: "Will only work in specific domain" }
+    candidate_framing: "How tied are you to working in a specific industry?"
+    company_framing: "How specialised is the industry context here?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+
+  # --- Work-Life & Environment (6) ------------------------------------------
+  - id: hours_expectation
+    category: work_life_environment
+    name: "Hours expectation"
+    description: "Typical weekly hours expected in the role."
+    scale:
+      kind: ordinal_bands
+      bands: ["<35", "35-40", "40-45", "45-55", "55+"]
+    candidate_framing: "What typical weekly hours work for your life?"
+    company_framing: "What hours does this role typically demand?"
+    expected_curves: [peaked, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: schedule_flexibility
+    category: work_life_environment
+    name: "Schedule flexibility"
+    description: "Freedom to set your own hours/schedule."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Fixed hours", 3: "Some flexibility", 5: "Fully flexible" }
+    candidate_framing: "How much schedule flexibility do you need?"
+    company_framing: "How flexible are hours in this role?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+
+  - id: location_mode
+    category: work_life_environment
+    name: "Location mode"
+    description: "Office vs. hybrid vs. remote balance."
+    scale:
+      kind: categorical
+      options: ["fully_office", "mostly_office", "hybrid_balanced", "mostly_remote", "fully_remote"]
+    candidate_framing: "What location setup do you want?"
+    company_framing: "What's the location setup for this role?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+    notes: "Categorical — distance metric needs custom definition (adjacent options score closer than far ones)."
+
+  - id: travel_frequency
+    category: work_life_environment
+    name: "Travel frequency"
+    description: "How much business travel the role involves."
+    scale:
+      kind: likert_5
+      anchors: { 1: "None", 3: "Occasional (monthly)", 5: "Frequent (weekly)" }
+    candidate_framing: "How much travel works for your life?"
+    company_framing: "How much does this role travel?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: after_hours_contact_norm
+    category: work_life_environment
+    name: "After-hours contact norm"
+    description: "Cultural norm around contacting people outside working hours."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Strict separation", 3: "Occasional, urgent only", 5: "Routine and expected" }
+    candidate_framing: "How comfortable are you with after-hours work contact?"
+    company_framing: "How common is after-hours contact here?"
+    expected_curves: [monotonic_decreasing, peaked]
+    importance_flaggable: true
+
+  - id: physical_environment
+    category: work_life_environment
+    name: "Physical environment"
+    description: "Quietness/buzziness of the working space (when in person)."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Quiet, library-like", 3: "Moderate", 5: "Active, buzzy, open" }
+    candidate_framing: "What kind of physical workspace helps you focus?"
+    company_framing: "What's the physical workspace like?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: false
+    notes: "Skip when location_mode is fully_remote."
+
+  # --- Stability & Risk (6) -------------------------------------------------
+  - id: org_stage_preference
+    category: stability_risk
+    name: "Org stage preference"
+    description: "Stage and maturity of the organisation."
+    scale:
+      kind: ordinal_bands
+      bands: ["pre_seed_seed", "series_a_b", "growth_stage", "large_established", "public_enterprise"]
+    candidate_framing: "What stage of organisation do you want to work in?"
+    company_framing: "What stage is this organisation at?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+  - id: role_change_frequency
+    category: stability_risk
+    name: "Role change frequency"
+    description: "How often the role itself shifts (responsibilities, scope)."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Stable, unchanging role", 3: "Occasional shifts", 5: "Constantly evolving" }
+    candidate_framing: "How stable do you want your role to be?"
+    company_framing: "How often does this role's scope change?"
+    expected_curves: [peaked, monotonic_decreasing, monotonic_increasing]
+    importance_flaggable: true
+
+  - id: financial_stability_priority
+    category: stability_risk
+    name: "Financial stability priority"
+    description: "Need for predictable income and benefits."
+    scale:
+      kind: likert_5
+      anchors: { 1: "High variability OK", 3: "Some predictability", 5: "Need full stability" }
+    candidate_framing: "How much income predictability do you need?"
+    company_framing: "How financially stable/predictable is this role?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+    notes: "Asymmetric pairing: candidate's need × company's stability."
+
+  - id: compensation_structure
+    category: stability_risk
+    name: "Compensation structure"
+    description: "Mix of base salary, bonus, equity, benefits."
+    scale:
+      kind: categorical
+      options: ["base_only", "base_plus_small_bonus", "base_plus_significant_bonus", "base_plus_equity", "equity_heavy"]
+    candidate_framing: "What compensation structure do you prefer?"
+    company_framing: "What compensation structure does this role use?"
+    expected_curves: [peaked]
+    importance_flaggable: true
+
+  - id: job_security_priority
+    category: stability_risk
+    name: "Job security priority"
+    description: "Sensitivity to redundancy / role-loss risk."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Adventure over security", 3: "Balanced", 5: "Security paramount" }
+    candidate_framing: "How important is job security to you right now?"
+    company_framing: "How secure are roles at this organisation?"
+    expected_curves: [monotonic_increasing]
+    importance_flaggable: true
+
+  - id: resourcing_norm
+    category: stability_risk
+    name: "Resourcing norm"
+    description: "How well-resourced (tools, headcount, budget) work tends to be."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Scrappy, do more with less", 3: "Adequate", 5: "Well-resourced, abundant" }
+    candidate_framing: "Do you thrive with scrappy constraints or rich resources?"
+    company_framing: "How well-resourced is this role/team?"
+    expected_curves: [peaked, monotonic_increasing, monotonic_decreasing]
+    importance_flaggable: true
+
+
+# =============================================================================
+# CANDIDATE-ONLY ATTRIBUTES (5)
+# Capture meta-preferences and context that don't have a company analogue.
+# =============================================================================
+candidate_only_attributes:
+
+  - id: priority_categories_ranking
+    category: meta
+    name: "Priority categories ranking"
+    description: "Candidate ranks the 8 categories by personal importance. Used to weight scoring."
+    scale:
+      kind: ranking
+      items_to_rank: 8
+      source: "categories"
+    framing: "Rank these eight areas from most to least important to you in choosing a role."
+    notes: "Drives top-level category weights in the matching engine."
+
+  - id: deal_breakers
+    category: meta
+    name: "Deal-breakers"
+    description: "Up to 5 attributes the candidate flags as absolute must-haves or absolute no-gos."
+    scale:
+      kind: multi_select
+      max_selections: 5
+      source: "paired_attributes (where importance_flaggable: true)"
+    framing: "Pick up to 5 attributes where mismatch would rule a job out for you, and indicate the boundary."
+    notes: "In matching, a deal-breaker mismatch zeros the overall score regardless of other fits."
+
+  - id: career_stage_self
+    category: meta
+    name: "Career stage (self-described)"
+    description: "Candidate's view of their current career stage."
+    scale:
+      kind: categorical
+      options: ["early_career", "mid_career", "senior", "leadership", "in_transition", "returning"]
+    framing: "Where would you place yourself in your career right now?"
+
+  - id: previous_thrived_in
+    category: meta
+    name: "Previous environment thrived in"
+    description: "Free-text reflection on a past environment they did well in."
+    scale:
+      kind: free_text
+      max_chars: 500
+    framing: "Describe a past work environment where you really thrived. What made it work?"
+    notes: "M2 will design parsing to extract signals from this; M1 just stores it."
+
+  - id: previous_struggled_in
+    category: meta
+    name: "Previous environment struggled in"
+    description: "Free-text reflection on a past environment that didn't work."
+    scale:
+      kind: free_text
+      max_chars: 500
+    framing: "Describe a past work environment where you struggled. What made it hard?"
+
+
+# =============================================================================
+# COMPANY-ONLY ATTRIBUTES (5)
+# Capture organisational facts that frame the rest of the matching.
+# =============================================================================
+company_only_attributes:
+
+  - id: org_size_headcount
+    category: meta
+    name: "Organisation size (headcount)"
+    description: "Total headcount of the organisation."
+    scale:
+      kind: ordinal_bands
+      bands: ["1-10", "11-50", "51-200", "201-1000", "1000+"]
+    framing: "How many people work at the organisation overall?"
+    notes: "Different from team_size_preferred (which is immediate team)."
+
+  - id: industry_sector
+    category: meta
+    name: "Industry / sector"
+    description: "Primary sector(s) the organisation operates in."
+    scale:
+      kind: multi_select
+      options: ["technology", "healthcare", "finance", "education", "media", "consulting", "manufacturing", "retail", "energy", "government", "nonprofit_social", "creative_arts", "other"]
+    framing: "What sector(s) does the organisation operate in?"
+
+  - id: funding_or_org_type
+    category: meta
+    name: "Funding / org type"
+    description: "How the organisation is financed and structured."
+    scale:
+      kind: categorical
+      options: ["bootstrapped", "vc_backed", "publicly_traded", "private_equity", "government", "nonprofit_charity", "cooperative", "academic"]
+    framing: "How is the organisation financed/structured?"
+
+  - id: regulatory_environment
+    category: meta
+    name: "Regulatory environment"
+    description: "How regulated the working environment is."
+    scale:
+      kind: likert_5
+      anchors: { 1: "Light/none", 3: "Moderate", 5: "Heavily regulated" }
+    framing: "How regulated is the working environment?"
+    notes: "Pairs informally with role_definition_clarity and process_formality in scoring."
+
+  - id: hiring_role_seniority
+    category: meta
+    name: "Hiring role seniority"
+    description: "Seniority level of the specific role being filled."
+    scale:
+      kind: categorical
+      options: ["intern_apprentice", "junior", "mid", "senior", "lead_principal", "executive"]
+    framing: "What's the seniority level of this role?"
+    notes: "Pairs informally with candidate's career_stage_self."

@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Environment Profile</title>
+  <meta name="description" content="A small-scale work environment fit survey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --bg-paper: #fbf7ee;
+      --ink: #1f1812;
+      --ink-soft: #5a4c3e;
+      --ink-mute: #8a7a68;
+      --rule: #ddd0bb;
+      --rule-soft: #e8ddc7;
+      --accent: #b3501e;
+      --accent-soft: #e6cdb6;
+      --accent-tint: #f0d9c1;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --max-w: 38rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(179, 80, 30, 0.04), transparent 50%),
+                        radial-gradient(circle at 80% 90%, rgba(179, 80, 30, 0.03), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app { position: relative; z-index: 1; min-height: 100vh; padding: 0 1.25rem; }
+
+    /* Top bar with progress */
+    .topbar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.25rem 0 0.875rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .topbar .label { font-weight: 500; }
+    .progress-track {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 1px;
+      background: var(--rule-soft);
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .progress-fill {
+      position: absolute; left: 0; top: -1px;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Screens */
+    .screen {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      padding-bottom: 6rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Welcome */
+    .welcome { padding-top: 4rem; }
+    .welcome .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+    .welcome h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 8vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.5rem;
+      font-variation-settings: "opsz" 144;
+    }
+    .welcome h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+    .welcome p {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 0 0 1.25rem;
+    }
+    .welcome .meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      margin: 2rem 0 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .welcome .meta strong { color: var(--ink); font-weight: 500; }
+
+    /* Question */
+    .q-category {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .q-text {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 4.5vw, 1.875rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 2rem;
+      font-variation-settings: "opsz" 36;
+    }
+
+    /* Response options */
+    .options { display: flex; flex-direction: column; gap: 0.5rem; }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.125rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+      line-height: 1.45;
+    }
+    .option:hover {
+      border-color: var(--accent);
+      background: var(--bg-paper);
+      transform: translateX(2px);
+    }
+    .option.selected {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+    .option .marker {
+      flex-shrink: 0;
+      width: 1.25rem; height: 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      margin-top: 0.0625rem;
+      background: var(--bg);
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .option.selected .marker {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .option.selected .marker::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+    }
+    /* Multi-select uses square markers */
+    .option.multi .marker { border-radius: 3px; }
+    .option.multi.selected .marker::after { border-radius: 1px; }
+
+    .option-num {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      margin-right: 0.5rem;
+      font-size: 1rem;
+      font-variation-settings: "opsz" 14;
+    }
+
+    /* Textarea */
+    textarea {
+      width: 100%;
+      min-height: 9rem;
+      padding: 1rem 1.125rem;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      color: var(--ink);
+      resize: vertical;
+      transition: border-color 0.18s ease;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    .char-count {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+
+    /* Ranking */
+    .rank-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .rank-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .rank-num {
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      color: var(--accent);
+      width: 1.5rem;
+      text-align: center;
+      font-variation-settings: "opsz" 14;
+    }
+    .rank-text { flex: 1; font-size: 0.9375rem; line-height: 1.4; }
+    .rank-controls { display: flex; gap: 0.25rem; flex-shrink: 0; }
+    .rank-btn {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      width: 2rem; height: 2rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .rank-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .rank-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Boundary picker for deal-breakers */
+    .boundary-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .boundary-card h4 {
+      margin: 0 0 0.5rem;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      font-variation-settings: "opsz" 24;
+    }
+    .boundary-card .help {
+      color: var(--ink-mute);
+      font-size: 0.8125rem;
+      margin-bottom: 0.875rem;
+    }
+
+    /* Footer / nav */
+    .nav {
+      max-width: var(--max-w);
+      margin: 3rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .btn {
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 0.625rem 0;
+      transition: color 0.15s ease;
+      font-weight: 500;
+    }
+    .btn:hover { color: var(--accent); }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 0.75rem 1.5rem;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--bg-paper);
+    }
+    .btn-primary:disabled {
+      background: var(--rule);
+      color: var(--ink-mute);
+    }
+    .btn .arrow { display: inline-block; transition: transform 0.18s ease; }
+    .btn:hover:not(:disabled) .arrow { transform: translateX(3px); }
+    .btn-back .arrow { transform: rotate(180deg); }
+    .btn-back:hover:not(:disabled) .arrow { transform: rotate(180deg) translateX(3px); }
+
+    /* Results page */
+    .results-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .results h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 8vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      font-variation-settings: "opsz" 144;
+    }
+    .results h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+    .results .lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 2.5rem;
+    }
+    .results h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.375rem;
+      letter-spacing: -0.005em;
+      margin: 3rem 0 1.25rem;
+      font-variation-settings: "opsz" 36;
+    }
+    .results h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.125rem;
+      margin: 0 0 0.875rem;
+      font-variation-settings: "opsz" 24;
+    }
+
+    /* Radar chart */
+    .radar-wrap {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.5rem 1rem 1rem;
+      margin-bottom: 2rem;
+    }
+    .radar-wrap .caption {
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      text-align: center;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+    .radar svg { display: block; margin: 0 auto; max-width: 100%; }
+
+    /* Category cards */
+    .cat-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .cat-card .cat-meta {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      margin-bottom: 0.875rem;
+      letter-spacing: 0.04em;
+    }
+    .attr-row {
+      display: grid;
+      grid-template-columns: 1fr 7rem;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.625rem 0;
+      border-top: 1px solid var(--rule-soft);
+      font-size: 0.875rem;
+    }
+    .attr-row:first-of-type { border-top: none; padding-top: 0.25rem; }
+    .attr-name { color: var(--ink-soft); }
+    .attr-scale {
+      position: relative;
+      height: 6px;
+      background: var(--rule-soft);
+      border-radius: 3px;
+    }
+    .attr-marker {
+      position: absolute;
+      top: -3px;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 2px var(--bg-paper);
+    }
+    .attr-categorical {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--accent);
+      text-align: right;
+      font-variation-settings: "opsz" 14;
+    }
+
+    .reflection {
+      background: var(--bg-paper);
+      border-left: 2px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      font-variation-settings: "opsz" 24;
+    }
+    .reflection-label {
+      display: block;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .reflection-empty { color: var(--ink-mute); font-style: normal; font-size: 0.9375rem; }
+
+    .ranking-list { padding: 0; margin: 0; list-style: none; }
+    .ranking-list li {
+      padding: 0.625rem 0;
+      border-top: 1px solid var(--rule-soft);
+      display: flex;
+      gap: 0.875rem;
+      align-items: baseline;
+      font-size: 0.9375rem;
+    }
+    .ranking-list li:first-child { border-top: none; }
+    .ranking-list .rank {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1rem;
+      width: 1.5rem;
+      flex-shrink: 0;
+      font-variation-settings: "opsz" 14;
+    }
+
+    .dealbreakers-list { padding: 0; margin: 0; list-style: none; }
+    .dealbreakers-list li {
+      padding: 0.5rem 0;
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--rule-soft);
+    }
+    .dealbreakers-list li:first-child { border-top: none; }
+    .dealbreakers-list strong { color: var(--ink); font-weight: 500; }
+    .dealbreakers-empty { color: var(--ink-mute); font-size: 0.9375rem; padding: 0.5rem 0; }
+
+    .download-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .download-row .btn-primary { flex: 1; text-align: center; min-width: 12rem; }
+
+    /* Matches screen */
+    .match-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.18s ease;
+    }
+    .match-card.gated {
+      background: transparent;
+      border-style: dashed;
+      opacity: 0.7;
+    }
+    .match-rank {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--accent);
+      font-variation-settings: "opsz" 14;
+      margin-bottom: 0.25rem;
+    }
+    .match-name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.375rem;
+      letter-spacing: -0.005em;
+      margin: 0 0 0.25rem;
+      font-variation-settings: "opsz" 36;
+      line-height: 1.2;
+    }
+    .match-tagline {
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      margin: 0 0 1rem;
+    }
+    .match-score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 0.875rem;
+    }
+    .match-score {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144;
+    }
+    .match-score-suffix { font-size: 1rem; color: var(--ink-mute); }
+    .match-score-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--rule-soft);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .match-score-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .match-desc {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 0 1rem;
+    }
+    .match-toggle {
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .match-toggle:hover { color: var(--ink); }
+    .match-breakdown {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .breakdown-section { margin-bottom: 1.25rem; }
+    .breakdown-section:last-child { margin-bottom: 0; }
+    .breakdown-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 0.625rem;
+      font-weight: 500;
+    }
+    .breakdown-list { padding: 0; margin: 0; list-style: none; }
+    .breakdown-list li {
+      padding: 0.4375rem 0;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.625rem;
+      align-items: baseline;
+    }
+    .breakdown-attr { color: var(--ink); font-weight: 500; }
+    .breakdown-fit {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-variation-settings: "opsz" 14;
+    }
+    .breakdown-fit.weak { color: var(--ink-mute); }
+    .breakdown-detail { color: var(--ink-mute); font-size: 0.75rem; margin-top: 0.125rem; }
+    .gated-reason {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      padding: 0.625rem 0.875rem;
+      background: var(--bg);
+      border-radius: 3px;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+    .gated-reason strong { color: var(--accent); font-weight: 500; }
+    .matches-divider {
+      margin: 2.5rem 0 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .matches-divider .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .matches-divider .help {
+      font-size: 0.875rem;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+    .matches-caveat {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.125rem;
+      margin-bottom: 2rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .matches-caveat strong { color: var(--ink); font-weight: 500; }
+
+    /* ---- M6: Explainability components ---- */
+
+    /* Category contribution bars: shows the breakdown of overall score by category */
+    .contrib-section { margin: 1rem 0 0.5rem; }
+    .contrib-list { padding: 0; margin: 0; list-style: none; }
+    .contrib-row {
+      display: grid;
+      grid-template-columns: 9rem 1fr 3rem;
+      gap: 0.625rem;
+      align-items: center;
+      padding: 0.4375rem 0;
+      font-size: 0.8125rem;
+    }
+    .contrib-name {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+    .contrib-name .weight {
+      color: var(--ink-mute);
+      font-weight: 400;
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-top: 0.0625rem;
+    }
+    .contrib-bar {
+      position: relative;
+      height: 6px;
+      background: var(--rule-soft);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .contrib-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+    .contrib-fill.weak { background: var(--ink-mute); opacity: 0.5; }
+    .contrib-fit {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--accent);
+      font-variation-settings: "opsz" 14;
+      font-size: 0.8125rem;
+      text-align: right;
+    }
+    .contrib-fit.weak { color: var(--ink-mute); }
+
+    /* Curve visualisation in breakdown rows */
+    .curve-viz {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 0.375rem;
+    }
+    .curve-viz svg { display: block; }
+
+    /* Headline reasons — narrative summary of why this match scored as it did */
+    .headline-reasons {
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .headline-reasons strong { color: var(--ink); font-weight: 500; }
+    .headline-reasons .pos { color: var(--accent); }
+    .headline-reasons .neg { color: var(--ink-mute); }
+
+    @media (max-width: 480px) {
+      .contrib-row {
+        grid-template-columns: 7.5rem 1fr 2.5rem;
+        gap: 0.5rem;
+      }
+    }
+    .restart {
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .restart a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .ac-warning {
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-soft);
+      border-radius: 4px;
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+    .ac-warning strong { color: var(--accent); font-weight: 500; }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      .app { padding: 0 1rem; }
+      .welcome { padding-top: 2.5rem; }
+      .welcome .meta { flex-wrap: wrap; gap: 1rem 1.5rem; }
+      .nav { margin-top: 2rem; }
+      .attr-row { grid-template-columns: 1fr; gap: 0.375rem; }
+      .attr-categorical { text-align: left; }
+    }
+
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app"></div>
+
+  <script>
+    // ===========================================================================
+    // SURVEY DATA — generated from taxonomy.yaml + questions.yaml + companies.yaml
+    // ===========================================================================
+    const SURVEY_DATA = __INJECT_SURVEY_DATA__;
+
+    // ===========================================================================
+    // CURVE ENGINE
+    // ---------------------------------------------------------------------------
+    // For each paired attribute, infers the candidate's preference curve from
+    // their survey responses, then evaluates how well a company's value fits
+    // that curve. This replaces the M4 assumption that "closer = better" with
+    // attribute-specific shapes.
+    //
+    // Curve types (constrained by expected_curves on each attribute in the
+    // taxonomy — usually a subset of these is plausible per attribute):
+    //   - monotonic_increasing: more is better
+    //   - monotonic_decreasing: less is better
+    //   - peaked:               a sweet spot exists, distance from it hurts
+    //   - u_shaped:             extremes preferred, middle worst
+    //   - indifferent:          no strong preference, returns flat 1.0 fit
+    //
+    // Inference rules (rule-based, since we have no real candidate data yet):
+    //   1. If the attribute has a triangulation item (e.g. pressure_level_c2),
+    //      use the relationship between the two responses to infer the curve.
+    //   2. Otherwise, use the candidate's response position relative to the
+    //      anchors and the attribute's expected_curves to pick the most
+    //      plausible curve.
+    //   3. If the candidate flagged the attribute as a deal-breaker, infer
+    //      the curve from their boundary direction (min → monotonic_inc,
+    //      max → monotonic_dec, specific → peaked at their value).
+    //   4. Each curve carries a confidence score reflecting how well-supported
+    //      it is by the available signal.
+    // ===========================================================================
+    const CurveEngine = (() => {
+
+      // -----------------------------------------------------------------------
+      // Curve evaluation: given a curve descriptor and a company value (1-5),
+      // return a fit score in [0, 1].
+      // -----------------------------------------------------------------------
+      function evaluateCurve(curve, companyValue) {
+        if (curve.type === 'indifferent') return 1.0;
+        const v = companyValue;
+        if (typeof v !== 'number') return null;
+
+        if (curve.type === 'monotonic_increasing') {
+          // Fit rises linearly from low end to high end of preferred range.
+          // tolerance shapes how steep: higher tolerance = gentler penalty.
+          return (v - 1) / 4;
+        }
+        if (curve.type === 'monotonic_decreasing') {
+          return (5 - v) / 4;
+        }
+        if (curve.type === 'peaked') {
+          // peak: position 1-5, tolerance: how wide the peak is (1=narrow, 2=wide)
+          const peak = curve.peak;
+          const tolerance = curve.tolerance ?? 2;
+          const distance = Math.abs(v - peak);
+          return Math.max(0, 1 - distance / (tolerance + 2));
+        }
+        if (curve.type === 'u_shaped') {
+          // Inverse of peaked at midpoint
+          const distance = Math.abs(v - 3);
+          return Math.min(1, distance / 2);
+        }
+        return null;
+      }
+
+      // -----------------------------------------------------------------------
+      // For numeric scales other than likert_5 (i.e. ordinal_bands), normalise
+      // the company value into a 1-5 equivalent before evaluation.
+      // -----------------------------------------------------------------------
+      function normalisedValue(attrId, rawValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+        if (meta.scale_kind === 'likert_5') return rawValue;
+        if (meta.scale_kind === 'ordinal_bands') {
+          const bands = meta.band_count || 5;
+          if (bands === 5) return rawValue;
+          // Linear remap to 1-5
+          return 1 + ((rawValue - 1) / (bands - 1)) * 4;
+        }
+        return null;
+      }
+
+      // -----------------------------------------------------------------------
+      // Get candidate's primary and (if present) triangulation response for
+      // an attribute.
+      // -----------------------------------------------------------------------
+      function getResponses(responses, attrId) {
+        const matches = SURVEY_DATA.questions
+          .filter(q => q.attribute_id === attrId && q.id.endsWith('_c1') || q.id.endsWith('_c2'));
+        const primary = SURVEY_DATA.questions.find(q =>
+          q.attribute_id === attrId && q.id.endsWith('_c1'));
+        const secondary = SURVEY_DATA.questions.find(q =>
+          q.attribute_id === attrId && q.id.endsWith('_c2'));
+        return {
+          primary: primary ? responses[primary.id] : null,
+          secondary: secondary ? responses[secondary.id] : null,
+          hasTriangulation: !!secondary,
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // Find the attribute definition (with expected_curves) from the
+      // taxonomy. We need this for the inference rules.
+      // -----------------------------------------------------------------------
+      function getAttrInfo(attrId) {
+        return SURVEY_DATA.attribute_curves?.[attrId] || null;
+      }
+
+      // -----------------------------------------------------------------------
+      // Inference rule set. Returns {type, peak?, tolerance?, confidence}.
+      // Confidence is 0-1, reflecting how well-supported the inferred curve is.
+      // -----------------------------------------------------------------------
+      function inferCurve(attrId, responses, flagged, boundaries) {
+        const info = getAttrInfo(attrId);
+        const expected = info?.expected_curves || ['monotonic_increasing', 'monotonic_decreasing', 'peaked'];
+        const { primary: c1, secondary: c2, hasTriangulation } = getResponses(responses, attrId);
+
+        if (c1 == null) return null;
+
+        // Rule 3: deal-breaker boundary takes precedence (highest confidence)
+        if (flagged?.includes(attrId) && boundaries?.[attrId]?.direction) {
+          const dir = boundaries[attrId].direction;
+          if (dir === 'min' && expected.includes('monotonic_increasing')) {
+            return { type: 'monotonic_increasing', confidence: 0.9, source: 'deal_breaker' };
+          }
+          if (dir === 'max' && expected.includes('monotonic_decreasing')) {
+            return { type: 'monotonic_decreasing', confidence: 0.9, source: 'deal_breaker' };
+          }
+          if (dir === 'specific' && expected.includes('peaked')) {
+            return { type: 'peaked', peak: c1, tolerance: 0, confidence: 0.95, source: 'deal_breaker' };
+          }
+        }
+
+        // Rule 1: triangulation items disambiguate curve shape
+        // c1 = preference, c2 = remembered concrete experience (or related sub-aspect)
+        if (hasTriangulation && c2 != null) {
+          // The semantics of c1/c2 vary by attribute, but the principle is:
+          // if c1 (preference) and c2 (experience or related sub-aspect) align,
+          // we have stronger signal for the implied curve. If they diverge,
+          // we have weaker signal and should default to a more conservative curve.
+          const agreement = 1 - Math.abs(c1 - c2) / 4; // 0-1, 1 = perfect agreement
+
+          // Strong high response on both -> monotonic_increasing
+          if (c1 >= 4 && c2 >= 4 && expected.includes('monotonic_increasing')) {
+            return { type: 'monotonic_increasing', confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Strong low response on both -> monotonic_decreasing
+          if (c1 <= 2 && c2 <= 2 && expected.includes('monotonic_decreasing')) {
+            return { type: 'monotonic_decreasing', confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Both around midpoint -> peaked at midpoint
+          if (Math.abs(c1 - 3) <= 1 && Math.abs(c2 - 3) <= 1 && expected.includes('peaked')) {
+            return { type: 'peaked', peak: 3, tolerance: 1.5, confidence: 0.7 + 0.2 * agreement, source: 'triangulation' };
+          }
+          // Divergence: c1 high but c2 low (or vice versa) -> peaked, possibly U-shaped
+          if (Math.abs(c1 - c2) >= 2) {
+            // Peaked at midpoint of the two responses (lower confidence)
+            if (expected.includes('peaked')) {
+              return {
+                type: 'peaked',
+                peak: Math.round((c1 + c2) / 2),
+                tolerance: 1.5,
+                confidence: 0.5,
+                source: 'triangulation_divergent',
+              };
+            }
+          }
+        }
+
+        // Rule 2: single-item inference based on response position + expected curves
+        // When the attribute has only monotonic_increasing in expected_curves,
+        // we trust the response as a monotonic preference.
+        if (expected.length === 1) {
+          if (expected[0] === 'monotonic_increasing') {
+            return { type: 'monotonic_increasing', confidence: 0.65, source: 'single_item' };
+          }
+          if (expected[0] === 'monotonic_decreasing') {
+            return { type: 'monotonic_decreasing', confidence: 0.65, source: 'single_item' };
+          }
+        }
+
+        // For attributes with multiple plausible curves, pick by response position:
+        // - Strong high (5): monotonic_increasing if available, else peaked at 5
+        // - Strong low (1): monotonic_decreasing if available, else peaked at 1
+        // - Mid (3): peaked at 3 if available, else default to peaked
+        // - Mid-high (4): peaked at 4 if available, else monotonic_increasing
+        // - Mid-low (2): peaked at 2 if available, else monotonic_decreasing
+        if (c1 === 5 && expected.includes('monotonic_increasing')) {
+          return { type: 'monotonic_increasing', confidence: 0.6, source: 'response_position' };
+        }
+        if (c1 === 1 && expected.includes('monotonic_decreasing')) {
+          return { type: 'monotonic_decreasing', confidence: 0.6, source: 'response_position' };
+        }
+        if (expected.includes('peaked')) {
+          return { type: 'peaked', peak: c1, tolerance: 1.5, confidence: 0.55, source: 'response_position' };
+        }
+        if (c1 >= 4 && expected.includes('monotonic_increasing')) {
+          return { type: 'monotonic_increasing', confidence: 0.5, source: 'response_position' };
+        }
+        if (c1 <= 2 && expected.includes('monotonic_decreasing')) {
+          return { type: 'monotonic_decreasing', confidence: 0.5, source: 'response_position' };
+        }
+
+        // Fallback: indifferent
+        return { type: 'indifferent', confidence: 0.3, source: 'fallback' };
+      }
+
+      // -----------------------------------------------------------------------
+      // Curve-based per-attribute fit, replacing the M4 distance fit.
+      // For non-numeric attributes (categorical), falls back to M4-style
+      // categorical distance — curves don't apply to unordered categoricals.
+      // -----------------------------------------------------------------------
+      function curveBasedFit(attrId, responses, flagged, boundaries, companyValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+
+        // Categoricals: use M4 fallback (handled in MatchEngine)
+        if (meta.scale_kind === 'categorical') return null;
+
+        const curve = inferCurve(attrId, responses, flagged, boundaries);
+        if (!curve) return null;
+
+        const normalised = normalisedValue(attrId, companyValue);
+        if (normalised == null) return null;
+
+        const fit = evaluateCurve(curve, normalised);
+        return { fit, curve };
+      }
+
+      return { inferCurve, evaluateCurve, curveBasedFit, normalisedValue };
+    })();
+
+    // ===========================================================================
+    // MATCHING ENGINE
+    // ---------------------------------------------------------------------------
+    // Computes per-attribute fit using CurveEngine for numeric attributes (so
+    // the same company value can correctly score differently for different
+    // candidates), aggregates into per-category fit, applies category weights
+    // from the candidate's ranking, and applies deal-breaker hard gates.
+    // Self-contained — could be lifted into its own module.
+    // ===========================================================================
+    const MatchEngine = (() => {
+      const CATEGORICAL = SURVEY_DATA.categorical_distances || {};
+
+      // Categorical fit: kept from M4 — curves don't apply to unordered values
+      function categoricalFit(attrId, candidateValue, companyValue) {
+        if (candidateValue == null || companyValue == null) return null;
+        const ord = CATEGORICAL[attrId]?.ordering;
+        if (ord) {
+          const ai = ord.indexOf(candidateValue);
+          const bi = ord.indexOf(companyValue);
+          if (ai === -1 || bi === -1) return candidateValue === companyValue ? 1 : 0;
+          return 1 - Math.abs(ai - bi) / (ord.length - 1);
+        }
+        return candidateValue === companyValue ? 1 : 0;
+      }
+
+      // Per-attribute fit: dispatches to CurveEngine for numeric, falls back
+      // to categorical handling for unordered categoricals.
+      function attrFit(attrId, responses, flagged, boundaries, companyValue) {
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return null;
+
+        if (meta.scale_kind === 'categorical') {
+          const candVal = candidateValue(responses, attrId);
+          const fit = categoricalFit(attrId, candVal, companyValue);
+          return fit == null ? null : { fit, curve: { type: 'categorical' } };
+        }
+
+        return CurveEngine.curveBasedFit(attrId, responses, flagged, boundaries, companyValue);
+      }
+
+      // Get the candidate's response for a given paired attribute, picking the
+      // first item if the attribute has multiple candidate questions.
+      function candidateValue(responses, attrId) {
+        for (const q of SURVEY_DATA.questions) {
+          if (q.attribute_id === attrId && responses[q.id] !== undefined) {
+            return responses[q.id];
+          }
+        }
+        return null;
+      }
+
+      // Linear category weights from rank: rank 1 → 8, rank 8 → 1, normalised.
+      function categoryWeightsFromRanking(rankingResponse) {
+        const cats = SURVEY_DATA.categories;
+        const weights = {};
+        if (!rankingResponse || !rankingResponse.length) {
+          // Equal weights as fallback
+          cats.forEach(c => { weights[c.id] = 1 / cats.length; });
+          return weights;
+        }
+        // rankingResponse is an array of category-display-strings in priority order.
+        // Map each back to category id by name match.
+        const rankByName = {};
+        rankingResponse.forEach((label, idx) => {
+          // Label format: "Category Name (description)" — extract the name before " ("
+          const name = label.split('(')[0].trim().replace(/\s+&\s+/g, ' & ');
+          rankByName[name] = idx;
+        });
+        let total = 0;
+        cats.forEach(c => {
+          const rank = rankByName[c.name];
+          const raw = rank == null ? 1 : (cats.length - rank);
+          weights[c.id] = raw;
+          total += raw;
+        });
+        if (total > 0) {
+          Object.keys(weights).forEach(k => { weights[k] /= total; });
+        }
+        return weights;
+      }
+
+      // Check if a single attribute violates a deal-breaker boundary
+      function violatesBoundary(attrId, candidateVal, companyVal, boundary) {
+        if (!boundary || !boundary.direction) return false;
+        const meta = SURVEY_DATA.attribute_meta[attrId];
+        if (!meta) return false;
+
+        const dir = boundary.direction;
+        // For min/max we compare numerically against the candidate's stated
+        // preferred value: a 'min' boundary means the company must score AT
+        // LEAST as high as the candidate's preferred value on that attribute.
+        // (Simplification: the candidate's response is also their boundary.)
+        if (meta.scale_kind === 'likert_5' || meta.scale_kind === 'ordinal_bands') {
+          if (dir === 'min' && companyVal < candidateVal) return true;
+          if (dir === 'max' && companyVal > candidateVal) return true;
+          if (dir === 'specific' && companyVal !== candidateVal) return true;
+        } else {
+          if (dir === 'specific' && companyVal !== candidateVal) return true;
+          if (dir === 'avoid' && companyVal === candidateVal) return true;
+        }
+        return false;
+      }
+
+      // Main entrypoint: compute match between a candidate's responses and a company
+      function matchCandidate(responses, flagged, boundaries, company) {
+        // 1. Deal-breaker hard gates
+        const gatedBy = [];
+        for (const fId of (flagged || [])) {
+          const cVal = candidateValue(responses, fId);
+          const oVal = company.attributes[fId];
+          const boundary = boundaries[fId];
+          if (cVal != null && oVal != null && violatesBoundary(fId, cVal, oVal, boundary)) {
+            const meta = SURVEY_DATA.attribute_meta[fId];
+            gatedBy.push({ id: fId, name: meta?.name || fId, candidateVal: cVal, companyVal: oVal });
+          }
+        }
+        if (gatedBy.length > 0) {
+          return { overall: 0, gated: true, gatedBy, perAttributeFit: {}, perCategoryFit: {} };
+        }
+
+        // 2. Per-attribute fit using CurveEngine (with categorical fallback)
+        const perAttributeFit = {};
+        for (const cat of SURVEY_DATA.categories) {
+          for (const attr of (SURVEY_DATA.category_attributes[cat.id] || [])) {
+            const oVal = company.attributes[attr.id];
+            if (oVal == null) continue;
+            const result = attrFit(attr.id, responses, flagged, boundaries, oVal);
+            if (result != null && result.fit != null) {
+              perAttributeFit[attr.id] = {
+                fit: result.fit,
+                candidateVal: candidateValue(responses, attr.id),
+                companyVal: oVal,
+                name: attr.name,
+                category: cat.id,
+                curve: result.curve,
+              };
+            }
+          }
+        }
+
+        // 3. Per-category fit (mean of attribute fits)
+        const perCategoryFit = {};
+        for (const cat of SURVEY_DATA.categories) {
+          const fits = (SURVEY_DATA.category_attributes[cat.id] || [])
+            .map(a => perAttributeFit[a.id]?.fit)
+            .filter(f => f != null);
+          perCategoryFit[cat.id] = fits.length ? fits.reduce((a, b) => a + b, 0) / fits.length : null;
+        }
+
+        // 4. Overall fit weighted by category importance
+        const ranking = responses['priority_categories_ranking_c1'];
+        const weights = categoryWeightsFromRanking(ranking);
+        let weightedSum = 0, weightTotal = 0;
+        for (const [catId, fit] of Object.entries(perCategoryFit)) {
+          if (fit == null) continue;
+          const w = weights[catId] || 0;
+          weightedSum += fit * w;
+          weightTotal += w;
+        }
+        const overall = weightTotal > 0 ? weightedSum / weightTotal : 0;
+
+        return { overall, gated: false, gatedBy: [], perAttributeFit, perCategoryFit, weights };
+      }
+
+      // Rank all companies for a candidate
+      function rankAll(responses, flagged, boundaries) {
+        const results = SURVEY_DATA.companies.map(co => ({
+          company: co,
+          match: matchCandidate(responses, flagged, boundaries, co),
+        }));
+        // Non-gated first, sorted by overall desc; gated at the end
+        results.sort((a, b) => {
+          if (a.match.gated && !b.match.gated) return 1;
+          if (!a.match.gated && b.match.gated) return -1;
+          return b.match.overall - a.match.overall;
+        });
+        return results;
+      }
+
+      // Best/worst attribute fits within a match, for the breakdown UI
+      function topReasons(match, n = 3) {
+        const sorted = Object.entries(match.perAttributeFit)
+          .sort(([, a], [, b]) => b.fit - a.fit);
+        return sorted.slice(0, n).map(([id, info]) => ({ id, ...info }));
+      }
+      function bottomReasons(match, n = 3) {
+        const sorted = Object.entries(match.perAttributeFit)
+          .sort(([, a], [, b]) => a.fit - b.fit);
+        return sorted.slice(0, n).map(([id, info]) => ({ id, ...info }));
+      }
+
+      return { matchCandidate, rankAll, topReasons, bottomReasons };
+    })();
+
+    // ===========================================================================
+    // STATE
+    // ===========================================================================
+    const state = {
+      screen: 'welcome',          // welcome | survey | boundary | results
+      currentQuestionIdx: 0,
+      responses: {},              // {question_id: response_value}
+      flagged: [],                // selected deal-breaker attribute_ids
+      boundaries: {},             // {attr_id: {direction, value}}
+      currentBoundaryIdx: 0,
+      dirty: false,
+    };
+
+    // ===========================================================================
+    // HELPERS
+    // ===========================================================================
+    function el(tag, attrs = {}, ...children) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'class') e.className = v;
+        else if (k.startsWith('on')) e.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (k === 'html') e.innerHTML = v;
+        else e.setAttribute(k, v);
+      }
+      for (const c of children) {
+        if (c == null) continue;
+        if (typeof c === 'string') e.appendChild(document.createTextNode(c));
+        else e.appendChild(c);
+      }
+      return e;
+    }
+
+    function categoryName(catId) {
+      const c = SURVEY_DATA.categories.find(c => c.id === catId);
+      return c ? c.name : catId;
+    }
+
+    function shouldSkipQuestion(q) {
+      // Skip physical_environment if location_mode answer indicates fully_remote
+      if (q.attribute_id === 'physical_environment') {
+        const loc = state.responses['location_mode_c1'];
+        if (loc === 'fully_remote') return true;
+      }
+      return false;
+    }
+
+    function visibleQuestions() {
+      return SURVEY_DATA.questions.filter(q => !shouldSkipQuestion(q));
+    }
+
+    function progressPct() {
+      const visible = visibleQuestions();
+      const idx = Math.min(state.currentQuestionIdx, visible.length);
+      return (idx / visible.length) * 100;
+    }
+
+    // ===========================================================================
+    // RENDERERS
+    // ===========================================================================
+    function renderWelcome() {
+      const root = el('div', { class: 'screen welcome' });
+      root.appendChild(el('div', { class: 'eyebrow' }, 'Work environment fit · v1.0'));
+      const h1 = el('h1', { html: 'Find your <em>working conditions</em>.' });
+      root.appendChild(h1);
+      root.appendChild(el('p', {},
+        "A short survey that maps how you work best — pace, autonomy, " +
+        "communication style, the things you can't compromise on. The result is a profile " +
+        "you can use to evaluate fit with any job, team, or company."
+      ));
+      root.appendChild(el('p', {},
+        "Most environment surveys flatten everything into 'more is better.' This one doesn't. " +
+        "It's built around the fact that the same level of pressure helps one person thrive and stresses another. " +
+        "Your answers are kept in your browser — nothing is sent anywhere."
+      ));
+      const meta = el('div', { class: 'meta' });
+      const m1 = el('span', {});
+      m1.appendChild(el('strong', {}, '~5 min')); m1.appendChild(document.createTextNode(' to complete'));
+      const m2 = el('span', {});
+      m2.appendChild(el('strong', {}, '50+ questions'));
+      const m3 = el('span', {});
+      m3.appendChild(el('strong', {}, 'No account')); m3.appendChild(document.createTextNode(' needed'));
+      meta.appendChild(m1); meta.appendChild(m2); meta.appendChild(m3);
+      root.appendChild(meta);
+      const startBtn = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => { state.screen = 'survey'; state.currentQuestionIdx = 0; render(); }
+      });
+      startBtn.innerHTML = 'Begin survey <span class="arrow">→</span>';
+      root.appendChild(startBtn);
+      return root;
+    }
+
+    function renderQuestion() {
+      const visible = visibleQuestions();
+      if (state.currentQuestionIdx >= visible.length) {
+        state.screen = 'boundary';
+        state.currentBoundaryIdx = 0;
+        return renderBoundaryOrResults();
+      }
+      const q = visible[state.currentQuestionIdx];
+      const root = el('div', { class: 'screen' });
+
+      // Top bar
+      const total = visible.length;
+      const cur = state.currentQuestionIdx + 1;
+      const topbar = el('div', { class: 'topbar' });
+      topbar.appendChild(el('span', { class: 'label' }, q.category === 'meta' ? 'Profile' : categoryName(q.category)));
+      topbar.appendChild(el('span', {}, `${cur} / ${total}`));
+      const wrapper = el('div');
+      wrapper.appendChild(topbar);
+      const track = el('div', { class: 'progress-track' });
+      track.appendChild(el('div', { class: 'progress-fill', style: `width: ${progressPct()}%` }));
+      wrapper.appendChild(track);
+
+      // Attention check warning (subtle hint that this isn't a 'normal' question)
+      if (q.style === 'attention_check') {
+        const warn = el('div', { class: 'ac-warning' });
+        warn.innerHTML = '<strong>Quality check.</strong> This is a check that you\'re reading carefully. Just follow the instruction in the question.';
+        root.appendChild(warn);
+      }
+
+      root.appendChild(el('div', { class: 'q-category' },
+        q.style === 'situational' ? 'Situational' :
+        q.style === 'behavioral' ? 'Reflective' :
+        q.style === 'forced_choice' ? 'Forced choice' :
+        q.style === 'attention_check' ? 'Quality check' :
+        q.style === 'free_text' ? 'In your own words' :
+        q.style === 'ranking' ? 'Priority' :
+        q.style === 'multi_select' ? 'Pick what applies' :
+        'Question'
+      ));
+      root.appendChild(el('h2', { class: 'q-text' }, q.text));
+
+      // Render input based on scale
+      const inputArea = renderInput(q);
+      root.appendChild(inputArea);
+
+      // Nav
+      const nav = renderNav(q);
+      root.appendChild(nav);
+
+      const final = el('div');
+      final.appendChild(wrapper);
+      final.appendChild(root);
+      return final;
+    }
+
+    function renderInput(q) {
+      const wrap = el('div', { class: 'options' });
+      const current = state.responses[q.id];
+
+      if (q.scale_kind === 'likert_5') {
+        // Render anchors at 1, 3, 5; intermediate positions 2, 4 unanchored
+        const labels = {
+          1: q.anchors[1] || 'Strongly toward this',
+          2: q.anchors[2] || null,
+          3: q.anchors[3] || 'In between',
+          4: q.anchors[4] || null,
+          5: q.anchors[5] || 'Strongly toward this',
+        };
+        for (let i = 1; i <= 5; i++) {
+          const text = labels[i];
+          const opt = el('button', {
+            class: 'option' + (current === i ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = i; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          const txtSpan = el('span');
+          if (!text) {
+            txtSpan.appendChild(el('span', { class: 'option-num' }, String(i)));
+            txtSpan.appendChild(document.createTextNode('Somewhere in between'));
+          } else {
+            txtSpan.appendChild(el('span', { class: 'option-num' }, String(i)));
+            txtSpan.appendChild(document.createTextNode(text));
+          }
+          opt.appendChild(txtSpan);
+          wrap.appendChild(opt);
+        }
+      } else if (q.scale_kind === 'ordinal_bands') {
+        const bands = q.bands || [];
+        bands.forEach((b, i) => {
+          const opt = el('button', {
+            class: 'option' + (current === i + 1 ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = i + 1; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          const span = el('span');
+          span.appendChild(el('span', { class: 'option-num' }, String(i + 1)));
+          span.appendChild(document.createTextNode(b));
+          opt.appendChild(span);
+          wrap.appendChild(opt);
+        });
+      } else if (q.scale_kind === 'categorical') {
+        const opts = q.options || [];
+        opts.forEach((o) => {
+          const display = o.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const opt = el('button', {
+            class: 'option' + (current === o ? ' selected' : ''),
+            onClick: () => { state.responses[q.id] = o; render(); }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          opt.appendChild(el('span', {}, display));
+          wrap.appendChild(opt);
+        });
+      } else if (q.scale_kind === 'multi_select') {
+        const opts = q.options || [];
+        const cur = current || [];
+        opts.forEach((o) => {
+          const display = o.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const isSelected = cur.includes(o);
+          const opt = el('button', {
+            class: 'option multi' + (isSelected ? ' selected' : ''),
+            onClick: () => {
+              const list = state.responses[q.id] || [];
+              if (list.includes(o)) {
+                state.responses[q.id] = list.filter(x => x !== o);
+              } else {
+                if (q.max_selections && list.length >= q.max_selections) return;
+                state.responses[q.id] = [...list, o];
+              }
+              render();
+            }
+          });
+          opt.appendChild(el('span', { class: 'marker' }));
+          opt.appendChild(el('span', {}, display));
+          wrap.appendChild(opt);
+        });
+        if (q.max_selections) {
+          const note = el('div', { class: 'char-count' },
+            `${cur.length} / ${q.max_selections} selected`);
+          wrap.appendChild(note);
+        }
+      } else if (q.scale_kind === 'ranking') {
+        // Ranking: show items in current order, with up/down buttons
+        const items = q.items_to_rank || [];
+        const order = current || [...items];
+        if (!current) state.responses[q.id] = [...items];
+        const list = el('div', { class: 'rank-list' });
+        order.forEach((item, i) => {
+          const row = el('div', { class: 'rank-item' });
+          row.appendChild(el('span', { class: 'rank-num' }, String(i + 1)));
+          row.appendChild(el('span', { class: 'rank-text' }, item));
+          const ctrls = el('div', { class: 'rank-controls' });
+          const upBtn = el('button', {
+            class: 'rank-btn',
+            onClick: () => moveRank(q.id, i, -1),
+            'aria-label': 'Move up',
+          });
+          upBtn.disabled = (i === 0);
+          upBtn.innerHTML = '↑';
+          const downBtn = el('button', {
+            class: 'rank-btn',
+            onClick: () => moveRank(q.id, i, 1),
+            'aria-label': 'Move down',
+          });
+          downBtn.disabled = (i === order.length - 1);
+          downBtn.innerHTML = '↓';
+          ctrls.appendChild(upBtn); ctrls.appendChild(downBtn);
+          row.appendChild(ctrls);
+          list.appendChild(row);
+        });
+        wrap.appendChild(list);
+      } else if (q.scale_kind === 'free_text') {
+        const ta = el('textarea', {
+          placeholder: 'Take a moment. There\'s no wrong answer.',
+          maxlength: q.max_chars || 500,
+          onInput: (ev) => {
+            state.responses[q.id] = ev.target.value;
+            const cc = document.getElementById('char-count-' + q.id);
+            if (cc) cc.textContent = `${ev.target.value.length} / ${q.max_chars || 500}`;
+          }
+        });
+        ta.value = current || '';
+        wrap.appendChild(ta);
+        const cc = el('div', { class: 'char-count', id: 'char-count-' + q.id },
+          `${(current || '').length} / ${q.max_chars || 500}`);
+        wrap.appendChild(cc);
+      }
+      return wrap;
+    }
+
+    function moveRank(qId, idx, dir) {
+      const order = [...state.responses[qId]];
+      const target = idx + dir;
+      if (target < 0 || target >= order.length) return;
+      [order[idx], order[target]] = [order[target], order[idx]];
+      state.responses[qId] = order;
+      render();
+    }
+
+    function renderNav(q) {
+      const visible = visibleQuestions();
+      const isLast = state.currentQuestionIdx === visible.length - 1;
+      // Optional question types: user can advance without answering.
+      // Required types must have a value.
+      const isOptional = q.scale_kind === 'free_text' || q.scale_kind === 'multi_select';
+      const hasAnswer = isOptional || (state.responses[q.id] !== undefined && state.responses[q.id] !== null);
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => { if (state.currentQuestionIdx > 0) { state.currentQuestionIdx--; render(); } }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back';
+      back.disabled = (state.currentQuestionIdx === 0);
+      nav.appendChild(back);
+      const next = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => {
+          state.currentQuestionIdx++;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+      });
+      next.innerHTML = (isLast ? 'Continue' : 'Next') + ' <span class="arrow">→</span>';
+      next.disabled = !hasAnswer;
+      nav.appendChild(next);
+      return nav;
+    }
+
+    // ===========================================================================
+    // BOUNDARY (deal-breakers post-step)
+    // ===========================================================================
+    function renderBoundaryOrResults() {
+      const flagged = state.responses['deal_breakers_c1'] || [];
+      state.flagged = flagged;
+      // Filter to only attributes that actually have likert/ordinal scales (numeric)
+      const flaggedAttrs = flagged.map(f => SURVEY_DATA.flaggable_attributes.find(a => a.id === f)).filter(Boolean);
+      if (state.currentBoundaryIdx >= flaggedAttrs.length) {
+        state.screen = 'results';
+        return renderResults();
+      }
+      const attr = flaggedAttrs[state.currentBoundaryIdx];
+      const meta = SURVEY_DATA.attribute_meta[attr.id];
+
+      const root = el('div', { class: 'screen' });
+      const totalBoundaries = flaggedAttrs.length;
+      const cur = state.currentBoundaryIdx + 1;
+      const topbar = el('div', { class: 'topbar' });
+      topbar.appendChild(el('span', { class: 'label' }, 'Deal-breaker boundary'));
+      topbar.appendChild(el('span', {}, `${cur} / ${totalBoundaries}`));
+      const track = el('div', { class: 'progress-track' });
+      track.appendChild(el('div', { class: 'progress-fill', style: `width: 100%` }));
+      const wrapper = el('div');
+      wrapper.appendChild(topbar);
+      wrapper.appendChild(track);
+
+      root.appendChild(el('div', { class: 'q-category' }, 'Set the boundary'));
+      root.appendChild(el('h2', { class: 'q-text' },
+        `For ${attr.name.toLowerCase()}, what kind of mismatch would actually rule a job out?`));
+
+      const opts = el('div', { class: 'options' });
+      const choices = (meta.scale_kind === 'likert_5' || meta.scale_kind === 'ordinal_bands') ? [
+        { id: 'min', label: 'I need at least a certain level — anything below is out' },
+        { id: 'max', label: 'I need at most a certain level — anything above is out' },
+        { id: 'specific', label: 'I need it to be a specific level' },
+      ] : [
+        { id: 'specific', label: 'I need it to be a specific value' },
+        { id: 'avoid', label: 'There\'s a specific value I need to avoid' },
+      ];
+      const current = state.boundaries[attr.id]?.direction;
+      choices.forEach(c => {
+        const opt = el('button', {
+          class: 'option' + (current === c.id ? ' selected' : ''),
+          onClick: () => {
+            state.boundaries[attr.id] = { ...(state.boundaries[attr.id] || {}), direction: c.id };
+            render();
+          }
+        });
+        opt.appendChild(el('span', { class: 'marker' }));
+        opt.appendChild(el('span', {}, c.label));
+        opts.appendChild(opt);
+      });
+      root.appendChild(opts);
+
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => {
+          if (state.currentBoundaryIdx > 0) {
+            state.currentBoundaryIdx--;
+          } else {
+            state.screen = 'survey';
+            state.currentQuestionIdx = visibleQuestions().length - 1;
+          }
+          render();
+        }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back';
+      nav.appendChild(back);
+      const next = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => {
+          state.currentBoundaryIdx++;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+      });
+      next.disabled = !current;
+      next.innerHTML = (cur === totalBoundaries ? 'See results' : 'Next') + ' <span class="arrow">→</span>';
+      nav.appendChild(next);
+      root.appendChild(nav);
+
+      const final = el('div');
+      final.appendChild(wrapper);
+      final.appendChild(root);
+      return final;
+    }
+
+    // ===========================================================================
+    // RESULTS
+    // ===========================================================================
+    function buildProfile() {
+      // For each category, collect attribute responses on numeric scales
+      const profile = {};
+      SURVEY_DATA.categories.forEach(cat => {
+        const attrs = SURVEY_DATA.category_attributes[cat.id] || [];
+        const entries = [];
+        let strengthSum = 0, strengthCount = 0;
+        attrs.forEach(a => {
+          // Find candidate response — could be q1 or q2 for triangulated attrs
+          const meta = SURVEY_DATA.attribute_meta[a.id];
+          if (!meta) return;
+          const matchingQs = SURVEY_DATA.questions.filter(q => q.attribute_id === a.id);
+          // Use first candidate question's response
+          let response = null, kind = meta.scale_kind;
+          for (const q of matchingQs) {
+            if (state.responses[q.id] !== undefined) {
+              response = state.responses[q.id];
+              break;
+            }
+          }
+          if (response == null) return;
+          entries.push({ id: a.id, name: a.name, response, kind });
+          // Strength = distance from midpoint (3) for likert_5, normalised
+          if (kind === 'likert_5' && typeof response === 'number') {
+            strengthSum += Math.abs(response - 3) / 2; // 0..1
+            strengthCount++;
+          } else if (kind === 'ordinal_bands' && typeof response === 'number') {
+            const midpoint = ((1 + 5) / 2);
+            strengthSum += Math.abs(response - midpoint) / 2;
+            strengthCount++;
+          }
+        });
+        profile[cat.id] = {
+          name: cat.name,
+          entries,
+          strength: strengthCount ? strengthSum / strengthCount : 0,
+        };
+      });
+      return profile;
+    }
+
+    function renderRadar(profile) {
+      // Geometry. Polygon lives in a 360x360 area; viewBox has 90px slack on
+      // left/right so category labels (longest ~"Stability & Risk") don't clip.
+      const W = 360, H = 360, cx = W / 2, cy = H / 2, r = 130;
+      const HPAD = 90;  // horizontal padding on each side of the viewBox
+      const VB_X = -HPAD;
+      const VB_W = W + HPAD * 2;  // 540
+      const VB_H = H;
+
+      const cats = SURVEY_DATA.categories;
+      const n = cats.length;
+      const points = cats.map((c, i) => {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI / n);
+        const value = profile[c.id]?.strength || 0;
+        const x = cx + Math.cos(angle) * r * value;
+        const y = cy + Math.sin(angle) * r * value;
+        const lx = cx + Math.cos(angle) * (r + 22);
+        const ly = cy + Math.sin(angle) * (r + 22);
+        return { x, y, lx, ly, angle, name: c.name, value };
+      });
+      const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+      // Concentric rings
+      const ringSvg = [0.25, 0.5, 0.75, 1.0].map(t => {
+        const ringPts = cats.map((_, i) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI / n);
+          return `${cx + Math.cos(a) * r * t},${cy + Math.sin(a) * r * t}`;
+        }).join(' ');
+        return `<polygon points="${ringPts}" fill="none" stroke="var(--rule-soft)" stroke-width="1" />`;
+      }).join('');
+      // Spokes
+      const spokeSvg = points.map(p =>
+        `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(p.angle) * r}" y2="${cy + Math.sin(p.angle) * r}" stroke="var(--rule-soft)" stroke-width="1" />`
+      ).join('');
+      // Labels — use a tighter cosine threshold (0.15) for anchor decisions
+      // since the wider viewBox gives side labels more room to extend outward.
+      const labelSvg = points.map(p => {
+        const isTop = p.angle > -Math.PI / 2 - 0.1 && p.angle < -Math.PI / 2 + 0.1;
+        const isBottom = p.angle > Math.PI / 2 - 0.1 && p.angle < Math.PI / 2 + 0.1;
+        const anchor = Math.cos(p.angle) > 0.15 ? 'start' : Math.cos(p.angle) < -0.15 ? 'end' : 'middle';
+        const baseline = isTop ? 'auto' : isBottom ? 'hanging' : 'central';
+        return `<text x="${p.lx}" y="${p.ly}" text-anchor="${anchor}" dominant-baseline="${baseline}" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="var(--ink-soft)" font-weight="500">${p.name}</text>`;
+      }).join('');
+      // Data dots
+      const dotSvg = points.map(p =>
+        `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--accent)" />`
+      ).join('');
+      const html = `
+        <svg viewBox="${VB_X} 0 ${VB_W} ${VB_H}" width="${VB_W}" height="${VB_H}" preserveAspectRatio="xMidYMid meet" aria-label="Profile radar">
+          ${ringSvg}
+          ${spokeSvg}
+          <polygon points="${polyPoints}" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.5" />
+          ${dotSvg}
+          ${labelSvg}
+        </svg>
+      `;
+      const radar = el('div', { class: 'radar', html });
+      return radar;
+    }
+
+    function renderResults() {
+      const profile = buildProfile();
+      const root = el('div', { class: 'screen results' });
+
+      root.appendChild(el('div', { class: 'results-eyebrow' }, 'Your work environment profile'));
+      root.appendChild(el('h1', { html: 'A shape <em>of your own</em>.' }));
+      root.appendChild(el('p', { class: 'lede' },
+        "Below: how strongly your preferences sit in each area, then a breakdown of every attribute. " +
+        "The radar shows how defined your preferences are by category — a longer reach means clearer preferences, " +
+        "not 'more' of anything."
+      ));
+
+      // Radar
+      const radarWrap = el('div', { class: 'radar-wrap' });
+      radarWrap.appendChild(renderRadar(profile));
+      radarWrap.appendChild(el('p', { class: 'caption' },
+        'Each axis is a category. Reach toward the edge means stronger, more defined preferences.'));
+      root.appendChild(radarWrap);
+
+      // Per-category cards
+      root.appendChild(el('h2', {}, 'By category'));
+      SURVEY_DATA.categories.forEach(cat => {
+        const data = profile[cat.id];
+        if (!data || !data.entries.length) return;
+        const card = el('div', { class: 'cat-card' });
+        card.appendChild(el('h3', {}, cat.name));
+        card.appendChild(el('div', { class: 'cat-meta' }, cat.description));
+        data.entries.forEach(e => {
+          const row = el('div', { class: 'attr-row' });
+          row.appendChild(el('span', { class: 'attr-name' }, e.name));
+          if (e.kind === 'likert_5' || e.kind === 'ordinal_bands') {
+            const scale = el('div', { class: 'attr-scale' });
+            const pct = ((e.response - 1) / 4) * 100;
+            scale.appendChild(el('div', { class: 'attr-marker', style: `left: ${pct}%` }));
+            row.appendChild(scale);
+          } else {
+            const display = String(e.response).replace(/_/g, ' ');
+            row.appendChild(el('span', { class: 'attr-categorical' }, display));
+          }
+          card.appendChild(row);
+        });
+        root.appendChild(card);
+      });
+
+      // Reflections
+      root.appendChild(el('h2', {}, 'Reflections'));
+      const thrived = state.responses['previous_thrived_in_c1'];
+      const struggled = state.responses['previous_struggled_in_c1'];
+      const r1 = el('div', { class: 'reflection' });
+      r1.appendChild(el('span', { class: 'reflection-label' }, 'Where you thrived'));
+      if (thrived) r1.appendChild(document.createTextNode('"' + thrived + '"'));
+      else r1.appendChild(el('span', { class: 'reflection-empty' }, 'No reflection given.'));
+      root.appendChild(r1);
+      const r2 = el('div', { class: 'reflection' });
+      r2.appendChild(el('span', { class: 'reflection-label' }, 'Where you struggled'));
+      if (struggled) r2.appendChild(document.createTextNode('"' + struggled + '"'));
+      else r2.appendChild(el('span', { class: 'reflection-empty' }, 'No reflection given.'));
+      root.appendChild(r2);
+
+      // Priorities
+      const ranking = state.responses['priority_categories_ranking_c1'];
+      if (ranking && ranking.length) {
+        root.appendChild(el('h2', {}, 'What matters most to you'));
+        const ul = el('ol', { class: 'ranking-list' });
+        ranking.forEach((item, i) => {
+          const li = el('li');
+          li.appendChild(el('span', { class: 'rank' }, String(i + 1)));
+          li.appendChild(el('span', {}, item));
+          ul.appendChild(li);
+        });
+        root.appendChild(ul);
+      }
+
+      // Deal-breakers
+      root.appendChild(el('h2', {}, 'Your deal-breakers'));
+      if (state.flagged.length) {
+        const ul = el('ul', { class: 'dealbreakers-list' });
+        state.flagged.forEach(fId => {
+          const attr = SURVEY_DATA.flaggable_attributes.find(a => a.id === fId);
+          if (!attr) return;
+          const b = state.boundaries[fId];
+          const dirText =
+            b?.direction === 'min' ? 'needs at least a minimum level' :
+            b?.direction === 'max' ? 'needs at most a maximum level' :
+            b?.direction === 'specific' ? 'needs to be a specific value' :
+            b?.direction === 'avoid' ? 'has a value to avoid' :
+            'boundary set';
+          const li = el('li');
+          li.appendChild(el('strong', {}, attr.name));
+          li.appendChild(document.createTextNode(' — ' + dirText));
+          ul.appendChild(li);
+        });
+        root.appendChild(ul);
+      } else {
+        root.appendChild(el('div', { class: 'dealbreakers-empty' }, 'You didn\'t flag any deal-breakers.'));
+      }
+
+      // Download row
+      const downloadRow = el('div', { class: 'download-row' });
+      const matchesBtn = el('button', {
+        class: 'btn btn-primary',
+        onClick: () => { state.screen = 'matches'; window.scrollTo(0, 0); render(); }
+      });
+      matchesBtn.innerHTML = 'See your matches <span class="arrow">→</span>';
+      downloadRow.appendChild(matchesBtn);
+      const downloadBtn = el('button', { class: 'btn btn-primary', onClick: downloadProfile });
+      downloadBtn.innerHTML = 'Download profile <span class="arrow">↓</span>';
+      downloadRow.appendChild(downloadBtn);
+      root.appendChild(downloadRow);
+
+      const restart = el('div', { class: 'restart' });
+      const link = el('a', {
+        href: '#',
+        onClick: (ev) => {
+          ev.preventDefault();
+          if (confirm('Start over? Your answers will be cleared.')) {
+            state.screen = 'welcome';
+            state.responses = {};
+            state.flagged = [];
+            state.boundaries = {};
+            state.currentQuestionIdx = 0;
+            state.currentBoundaryIdx = 0;
+            window.scrollTo(0, 0);
+            render();
+          }
+        }
+      }, 'Take it again');
+      restart.appendChild(link);
+      root.appendChild(restart);
+
+      return root;
+    }
+
+    function renderMatches() {
+      const root = el('div', { class: 'screen results' });
+
+      root.appendChild(el('div', { class: 'results-eyebrow' }, 'Your ranked matches'));
+      root.appendChild(el('h1', { html: 'Six companies, <em>ranked by fit</em>.' }));
+      root.appendChild(el('p', { class: 'lede' },
+        "Six fictional companies, scored against your profile. Match percentage " +
+        "weighs each category by what you said matters most. Expand any card to " +
+        "see why."
+      ));
+
+      const caveat = el('div', { class: 'matches-caveat' });
+      caveat.innerHTML = '<strong>How matching works.</strong> For each attribute, ' +
+        'the engine infers the shape of your preference — whether more is better, ' +
+        'less is better, or there\'s a sweet spot — and scores companies against that ' +
+        'shape rather than against your raw answer. Match percentage weighs each ' +
+        'category by what you said matters most. Expand any card to see the per-attribute breakdown.';
+      root.appendChild(caveat);
+
+      // Run matching
+      const ranked = MatchEngine.rankAll(
+        state.responses,
+        state.flagged || [],
+        state.boundaries || {}
+      );
+      const nonGated = ranked.filter(r => !r.match.gated);
+      const gated = ranked.filter(r => r.match.gated);
+
+      // Render non-gated matches
+      nonGated.forEach((entry, i) => {
+        root.appendChild(renderMatchCard(entry, i + 1));
+      });
+
+      // Render gated matches separately
+      if (gated.length > 0) {
+        const div = el('div', { class: 'matches-divider' });
+        div.appendChild(el('div', { class: 'label' }, 'Ruled out by your deal-breakers'));
+        div.appendChild(el('p', { class: 'help' },
+          'These would otherwise have been ranked, but they violate one or more ' +
+          'of the deal-breakers you set.'
+        ));
+        root.appendChild(div);
+        gated.forEach((entry) => {
+          root.appendChild(renderMatchCard(entry, null));
+        });
+      }
+
+      // Back button
+      const nav = el('div', { class: 'nav' });
+      const back = el('button', {
+        class: 'btn btn-back',
+        onClick: () => { state.screen = 'results'; window.scrollTo(0, 0); render(); }
+      });
+      back.innerHTML = '<span class="arrow">→</span> Back to profile';
+      nav.appendChild(back);
+      root.appendChild(nav);
+
+      return root;
+    }
+
+    function renderMatchCard(entry, rank) {
+      const { company, match } = entry;
+      const card = el('div', { class: 'match-card' + (match.gated ? ' gated' : '') });
+      const expanded = state.expandedMatches?.has(company.id);
+
+      if (rank != null) card.appendChild(el('div', { class: 'match-rank' }, `#${rank}`));
+      card.appendChild(el('h3', { class: 'match-name' }, company.name));
+      if (company.tagline) card.appendChild(el('p', { class: 'match-tagline' }, company.tagline));
+
+      if (!match.gated) {
+        const scoreRow = el('div', { class: 'match-score-row' });
+        const score = el('span', { class: 'match-score' });
+        score.appendChild(document.createTextNode(Math.round(match.overall * 100)));
+        score.appendChild(el('span', { class: 'match-score-suffix' }, '%'));
+        scoreRow.appendChild(score);
+        const bar = el('div', { class: 'match-score-bar' });
+        bar.appendChild(el('div', { class: 'match-score-fill', style: `width: ${match.overall * 100}%` }));
+        scoreRow.appendChild(bar);
+        card.appendChild(scoreRow);
+      }
+
+      if (company.description) {
+        card.appendChild(el('p', { class: 'match-desc' }, company.description));
+      }
+
+      if (match.gated) {
+        const reasonBox = el('div', { class: 'gated-reason' });
+        const reasons = match.gatedBy.map(g => g.name);
+        reasonBox.innerHTML = '<strong>Ruled out</strong> on: ' + reasons.join(', ') + '.';
+        card.appendChild(reasonBox);
+      } else {
+        // Toggle for breakdown
+        const toggle = el('button', {
+          class: 'match-toggle',
+          onClick: () => {
+            if (!state.expandedMatches) state.expandedMatches = new Set();
+            if (state.expandedMatches.has(company.id)) state.expandedMatches.delete(company.id);
+            else state.expandedMatches.add(company.id);
+            render();
+          }
+        }, expanded ? 'Hide breakdown' : 'See breakdown');
+        card.appendChild(toggle);
+
+        if (expanded) {
+          card.appendChild(renderBreakdown(match));
+        }
+      }
+
+      return card;
+    }
+
+    function renderBreakdown(match) {
+      const wrap = el('div', { class: 'match-breakdown' });
+
+      // M6: Headline reasons — a one-line narrative summary
+      wrap.appendChild(renderHeadlineReasons(match));
+
+      // M6: Category contributions — shows how the weighted average breaks down
+      wrap.appendChild(renderCategoryContributions(match));
+
+      const top = MatchEngine.topReasons(match, 3);
+      const bottom = MatchEngine.bottomReasons(match, 3);
+
+      const topSec = el('div', { class: 'breakdown-section' });
+      topSec.appendChild(el('div', { class: 'breakdown-label' }, 'Strongest fits'));
+      const topList = el('ul', { class: 'breakdown-list' });
+      top.forEach(r => topList.appendChild(renderReasonRow(r)));
+      topSec.appendChild(topList);
+      wrap.appendChild(topSec);
+
+      const botSec = el('div', { class: 'breakdown-section' });
+      botSec.appendChild(el('div', { class: 'breakdown-label' }, 'Biggest gaps'));
+      const botList = el('ul', { class: 'breakdown-list' });
+      bottom.forEach(r => botList.appendChild(renderReasonRow(r)));
+      botSec.appendChild(botList);
+      wrap.appendChild(botSec);
+
+      return wrap;
+    }
+
+    // M6: Generate a one-line narrative summary of the match.
+    // Uses the strongest and weakest categories to construct something specific.
+    function renderHeadlineReasons(match) {
+      const cats = SURVEY_DATA.categories;
+      const weights = match.weights || {};
+      // Find the highest-weighted category that scored well (≥0.7) and the
+      // highest-weighted category that scored poorly (<0.5).
+      const ranked = cats
+        .filter(c => match.perCategoryFit[c.id] != null)
+        .map(c => ({
+          ...c,
+          fit: match.perCategoryFit[c.id],
+          weight: weights[c.id] || 0,
+        }))
+        .sort((a, b) => b.weight - a.weight);
+
+      const goodHit = ranked.find(c => c.fit >= 0.7);
+      const poorHit = ranked.find(c => c.fit < 0.5);
+
+      const wrap = el('div', { class: 'headline-reasons' });
+      const parts = [];
+      parts.push(el('strong', {}, 'Why this score: '));
+      if (goodHit) {
+        parts.push(document.createTextNode('strong on '));
+        const span = el('span', { class: 'pos' }, goodHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(goodHit.fit * 100) + '% fit)'));
+      }
+      if (goodHit && poorHit) {
+        parts.push(document.createTextNode(', weaker on '));
+        const span = el('span', { class: 'neg' }, poorHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(poorHit.fit * 100) + '%)'));
+      } else if (poorHit && !goodHit) {
+        parts.push(document.createTextNode('weaker on '));
+        const span = el('span', { class: 'neg' }, poorHit.name.toLowerCase());
+        parts.push(span);
+        parts.push(document.createTextNode(' (' + Math.round(poorHit.fit * 100) + '% fit)'));
+      } else if (!goodHit && !poorHit) {
+        parts.push(document.createTextNode('mixed across categories — no single area dominates'));
+      }
+      parts.push(document.createTextNode('.'));
+      parts.forEach(p => wrap.appendChild(p));
+      return wrap;
+    }
+
+    // M6: Render category contributions — a bar per category showing fit,
+    // labelled with the candidate's weight on it.
+    function renderCategoryContributions(match) {
+      const sec = el('div', { class: 'contrib-section' });
+      sec.appendChild(el('div', { class: 'breakdown-label' }, 'By category'));
+      const list = el('ul', { class: 'contrib-list' });
+
+      const cats = SURVEY_DATA.categories;
+      const weights = match.weights || {};
+      // Sort by weight desc — most-important-to-candidate first
+      const ordered = cats
+        .filter(c => match.perCategoryFit[c.id] != null)
+        .sort((a, b) => (weights[b.id] || 0) - (weights[a.id] || 0));
+
+      ordered.forEach(c => {
+        const fit = match.perCategoryFit[c.id];
+        const weight = weights[c.id] || 0;
+        const weightPct = Math.round(weight * 100);
+        const isWeak = fit < 0.5;
+
+        const row = el('li', { class: 'contrib-row' });
+        const nameWrap = el('div', { class: 'contrib-name' });
+        nameWrap.appendChild(document.createTextNode(c.name));
+        nameWrap.appendChild(el('span', { class: 'weight' }, `${weightPct}% weight`));
+        row.appendChild(nameWrap);
+
+        const bar = el('div', { class: 'contrib-bar' });
+        bar.appendChild(el('div', {
+          class: 'contrib-fill' + (isWeak ? ' weak' : ''),
+          style: `width: ${fit * 100}%`
+        }));
+        row.appendChild(bar);
+
+        row.appendChild(el('span', {
+          class: 'contrib-fit' + (isWeak ? ' weak' : '')
+        }, Math.round(fit * 100) + '%'));
+
+        list.appendChild(row);
+      });
+
+      sec.appendChild(list);
+      return sec;
+    }
+
+    // M6: Render a small inline curve visualisation as SVG.
+    // Shows the candidate's preference curve with a marker at the company's value.
+    function renderCurveViz(curve, companyValue) {
+      if (!curve || curve.type === 'categorical' || curve.type === 'indifferent') return null;
+
+      // Generate fit values across the 1-5 range
+      const W = 64, H = 24;
+      const margin = 2;
+      const xRange = W - 2 * margin;
+      const yRange = H - 2 * margin;
+
+      const points = [];
+      for (let i = 0; i <= 20; i++) {
+        const v = 1 + (i / 20) * 4;
+        const fit = CurveEngine.evaluateCurve(curve, v);
+        const x = margin + (i / 20) * xRange;
+        const y = margin + (1 - fit) * yRange;
+        points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+
+      // Marker for company value
+      let markerX = null, markerY = null;
+      if (typeof companyValue === 'number') {
+        const normalised = CurveEngine.normalisedValue
+          ? Math.max(1, Math.min(5, companyValue))  // assume already 1-5
+          : companyValue;
+        markerX = margin + ((normalised - 1) / 4) * xRange;
+        const fit = CurveEngine.evaluateCurve(curve, normalised);
+        if (fit != null) markerY = margin + (1 - fit) * yRange;
+      }
+
+      const html = `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="none">
+          <polyline points="${points.join(' ')}"
+                    fill="none" stroke="var(--accent)" stroke-width="1.25"
+                    stroke-linecap="round" stroke-linejoin="round" />
+          ${markerX != null && markerY != null ? `
+            <line x1="${markerX}" y1="${markerY}" x2="${markerX}" y2="${H - margin}"
+                  stroke="var(--ink-mute)" stroke-width="0.75" stroke-dasharray="1.5,1.5" />
+            <circle cx="${markerX}" cy="${markerY}" r="2.5"
+                    fill="var(--bg-paper)" stroke="var(--accent)" stroke-width="1.25" />
+          ` : ''}
+        </svg>
+      `;
+      return el('span', { class: 'curve-viz', html, 'aria-hidden': 'true' });
+    }
+
+    function renderReasonRow(r) {
+      const li = el('li');
+      const left = el('div');
+      const nameRow = el('span', { class: 'breakdown-attr' });
+      nameRow.appendChild(document.createTextNode(r.name));
+      // Inline curve viz next to the attribute name
+      const viz = renderCurveViz(r.curve, r.companyVal);
+      if (viz) nameRow.appendChild(viz);
+      left.appendChild(nameRow);
+
+      const curveText = r.curve ? describeCurve(r.curve) : '';
+      const detail = el('div', { class: 'breakdown-detail' },
+        formatValue(r.candidateVal, r.id) + ' · ' + formatValue(r.companyVal, r.id) + ' (you · them)' +
+        (curveText ? ' — ' + curveText : '')
+      );
+      left.appendChild(detail);
+      li.appendChild(left);
+      const fit = el('span', {
+        class: 'breakdown-fit' + (r.fit < 0.5 ? ' weak' : '')
+      }, Math.round(r.fit * 100) + '%');
+      li.appendChild(fit);
+      return li;
+    }
+
+    function describeCurve(curve) {
+      if (!curve) return '';
+      switch (curve.type) {
+        case 'monotonic_increasing': return 'more is better for you';
+        case 'monotonic_decreasing': return 'less is better for you';
+        case 'peaked':
+          return 'you prefer around ' + (curve.peak ?? '?') + ', tighter near it';
+        case 'u_shaped': return 'you prefer extremes, not the middle';
+        case 'indifferent': return 'no strong preference detected';
+        default: return '';
+      }
+    }
+
+    function formatValue(v, attrId) {
+      if (typeof v === 'number') return String(v);
+      if (typeof v === 'string') return v.replace(/_/g, ' ');
+      return String(v);
+    }
+
+    function downloadProfile() {
+      const out = {
+        schema_version: '1.0.0',
+        generated_at: new Date().toISOString(),
+        responses: state.responses,
+        deal_breakers: state.flagged.map(fId => ({
+          attribute_id: fId,
+          attribute_name: SURVEY_DATA.flaggable_attributes.find(a => a.id === fId)?.name,
+          boundary: state.boundaries[fId] || null,
+        })),
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'work-environment-profile.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ===========================================================================
+    // MAIN RENDER
+    // ===========================================================================
+    function render() {
+      const app = document.getElementById('app');
+      app.innerHTML = '';
+      let view;
+      if (state.screen === 'welcome') view = renderWelcome();
+      else if (state.screen === 'survey') view = renderQuestion();
+      else if (state.screen === 'boundary') view = renderBoundaryOrResults();
+      else if (state.screen === 'results') view = renderResults();
+      else if (state.screen === 'matches') view = renderMatches();
+      app.appendChild(view);
+    }
+
+    // Warn before close if there are unsaved responses
+    window.addEventListener('beforeunload', (e) => {
+      if (Object.keys(state.responses).length > 0 && state.screen !== 'results') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
