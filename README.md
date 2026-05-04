@@ -2,7 +2,7 @@
 
 A small-scale matching system that scores candidates against companies on environmental fit — pace, autonomy, communication style, the things that actually predict whether someone will thrive somewhere. The point of difference: it models per-candidate preference curves rather than assuming "more match = better" on every attribute.
 
-**[Click this link to try the live demo](workfit.mohammadkalaf.com)**
+**[Click this link to try the live demo](https://workfit.mohammadkalaf.com)**
 
 ## The problem this solves
 
